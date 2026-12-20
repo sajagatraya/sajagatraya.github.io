@@ -14,7 +14,7 @@ details[open ] summary::after{content:'－'}
 .body{padding:0 18px 18px;color:var(--muted);line-height:1.65}.body b{color:var(--text)}
 a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:var(--accent)}
 .cat{margin:30px 0 4px;font-size:1.25rem}.back{display:block;text-align:center;margin-top:28px}
-</style></head><body><main>
+</style><style>.copybox{display:flex;gap:8px;align-items:center;background:rgba(127,127,127,.15);border:1px dashed rgba(127,127,127,.5);border-radius:10px;padding:8px 10px;margin:8px 0}.copybox code{flex:1;word-break:break-all}.copybtn{flex:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}</style></head><body><main>
 <h1>PANDUAN <span>SAJAGAT</span> 🫠</h1>
 <p class="tag">Klik tombol topiknya, panduannya langsung kebuka.<br>Gratis buat semua.</p>
 
@@ -168,4 +168,4 @@ q.addEventListener('input',function(){
  document.getElementById('noresult').hidden=any;
 });
 </script>
-</main></body></html>
+</main><script>document.querySelectorAll('code').forEach(function(c){var box=document.createElement('div');box.className='copybox';c.parentNode.insertBefore(box,c);box.appendChild(c);var b=document.createElement('button');b.className='copybtn';b.type='button';b.textContent='📋 Copy';b.addEventListener('click',function(){var t=c.textContent.trim();function done(){b.textContent='✅ Tersalin';setTimeout(function(){b.textContent='📋 Copy'},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});box.appendChild(b);});</script></body></html>
