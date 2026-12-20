@@ -18,6 +18,8 @@ a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:
 <h1>PANDUAN <span>SAJAGAT</span> 🫠</h1>
 <p class="tag">Klik tombol topiknya, panduannya langsung kebuka.<br>Gratis, tanpa kode akses.</p>
 
+<input id="q" type="search" placeholder="🔍 Cari panduan… mis. limit, VPN, keranjang" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid #2e3565;background:var(--card);color:var(--text);font-size:1rem;margin-bottom:8px">
+<p id="noresult" class="tag" hidden>Tidak ada panduan yang cocok. Coba kata lain ya 🫠</p>
 <h2 class="cat">👤 Akun Muse</h2>
 <details><summary>🆕 Mau buat akun Muse baru (pribadi)</summary><div class="body">
 <p>1. Nyalakan <b>VPN</b> ke negara yang didukung Muse (mis. Singapura / Amerika).</p>
@@ -115,4 +117,20 @@ a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:
 <details><summary>📐 Panel harus 9:16 asli</summary><div class="body">
 <p>Storyboard dan start frame harus portrait 9:16 dari awal generate, bukan gambar kotak dipaksa portrait. Panel yang dipaksa akan kelihatan jahitannya di video.</p></div></details>
 <a class="back" href="https://sajagatraya.github.io/">← Kembali ke halaman depan SAJAGAT RAYA</a>
+<script>
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+ var kw=q.value.trim().toLowerCase();var any=false;
+ document.querySelectorAll('details').forEach(function(d){
+   var show=!kw||d.textContent.toLowerCase().indexOf(kw)>=0;
+   d.style.display=show?'':'none';if(show)any=true;
+ });
+ document.querySelectorAll('h2.cat').forEach(function(c){
+   var el=c.nextElementSibling,show=false;
+   while(el&&el.tagName!=='H2'){if(el.tagName==='DETAILS'&&el.style.display!=='none')show=true;el=el.nextElementSibling;}
+   c.style.display=show?'':'none';
+ });
+ document.getElementById('noresult').hidden=any;
+});
+</script>
 </main></body></html>
