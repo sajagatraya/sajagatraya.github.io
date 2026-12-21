@@ -24,6 +24,7 @@ a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:
 
 <details><summary>🆕 Cara bikin akun Muse dari nol</summary><div class="body">
 <p>Siapkan dulu <b>email kamu sendiri</b> yang bisa kamu buka. Kode masuk akan dikirim ke email itu.</p>
+<p><button type="button" id="openVideoAkun" style="border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:1rem;cursor:pointer;background:#25d366;color:#052e16">▶️ Tonton video panduannya</button></p>
 <p><b>1. Nyalakan VPN dulu.</b> Pilih negara Jepang. Cek di <a href="https://iplocation.com">iplocation.com</a>, negaranya harus terbaca Jepang, bukan Indonesia. Samakan juga time zone HP ke Jepang (UTC+09:00).</p>
 <p><b>2. Buka muse.ai.</b> Bisa langsung dari browser. Kalau pakai aplikasi SAJAGAT Bebas Login: tap <b>+ TAMBAH PROFILE</b>, halaman awal isi <code>https://muse.ai</code>, tap <b>BUAT &amp; KUNCI UA</b>, lalu profile baru akan terbuka sendiri. Tiap profile login-nya terpisah.</p>
 <p><b>3. Masukkan email kamu</b> di kolom “Mobile number or email”, lalu tap <b>Continue</b>. Salin-tempel emailnya biar tidak salah ketik.</p>
@@ -161,6 +162,12 @@ a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:
 <details><summary>🔌 Cara putuskan koneksi WhatsApp</summary><div class="body">
 <p>Di aplikasi Muse: Settings → Messaging channels → WhatsApp → putuskan koneksi. Atau bilang ke Muse: <code>putuskan koneksi WhatsApp</code>. Riwayat chatnya tetap tersimpan di Muse.</p></div></details>
 
+<div id="videoModal" style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px">
+<div style="width:min(420px,100%);max-height:92vh;background:#111;border-radius:18px;padding:14px;text-align:center">
+<p style="margin:2px 0 10px;font-weight:800;color:#fff">🆕 Cara bikin akun Muse dari nol</p>
+<video id="videoAkun" controls playsinline preload="none" style="width:100%;max-height:72vh;border-radius:12px;background:#000"></video>
+<p style="margin:12px 0 2px"><button type="button" id="closeVideoAkun" style="border:0;border-radius:10px;padding:11px 22px;font-weight:800;cursor:pointer">Tutup</button></p>
+</div></div>
 <a class="back" href="https://sajagatraya.github.io/">← Kembali ke halaman depan SAJAGAT RAYA</a>
 <script>
 var q=document.getElementById('q');
@@ -177,5 +184,14 @@ q.addEventListener('input',function(){
  });
  document.getElementById('noresult').hidden=any;
 });
+var vm=document.getElementById('videoModal'),va=document.getElementById('videoAkun');
+document.getElementById('openVideoAkun').addEventListener('click',function(){
+ if(!va.src)va.src='video/cara-bikin-akun-muse.mp4';
+ vm.style.display='flex';va.play().catch(function(){});
+});
+function tutupVideo(){va.pause();vm.style.display='none';}
+document.getElementById('closeVideoAkun').addEventListener('click',tutupVideo);
+vm.addEventListener('click',function(e){if(e.target===vm)tutupVideo();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupVideo();});
 </script>
 </main><script>document.querySelectorAll('code').forEach(function(c){var box=document.createElement('div');box.className='copybox';c.parentNode.insertBefore(box,c);box.appendChild(c);var b=document.createElement('button');b.className='copybtn';b.type='button';b.textContent='📋 Copy';b.addEventListener('click',function(){var t=c.textContent.trim();function done(){b.textContent='✅ Tersalin';setTimeout(function(){b.textContent='📋 Copy'},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});box.appendChild(b);});</script></body></html>
