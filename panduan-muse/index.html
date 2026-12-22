@@ -69,14 +69,14 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p id="noresult" class="tag" hidden>Tidak ada panduan yang cocok. Coba kata lain ya 🫠</p>
 <div class="chips" role="group" aria-label="Sortir panduan">
 <button type="button" class="chip aktif" data-cat="semua">📚 Semua (92)</button>
-<button type="button" class="chip" data-cat="mulai">🌱 Mulai (8)</button>
-<button type="button" class="chip" data-cat="rumah-tangga">🏠 Rumah Tangga (8)</button>
-<button type="button" class="chip" data-cat="keluarga">👨‍👩‍👧 Keluarga & Anak (7)</button>
-<button type="button" class="chip" data-cat="pengingat">⏰ Pengingat & Rencana (7)</button>
+<button type="button" class="chip" data-cat="mulai">🌱 Mulai (9)</button>
+<button type="button" class="chip" data-cat="rumah-tangga">🏠 Rumah Tangga (9)</button>
+<button type="button" class="chip" data-cat="keluarga">👨‍👩‍👧 Keluarga & Anak (8)</button>
+<button type="button" class="chip" data-cat="pengingat">⏰ Pengingat & Rencana (10)</button>
 <button type="button" class="chip" data-cat="nulis-belajar">✍️ Nulis & Belajar (7)</button>
 <button type="button" class="chip" data-cat="kerja-usaha">💼 Kerja & Usaha (37)</button>
-<button type="button" class="chip" data-cat="cari-uang">💸 Cari Uang (20)</button>
-<button type="button" class="chip" data-cat="aman">🛡️ Aman (18)</button>
+<button type="button" class="chip" data-cat="cari-uang">💸 Cari Uang (23)</button>
+<button type="button" class="chip" data-cat="aman">🛡️ Aman (21)</button>
 </div>
 <h2 class="cat" data-cat="mulai">🌱 Mulai</h2>
 <details data-cat="mulai"><summary>💡 Muse itu bukan cuma buat bikin video</summary><div class="body">
@@ -88,7 +88,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p>Muse kamu sekarang bisa terhubung dengan Muse milik pasangan atau keluarga. Kedua Muse bisa ngobrol dan kerja sama di belakang layar.</p>
 <p>Contohnya: daftar belanja bersama, mencarikan waktu yang cocok dari dua kalender, menyelaraskan rencana antar-jemput anak, atau merencanakan liburan berdua.</p>
 <p>Cara menghubungkannya ada di artikel <b>“Muse sekarang bisa terhubung dengan Muse orang lain”</b> di kategori Koneksi &amp; Chat di bawah. Harus disetujui dua pihak, jadi aman. Hubungkan hanya dengan orang yang benar-benar kamu percaya.</p></div></details>
-<details data-cat="mulai"><summary>📌 Papan keluarga dan usaha pakai Spaces</summary><div class="body">
+<details data-cat="mulai keluarga"><summary>📌 Papan keluarga dan usaha pakai Spaces</summary><div class="body">
 <p>Spaces itu papan kecil di dalam Muse.</p>
 <p>Dibuat cukup dengan menjelaskan kebutuhanmu.</p>
 <p>Contohnya daftar belanja keluarga.</p>
@@ -169,7 +169,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p><code>Ini foto materi pelajaran anak saya. Buatkan 10 soal latihan dari materi ini, tingkatnya sama seperti di buku. Jangan kasih jawaban dulu, saya yang periksa.</code></p>
 <p><code>Buatkan kartu hafalan dari materi ini: depan pertanyaan, belakang jawaban.</code></p>
 <p>⚠️ Muse untuk orang dewasa. Orang tua yang mengoperasikan, anak yang belajar dari hasilnya.</p></div></details>
-<details data-cat="keluarga"><summary>🔐 Privasi keluarga: ingatan Muse dan data anak</summary><div class="body">
+<details data-cat="keluarga aman"><summary>🔐 Privasi keluarga: ingatan Muse dan data anak</summary><div class="body">
 <p>Muse mengingat hal-hal tentangmu supaya bisa membantu. Itu berguna, tapi pikirkan dulu sebelum bercerita:</p>
 <p>• Jangan kasih password, kode OTP, nomor rekening lengkap, atau foto KTP.</p>
 <p>• Data anak secukupnya saja, yang memang perlu buat pengingat sekolah.</p>
@@ -207,7 +207,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p><code>Pantau [yang mau dipantau] tiap [berapa jam/hari] saja. Kalau tidak ada perubahan, diam saja, jangan lapor. Berhenti memantau tanggal [tanggal].</code></p>
 <p>Pantauan tanpa batas waktu itu yang bikin kuota cepat habis.</p></div></details>
 <h2 class="cat" data-cat="nulis-belajar">✍️ Nulis & Belajar</h2>
-<details data-cat="nulis-belajar"><summary>✍️ Bantu nulis: caption, deskripsi, balas chat pembeli</summary><div class="body">
+<details data-cat="nulis-belajar kerja-usaha"><summary>✍️ Bantu nulis: caption, deskripsi, balas chat pembeli</summary><div class="body">
 <p>Menulis itu tidak pakai kuota video. Minta saja ke Muse:</p>
 <p><code>Buatkan caption TikTok buat video jualan [nama produk]. Captionnya pendek, ada manfaat produknya, ada ajakan komentar, hashtag 3 sampai 5 yang relevan.</code></p>
 <p><code>Buatkan deskripsi produk [nama produk] buat toko online. Bahasanya sederhana, sebutkan manfaatnya, jangan berlebihan.</code></p>
@@ -224,7 +224,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p><code>Ringkas tulisan ini jadi poin-poin pendek bahasa sederhana: [tempel tulisannya]</code></p>
 <p><code>Cari info terbaru soal [topik]. Ambil dari sumber resmi, sebutkan sumbernya.</code></p>
 <p>Buat aturan TikTok, kebijakan toko, atau berita platform, minta selalu dari sumber resmi supaya tidak kena info palsu.</p></div></details>
-<details data-cat="nulis-belajar"><summary>📄 Rapikan file: gabung PDF dan ubah format</summary><div class="body">
+<details data-cat="kerja-usaha"><summary>📄 Rapikan file: gabung PDF dan ubah format</summary><div class="body">
 <p>File bisa berantakan.</p>
 <p>Muse bisa bantu merapikan.</p>
 <p>PDF itu file dokumen.</p>
@@ -259,7 +259,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p><code>Ini foto barang yang mau saya jual: [kirim foto]. Buatkan judul dan deskripsi Marketplace, sarankan harga wajar.</code></p>
 <p><code>Pembeli menawar [harga]. Buatkan draf balasan yang sopan. Jangan kirim sendiri, saya yang kirim.</code></p>
 <p>⚠️ <b>Batas keras, jangan dilanggar:</b> jangan pernah biarkan Muse menyetujui harga, memberi alamat rumah, atau mengirim pesan ke pembeli tanpa izinmu. Pernah ada kasus di luar negeri: Muse membagikan alamat rumah penjual dan menyetujui harga rendah tanpa persetujuan pemiliknya. Muse menyiapkan draf, kamu yang memutuskan dan mengirim.</p></div></details>
-<details data-cat="kerja-usaha"><summary>📉 Pantau harga sebelum membeli</summary><div class="body">
+<details data-cat="rumah-tangga pengingat"><summary>📉 Pantau harga sebelum membeli</summary><div class="body">
 <p>Barang mahal jangan langsung dibeli. Minta Muse pantau dulu:</p>
 <p><code>Saya mau beli [barang], budget saya [budget]. Pantau harganya, kabari saya kalau ada yang turun mendekati budget. Jangan beli sendiri.</code></p>
 <p><code>Bandingkan [barang] di 3 toko. Hitung totalnya termasuk ongkos kirim, bukan harga barangnya saja.</code></p></div></details>
@@ -280,7 +280,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p><code>Buatkan daftar 20 calon pelanggan buat jasa [jasa saya], lengkap dengan cara menghubunginya yang sopan.</code></p>
 <p><code>Ini komentar pembeli bulan ini: [tempel komentar]. Apa keluhan paling sering, dan apa yang harus saya perbaiki duluan?</code></p>
 <p>Info harga dan pasar berubah cepat, minta Muse ambil dari sumber terbaru dan sebutkan sumbernya.</p></div></details>
-<details data-cat="kerja-usaha"><summary>👔 Bantu cari kerja dengan jujur</summary><div class="body">
+<details data-cat="kerja-usaha cari-uang"><summary>👔 Bantu cari kerja dengan jujur</summary><div class="body">
 <p>Muse bisa bantu cari lowongan.</p>
 <p>Muse bisa bantu rapikan CV.</p>
 <p>CV itu daftar pengalaman kerja.</p>
@@ -306,7 +306,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p>⚠️ Coba pakai angka yang kamu tahu jawabannya.</p>
 <p>⚠️ Jangan pasang aplikasi dari sumber tidak jelas.</p>
 <p>⚠️ Jangan kasih password atau kode OTP.</p></div></details>
-<details data-cat="kerja-usaha"><summary>🗂️ Arsip penting di Drive sendiri</summary><div class="body">
+<details data-cat="kerja-usaha aman"><summary>🗂️ Arsip penting di Drive sendiri</summary><div class="body">
 <p>Catatan penting jangan cuma di Muse.</p>
 <p>Simpan juga salinannya sendiri.</p>
 <p>Contohnya di Google Drive milikmu.</p>
@@ -345,7 +345,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p><code>Dari 3 jalan itu saya pilih [pilihan]. Buatkan rencana 30 hari, tugas harian yang ringan saja.</code></p>
 <p><code>Tiap malam tanya saya sudah mengerjakan tugas hari ini atau belum. Kalau belum, ingatkan besok pagi.</code></p>
 <p>Kuncinya bukan idenya, tapi dikerjakan tiap hari. Muse membantu mengingat dan menyusun, kamu yang jalan.</p></div></details>
-<details data-cat="cari-uang"><summary>🎭 Bible karakter dan storyboard buat konten</summary><div class="body">
+<details data-cat="nulis-belajar cari-uang"><summary>🎭 Bible karakter dan storyboard buat konten</summary><div class="body">
 <p>Bible karakter itu catatan tokoh.</p>
 <p>Isinya nama dan sifat tokoh.</p>
 <p>Isinya juga baju dan kata khas.</p>
@@ -492,7 +492,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p>Pernah ada pengguna di luar negeri kena blokir 15 hari gara-gara Muse memperbarui 67 iklan Marketplace otomatis. Ada juga yang alamat rumahnya dibagikan Muse ke pembeli.</p>
 <p>Aturannya sederhana: Muse menyiapkan, kamu yang menekan tombol kirim, setuju, dan bayar. Terutama di Marketplace, toko online, dan media sosial.</p>
 <p><code>Siapkan drafnya saja. Jangan kirim, jangan setujui harga, jangan kasih alamat saya ke siapa pun.</code></p></div></details>
-<details data-cat="aman"><summary>🚨 Awas penipuan cari uang pakai AI</summary><div class="body">
+<details data-cat="aman cari-uang"><summary>🚨 Awas penipuan cari uang pakai AI</summary><div class="body">
 <p>Muse tidak membayar penggunanya.</p>
 <p>Tidak ada tombol ubah token jadi uang.</p>
 <p>Uang datang dari pembeli atau klien.</p>
@@ -508,7 +508,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <p>⚠️ Jangan kirim uang buat mulai kerja.</p>
 <p>⚠️ Jangan kirim password atau kode OTP.</p>
 <p>⚠️ Jangan pinjam uang buat ikut kursus.</p></div></details>
-<details data-cat="aman"><summary>🚨 Kenali kerja online palsu: diminta deposit, berhenti</summary><div class="body">
+<details data-cat="aman cari-uang"><summary>🚨 Kenali kerja online palsu: diminta deposit, berhenti</summary><div class="body">
 <p>Kerja online yang asli membayar kamu, bukan kamu yang membayar dulu.</p>
 <p>Berhenti dan jangan lanjut kalau:</p>
 <p>• Diminta deposit, biaya admin, atau top up dulu sebelum dibayar.</p>
@@ -525,7 +525,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <details data-cat="kerja-usaha"><summary>🎉 Halaman acara komunitas, form, dan rekap peserta</summary><div class="body"><p><code>Buatkan halaman acara [nama acara]: tanggal, tempat, rundown, formulir pendaftaran, dan rekap peserta yang sudah daftar.</code></p><p>Cocok buat pengajian, lomba, reuni, dan acara RT. Link-nya tinggal dibagikan ke grup.</p></div></details>
 <details data-cat="kerja-usaha"><summary>🧮 Alat hitung usaha: HPP, harga jual, dan komisi</summary><div class="body"><p><code>Buatkan alat hitung HPP buat produk saya: bahan, kemasan, ongkos, lalu keluar harga pokok dan saran harga jual dengan untung [persen] persen.</code></p><p><code>Buatkan alat hitung komisi affiliate: harga produk, persen komisi, jumlah terjual, keluar total komisi.</code></p></div></details>
 <details data-cat="kerja-usaha pengingat"><summary>🌅 Brief pagi usaha otomatis</summary><div class="body"><p><code>Tiap pagi jam 06.00 kirim brief usaha saya: kas kemarin, pesanan yang belum dibayar, stok yang hampir habis, dan 3 hal terpenting hari ini.</code></p><p>Pemilik usaha kecil tidak punya sekretaris. Ini sekretarisnya.</p></div></details>
-<details data-cat="kerja-usaha"><summary>🔗 Bagikan sistemmu: link publik atau kolaborator</summary><div class="body"><p>Sistem yang dibangun Muse bisa dibagikan. Ada dua cara:</p><p>• <b>Link publik</b> — siapa pun bisa buka dan pakai, tanpa akun Muse. Cocok buat katalog dan formulir.</p><p>• <b>Kolaborator</b> — hanya orang yang kamu undang, perlu akun Muse. Cocok buat sistem keluarga dan tim.</p><p>⚠️ Sebelum membagikan, periksa isinya. Jangan sampai data pribadi atau data pelanggan ikut tersebar.</p></div></details>
+<details data-cat="kerja-usaha aman"><summary>🔗 Bagikan sistemmu: link publik atau kolaborator</summary><div class="body"><p>Sistem yang dibangun Muse bisa dibagikan. Ada dua cara:</p><p>• <b>Link publik</b> — siapa pun bisa buka dan pakai, tanpa akun Muse. Cocok buat katalog dan formulir.</p><p>• <b>Kolaborator</b> — hanya orang yang kamu undang, perlu akun Muse. Cocok buat sistem keluarga dan tim.</p><p>⚠️ Sebelum membagikan, periksa isinya. Jangan sampai data pribadi atau data pelanggan ikut tersebar.</p></div></details>
 <details data-cat="kerja-usaha"><summary>🌐 Muse bangun website sampai online</summary><div class="body"><p>Muse punya komputer sendiri. Dia bisa menulis kode, membuat website, dan menerbitkannya online.</p><p><code>Buatkan website sederhana buat [usaha saya]: halaman depan, daftar produk dan harga, tombol chat WhatsApp. Terbitkan online, kasih saya link-nya.</code></p><p>Website SAJAGAT sendiri dibangun dan dirawat dengan cara ini. Periksa hasilnya di HP sebelum dibagikan.</p></div></details>
 <details data-cat="kerja-usaha aman"><summary>🖥️ Muse masuk server lewat SSH dan Tailscale dengan aman</summary><div class="body"><p>Buat yang punya server: Muse bisa masuk lewat SSH di jaringan privat Tailscale, memeriksa, dan memperbaiki.</p><p><code>Masuk ke server saya lewat Tailscale. Periksa dulu saja, jangan ubah apa pun. Laporkan yang kamu temukan, baru saya putuskan.</code></p><p>⚠️ Aturan aman: password jangan pernah lewat chat. Pakai kunci SSH dan pengguna khusus terbatas. Mulai dari baca saja, lalu staging, baru produksi. Siapkan cara mencabut aksesnya.</p><p>Artikel ini buat yang sudah paham dasar server.</p></div></details>
 <details data-cat="kerja-usaha"><summary>🪟 Muse bikin aplikasi Windows, atau web saja</summary><div class="body"><p><code>Buatkan aplikasi Windows sederhana buat [keperluan]: [jelaskan fungsinya]. Kalau lebih gampang dan aman dibuat versi web yang dibuka di browser, buatkan itu saja dan jelaskan bedanya.</code></p><p>Aplikasi Windows buatan sendiri biasanya memicu peringatan SmartScreen karena tidak bertanda tangan resmi. Buat kebanyakan keperluan usaha kecil, versi web lebih gampang dibagikan.</p></div></details>
@@ -534,9 +534,9 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <details data-cat="kerja-usaha nulis-belajar"><summary>🍎 Muse bantu guru: RPP, soal, dan rubrik</summary><div class="body"><p><code>Buatkan RPP [mata pelajaran] kelas [kelas] topik [topik], 2 jam pelajaran, kegiatan yang bisa dilakukan di kelas sederhana.</code></p><p><code>Buatkan 10 soal dari materi ini beserta kunci dan rubrik penilaiannya: [tempel materi]</code></p><p>⚠️ Jangan masukkan data pribadi siswa. Nama, nilai, dan foto anak bukan buat dibagikan ke AI.</p></div></details>
 <details data-cat="cari-uang kerja-usaha"><summary>🏠 Muse bantu agen properti dari catatan suara</summary><div class="body"><p><code>Ini catatan saya soal rumah yang dijual: [tempel catatan]. Buatkan deskripsi listing yang menarik, sebutkan luas, kamar, lokasi, dan harga. Jangan ditambah-tambahi.</code></p><p><code>Buatkan daftar calon pembeli yang pernah bertanya, urutkan yang paling serius, dan draf follow-up sopan buat tiap orang. Saya yang kirim.</code></p></div></details>
 <details data-cat="kerja-usaha"><summary>🔨 Muse bantu kontraktor dan tukang: penawaran dan jadwal</summary><div class="body"><p><code>Buatkan penawaran pekerjaan [renovasi/pasang keramik/cat] ukuran [ukuran]: bahan, upah, total, dan lama pengerjaan. Rinci, jangan ada biaya siluman.</code></p><p><code>Catat pelanggan saya: nama, pekerjaan, alamat daerah, status. Tiap pagi ingatkan pekerjaan hari ini.</code></p></div></details>
-<details data-cat="kerja-usaha"><summary>🌾 Muse bantu petani: jadwal tanam dan catatan kebun</summary><div class="body"><p><code>Buatkan jadwal tanam [tanaman] di daerah saya: kapan semai, pupuk, dan panen. Ingatkan saya tiap tahapnya.</code></p><p><code>Catat pengeluaran kebun ini: [bibit/pupuk/upah]. Nanti hitungkan modal dan hasil panennya.</code></p><p>Cuaca dan harga pasar berubah. Minta Muse ambil info terbaru dan sebutkan sumbernya, keputusan tetap di petani.</p></div></details>
+<details data-cat="kerja-usaha pengingat"><summary>🌾 Muse bantu petani: jadwal tanam dan catatan kebun</summary><div class="body"><p><code>Buatkan jadwal tanam [tanaman] di daerah saya: kapan semai, pupuk, dan panen. Ingatkan saya tiap tahapnya.</code></p><p><code>Catat pengeluaran kebun ini: [bibit/pupuk/upah]. Nanti hitungkan modal dan hasil panennya.</code></p><p>Cuaca dan harga pasar berubah. Minta Muse ambil info terbaru dan sebutkan sumbernya, keputusan tetap di petani.</p></div></details>
 <details data-cat="kerja-usaha"><summary>🚚 Muse bantu sopir dan logistik: rute dan muatan</summary><div class="body"><p><code>Saya harus antar barang ke [daftar alamat]. Urutkan rutenya yang paling hemat jalan, perkirakan jam sampainya.</code></p><p><code>Catat muatan hari ini: barang, berat, tujuan, ongkos. Rekap penghasilan minggu ini.</code></p></div></details>
-<details data-cat="kerja-usaha"><summary>🏢 Muse bantu pegawai kantoran: brief pagi dan triage email</summary><div class="body"><p><code>Tiap pagi jam 07.00 kirim brief: jadwal hari ini, email penting yang belum dibalas, dan 3 tugas terpenting. Draf balasannya siapkan, saya yang kirim.</code></p><p>⚠️ Jangan suruh Muse menghapus email sendiri. Pernah ada kasus puluhan ribu email terhapus. Muse memilah dan menyiapkan, manusia yang memutuskan.</p></div></details>
+<details data-cat="kerja-usaha pengingat"><summary>🏢 Muse bantu pegawai kantoran: brief pagi dan triage email</summary><div class="body"><p><code>Tiap pagi jam 07.00 kirim brief: jadwal hari ini, email penting yang belum dibalas, dan 3 tugas terpenting. Draf balasannya siapkan, saya yang kirim.</code></p><p>⚠️ Jangan suruh Muse menghapus email sendiri. Pernah ada kasus puluhan ribu email terhapus. Muse memilah dan menyiapkan, manusia yang memutuskan.</p></div></details>
 <details data-cat="kerja-usaha aman"><summary>⚖️ Batas profesi teregulasi: kesehatan, hukum, keuangan</summary><div class="body"><p>Muse bisa membantu belajar, meriset, dan menyiapkan draf buat tenaga kesehatan, pengacara, dan akuntan.</p><p>Tapi Muse bukan dokter, bukan pengacara, bukan akuntan. Diagnosis, nasihat hukum final, dan laporan keuangan resmi tetap tanggung jawab profesionalnya.</p><p>Data pasien, klien, dan anak adalah data sensitif. Seminimum mungkin, dan ikuti aturan profesimu.</p></div></details>
 <details data-cat="pengingat"><summary>👁️ Muse pantau slot kosong: janji temu, tiket, dan antrean</summary><div class="body"><p>Slot layanan sering penuh. Minta Muse cek berkala dan kabari saat ada kosong. Kamu yang memutuskan dan memesan.</p><p><code>Tolong pantau [layanan/tiket] ini tiap pagi. Kalau ada slot kosong, kabari saya hari itu juga. Jangan pesan atau bayar sendiri. Berhenti memantau tanggal [tanggal].</code></p></div></details>
 <details data-cat="aman"><summary>📩 Foto surat atau pesan mencurigakan, Muse bantu cek penipuan</summary><div class="body"><p>Surat tagihan atau pesan hadiah bisa palsu. Foto, minta Muse cek tanda penipuan dan cari nama pengirimnya. Jangan telepon nomor di surat itu sebelum yakin.</p><p><code>Ini foto surat/pesan yang saya terima. Cek tanda penipuannya. Cari nama perusahaannya di internet. Jangan hubungi nomornya. Beri tahu saya aman atau abaikan, dengan alasan sederhana.</code></p></div></details>
@@ -546,7 +546,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <details data-cat="mulai kerja-usaha"><summary>📱💻 HP dan laptop bagi tugas: Muse kerja di mana</summary><div class="body"><p>HP buat foto, suara, persetujuan, dan cek cepat. Laptop buat dokumen panjang dan memeriksa hasil. Muse di cloud tetap kerja walau aplikasi ditutup. Jangan paksa satu perangkat mengerjakan semuanya.</p><p><code>Bantu saya bagi tugas ini antara HP, laptop, dan kamu yang kerja di latar: [tulis tugas]. Tulis siapa mengerjakan apa, dan kapan saya harus memeriksa atau menyetujui.</code></p></div></details>
 <details data-cat="mulai aman"><summary>🪟 Muse di laptop Windows: pasang aman, izin pelan-pelan</summary><div class="body"><p>Pasang dari Microsoft Store. Dua izin, file dan kendali komputer, boleh dilewati dulu. Nyalakan hanya yang perlu, satu per satu. Blokir folder penting.</p><p><code>Saya baru pasang Muse di Windows. Pandu saya periksa izin file dan kendali komputer satu per satu. Jelaskan gunanya dengan bahasa sederhana sebelum saya menyalakan apa pun.</code></p></div></details>
 <details data-cat="mulai aman"><summary>🍎 Muse di Mac: izin file jangan asal semua</summary><div class="body"><p>Full Disk Access artinya semua file, pikir dulu. Pilih baca saja dulu per aplikasi. Hapusan masuk Trash, tetap periksa sebelum kosongkan.</p><p><code>Saya pakai Muse di Mac. Bantu saya daftar aplikasi yang boleh kamu baca saja, yang boleh diubah, dan yang tidak boleh disentuh. Jangan ubah apa pun sebelum saya setuju.</code></p></div></details>
-<details data-cat="kerja-usaha aman"><summary>🌐 Muse di Chrome: enak, tapi logout dulu yang rahasia</summary><div class="body"><p>Ekstensi resmi Muse di panel samping Chrome. Muse bisa memakai situs yang sedang login, jadi logout dulu akun yang tidak boleh disentuh. Esc buat jeda dan ambil alih.</p><p><code>Temani saya kerja di Chrome ini: [tulis tugas]. Kerjakan di tab grupmu saja. Berhenti dan tanya saya sebelum mengirim, membayar, atau mengubah apa pun.</code></p></div></details>
+<details data-cat="mulai aman"><summary>🌐 Muse di Chrome: enak, tapi logout dulu yang rahasia</summary><div class="body"><p>Ekstensi resmi Muse di panel samping Chrome. Muse bisa memakai situs yang sedang login, jadi logout dulu akun yang tidak boleh disentuh. Esc buat jeda dan ambil alih.</p><p><code>Temani saya kerja di Chrome ini: [tulis tugas]. Kerjakan di tab grupmu saja. Berhenti dan tanya saya sebelum mengirim, membayar, atau mengubah apa pun.</code></p></div></details>
 <details data-cat="mulai"><summary>📱 Muse di Android saja: setup HP kentang tetap jalan</summary><div class="body"><p>Notifikasi nyala, baterai jangan dibatasi buat Muse, izin seperlunya saja. Foto dan suara jadi jalan masuk tercepat. Tugas berat biar Muse kerjakan di latar.</p><p><code>Saya cuma punya HP Android. Bantu saya atur cara kerja paling ringan: foto, suara, pengingat, dan persetujuan. Tugas berat kamu kerjakan di latar, laporkan ringkas saja.</code></p></div></details>
 <details data-cat="pengingat aman"><summary>🪙 Hemat kuota Muse: tugas jelas, pantauan ada berhentinya</summary><div class="body"><p>Tulis garis selesai dan titik berhenti di awal. Pantauan diam, lapor hanya saat berubah. Video jangan bakar kuota Muse, pakai generator khusus.</p><p><code>Buatkan pantauan ini hemat kuota: [yang dipantau]. Cek berkala, diam kalau tidak berubah, lapor hanya bila [syarat]. Berhenti tanggal [tanggal] atau bila saya bilang stop.</code></p></div></details>
 <details data-cat="aman"><summary>🛑 Tombol berhenti Muse: backup, cabut izin, ambil alih</summary><div class="body"><p>Backup dulu sebelum Muse menyentuh file penting. Hijau kerjakan saja, kuning tunjukkan dulu, merah tanya tiap kali. Stop tugas, cabut izin, logout, putus konektor bila perlu.</p><p><code>Sebelum mulai tugas ini, tuliskan: apa yang akan kamu ubah, apa yang tidak boleh disentuh, backup-nya di mana, dan cara saya menghentikanmu. Tunggu setuju saya.</code></p></div></details>
