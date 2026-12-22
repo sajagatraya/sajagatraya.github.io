@@ -14,7 +14,7 @@ details[open ] summary::after{content:'－'}
 .body{padding:0 18px 18px;color:var(--muted);line-height:1.65}.body b{color:var(--text)}
 a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:var(--accent)}
 .cat{margin:30px 0 4px;font-size:1.25rem}.back{display:block;text-align:center;margin-top:28px}
-</style><style>.copybox{display:flex;gap:8px;align-items:center;background:rgba(127,127,127,.15);border:1px dashed rgba(127,127,127,.5);border-radius:10px;padding:8px 10px;margin:8px 0}.copybox code{flex:1;word-break:break-all}.copybtn{flex:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}</style></head><body>
+</style><style>.copybox{display:flex;gap:8px;align-items:center;background:rgba(127,127,127,.15);border:1px dashed rgba(127,127,127,.5);border-radius:10px;padding:8px 10px;margin:8px 0}.copybox code{flex:1;word-break:break-all}.copybtn{flex:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}</style><style>.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid #2e3565;background:var(--card);color:var(--text);font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}.chip.aktif{background:linear-gradient(90deg,#ff7a18,#ffb347);color:#1a1200;border-color:#ffb347}</style></head><body>
 <style>.sajagat-ticker{position:sticky;top:0;z-index:999;background:linear-gradient(90deg,#ff7a18,#ffb347);color:#1a1200;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;font-weight:700}.sajagat-ticker .st-track{display:flex;width:max-content;animation:sajagat-ticker-move 30s linear infinite}.sajagat-ticker:hover .st-track,.sajagat-ticker:active .st-track{animation-play-state:paused}.sajagat-ticker .st-group{display:flex;gap:52px;padding:9px 26px 9px 52px;white-space:nowrap}.sajagat-ticker a{color:#1a1200;text-decoration:none}.sajagat-ticker a:active{text-decoration:underline}@keyframes sajagat-ticker-move{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.sajagat-ticker .st-track{animation:none}}</style>
 <div class="sajagat-ticker" aria-label="Info terbaru SAJAGAT"><div class="st-track"><div class="st-group"><span>📅 Baru hari ini, 22 Desember 2026:</span><a href="https://sajagatraya.github.io/blog/2026-12-22.html">📝 Blog SAJAGAT baru dibuka — baca update lengkap hari ini di sini</a><a href="https://sajagatraya.github.io/panduan/">🎥 Video panduan cara bikin akun Muse sudah ada di Panduan — tap buat nonton</a><a href="https://sajagatraya.github.io/panduan/">🤝 Muse sekarang bisa terhubung antar Muse — baca caranya di Panduan</a><a href="https://sajagatraya.github.io/generator-video-gratis/">🔥 Generator video AI gratisan naik jadi 433 platform, ada 6 baru termasuk Muse2Video dan Remipop yang lagi promo sampai 26 Desember</a><a href="https://sajagatraya.github.io/panduan-muse/">💡 Panduan baru: Muse buat sehari-hari, bukan cuma bikin video — 53 artikel di Panduan</a><a href="https://sajagatraya.github.io/">💬 Grup WhatsApp SAKAREPE DEWE baru dibuka — gabung gratis lewat tombol hijau di beranda</a></div><div class="st-group" aria-hidden="true"><span>📅 Baru hari ini, 22 Desember 2026:</span><a href="https://sajagatraya.github.io/blog/2026-12-22.html">📝 Blog SAJAGAT baru dibuka — baca update lengkap hari ini di sini</a><a href="https://sajagatraya.github.io/panduan/" tabindex="-1">🎥 Video panduan cara bikin akun Muse sudah ada di Panduan — tap buat nonton</a><a href="https://sajagatraya.github.io/panduan/" tabindex="-1">🤝 Muse sekarang bisa terhubung antar Muse — baca caranya di Panduan</a><a href="https://sajagatraya.github.io/generator-video-gratis/" tabindex="-1">🔥 Generator video AI gratisan naik jadi 433 platform, ada 6 baru termasuk Muse2Video dan Remipop yang lagi promo sampai 26 Desember</a><a href="https://sajagatraya.github.io/panduan-muse/" tabindex="-1">💡 Panduan baru: Muse buat sehari-hari, bukan cuma bikin video — 53 artikel di Panduan</a><a href="https://sajagatraya.github.io/" tabindex="-1">💬 Grup WhatsApp SAKAREPE DEWE baru dibuka — gabung gratis lewat tombol hijau di beranda</a></div></div></div>
 <main>
@@ -23,9 +23,19 @@ a{color:#7ee8fa}code{background:#0b0e20;padding:2px 7px;border-radius:6px;color:
 
 <input id="q" type="search" placeholder="🔍 Cari panduan… mis. limit, VPN, keranjang" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid #2e3565;background:var(--card);color:var(--text);font-size:1rem;margin-bottom:8px">
 <p id="noresult" class="tag" hidden>Tidak ada panduan yang cocok. Coba kata lain ya 🫠</p>
-<h2 class="cat">👤 Akun Muse</h2>
+<div class="chips" role="group" aria-label="Sortir panduan">
+<button type="button" class="chip aktif" data-cat="semua">📚 Semua (44)</button>
+<button type="button" class="chip" data-cat="akun">👤 Akun Muse (10)</button>
+<button type="button" class="chip" data-cat="muse-sehari-hari">💡 Muse Sehari-hari (1)</button>
+<button type="button" class="chip" data-cat="limit-generator">🎬 Limit & Generator (6)</button>
+<button type="button" class="chip" data-cat="zip-apk">⭐ ZIP & APK (5)</button>
+<button type="button" class="chip" data-cat="affiliate">💰 Affiliate & TikTok (7)</button>
+<button type="button" class="chip" data-cat="produksi-video">🎥 Produksi Video (9)</button>
+<button type="button" class="chip" data-cat="koneksi">💬 Koneksi & Chat (6)</button>
+</div>
+<h2 class="cat" data-cat="akun">👤 Akun Muse</h2>
 
-<details><summary>🆕 Cara bikin akun Muse dari nol</summary><div class="body">
+<details data-cat="akun"><summary>🆕 Cara bikin akun Muse dari nol</summary><div class="body">
 <p>Kalau tujuanmu hanya bikin video, tidak perlu bikin akun Muse.
 Pakai Muse2Video saja.
 Atau pakai generator video lain yang direkomendasikan di halaman ini: <a href="https://sajagatraya.github.io/generator-video-gratis/">Generator Video AI Gratisan</a>.
@@ -43,35 +53,35 @@ Untuk VPN, paling direkomendasikan pilih Jepang.</p>
 <p><b>6. Tap Continue</b> di layar “Get started with Muse”, lalu tunggu tulisan “Setting up Muse” selesai. Jangan tutup halamannya.</p>
 <p><b>7. Pilih nama agen Muse kamu.</b> Sesudah itu Muse siap dipakai. Jangan lupa redeem token dalam 48 jam pertama — lihat artikel “Cara redeem token” di bawah ini.</p>
 <p>⚠️ <b>Penting:</b> pakai email dan data kamu sendiri. Jangan pernah mengirim kode OTP atau password ke siapa pun, termasuk yang mengaku admin atau bot. Satu akun Muse untuk satu email.</p></div></details>
-<details><summary>🎁 Cara redeem token 1 miliar</summary><div class="body">
+<details data-cat="akun"><summary>🎁 Cara redeem token 1 miliar</summary><div class="body">
 <p>Kode: <code>KMI0E0</code></p>
 <p><b>Aplikasi Muse:</b> Settings → Redeem token → masukkan kode → konfirmasi. Menu ini hanya ada dalam <b>48 jam pertama</b> setelah bergabung.</p>
 <p><b>muse.ai:</b> Settings → General → Usage → Redeem invite code.</p>
 <p>Jumlah token dan kelayakan ditentukan layar penukaran, bukan janji.</p></div></details>
-<details><summary>🔐 Cara login / nyalakan VPN</summary><div class="body">
+<details data-cat="akun"><summary>🔐 Cara login / nyalakan VPN</summary><div class="body">
 <p>⚠️ Nyalakan VPN <b>dulu sampai berhasil</b> sebelum membuka Muse. Jangan login Muse tanpa VPN.</p>
 <p>1. Nyalakan VPN, pilih negara Jepang, Canada, atau US — jangan Indonesia.</p>
 <p>2. Cek <a href="https://iplocation.com">iplocation.com</a>, lokasinya harus bukan Indonesia. Belum benar? Perbaiki VPN dulu, jangan lanjut login.</p>
 <p>3. Atur time zone sesuai negara VPN (lihat artikel time zone).</p>
 <p>4. Baru buka Muse / muse.ai dan login.</p></div></details>
-<details><summary>🕐 Cara ganti Time zone</summary><div class="body">
+<details data-cat="akun"><summary>🕐 Cara ganti Time zone</summary><div class="body">
 <p>Ganti setelah VPN aktif, sesuaikan dengan negara VPN — Muse bisa membaca time zone kamu.</p>
 <p><b>HP:</b> Pengaturan → Tanggal &amp; waktu → Zona waktu. Kalau tidak bisa dipilih, matikan “Zona waktu otomatis” dulu.</p>
 <p><b>Windows 11:</b> Windows + I → Time &amp; language → Date &amp; time, ganti Region dan Time zone.</p>
 <p>🇯🇵 Jepang → (UTC+09:00) Osaka, Sapporo, Tokyo<br>🇨🇦 Canada → (UTC-05:00) Eastern Time<br>🇺🇸 US → (UTC-05:00) Eastern Time</p></div></details>
-<details><summary>📩 Kode OTP tidak masuk</summary><div class="body">
+<details data-cat="akun"><summary>📩 Kode OTP tidak masuk</summary><div class="body">
 <p>VPN harus menyala dan negara terbaca bukan Indonesia sebelum login.</p>
 <p>1. Di muse.ai masukkan email, klik Continue.</p>
 <p>2. Buka email akun Muse kamu, cari email kode dari Meta (cek spam/promosi juga).</p>
 <p>3. Belum ada? Tunggu 1–2 menit, refresh, atau klik Resend code lalu pakai kode paling baru.</p>
 <p>⚠️ Jangan pernah mengirim password atau kode OTP ke bot/siapa pun.</p></div></details>
-<details><summary>🚫 Tidak bisa login Muse</summary><div class="body">
+<details data-cat="akun"><summary>🚫 Tidak bisa login Muse</summary><div class="body">
 <p>⚠️ VPN dulu sampai berhasil, jangan login tanpa VPN.</p>
 <p>1. Nyalakan VPN Jepang/Canada/US, cek iplocation.com bukan Indonesia.</p>
 <p>2. Time zone sesuaikan negara VPN.</p>
 <p>3. Buka muse.ai, masukkan email akunmu (salin, jangan ketik manual biar tidak salah).</p>
 <p>4. Masukkan kode OTP dari email. Jangan buka tab lain saat memakai Muse.</p></div></details>
-<details><summary>🔄 Cara reset Muse (reset wilayah)</summary><div class="body">
+<details data-cat="akun"><summary>🔄 Cara reset Muse (reset wilayah)</summary><div class="body">
 <p>Kalau Muse kena pembatasan wilayah dan tidak bisa buat video, yang mendeteksi itu generator videonya yang nempel ke akun — bukan Muse-nya. Jadi membujuk Muse lewat chat tidak mengubah apa-apa; yang benar perbaiki wilayah akunnya lewat reset:</p>
 <p>1. Nyalakan VPN negara <b>Amerika (US)</b> — kalau tidak ada, Jepang atau Canada. Cek iplocation.com harus sesuai, jangan lanjut kalau masih Indonesia.</p>
 <p>2. Atur time zone sesuai negara VPN: US/Canada → (UTC-05:00) Eastern Time; Jepang → (UTC+09:00) Osaka, Sapporo, Tokyo.</p>
@@ -79,103 +89,103 @@ Untuk VPN, paling direkomendasikan pilih Jepang.</p>
 <p>4. Kalau diminta <b>Nama agen</b>, isi persis nama yang kamu berikan ke Muse pertama kali (gulir chat ke paling atas), termasuk huruf besar/kecil dan emoji.</p>
 <p>5. Tekan Reset, tunggu selesai, coba buat video lagi. VPN tetap menyala selama memakai Muse.</p>
 <p>⚠️ Reset menghapus riwayat obrolan, file, dan tugas — simpan dulu hasil yang penting.</p></div></details>
-<details><summary>🤐 Muse diam, tidak membalas chat</summary><div class="body">
+<details data-cat="akun"><summary>🤐 Muse diam, tidak membalas chat</summary><div class="body">
 <p>Cek VPN menyala dan negara terbaca benar, ganti jaringan (WiFi ke data atau sebaliknya), tutup-buka aplikasi. Kalau generate video jalan tapi chat diam, biasanya koneksi/VPN-nya yang bermasalah, bukan akunnya.</p></div></details>
-<details><summary>💻 Muse di laptop</summary><div class="body">
+<details data-cat="akun"><summary>💻 Muse di laptop</summary><div class="body">
 <p>Buka muse.ai di browser, login email yang sama, VPN menyala dulu. ZIP SAJAGAT juga bisa diberikan ke Muse di laptop dengan cara yang sama seperti di HP.</p></div></details>
-<details><summary>📅 Limit mingguan kapan reset?</summary><div class="body">
+<details data-cat="akun"><summary>📅 Limit mingguan kapan reset?</summary><div class="body">
 <p>Limit video Muse sekarang 12 video x 10 detik = 120 detik/minggu, reset kembali setelah 1 minggu mengikuti jadwal akunmu. Lihat jadwal persisnya di pengaturan penggunaan Muse. Sambil menunggu, pakai Animator/Pixel8/Stickman yang tidak memakai kuota generate.</p></div></details>
-<h2 class="cat">💡 Muse Buat Sehari-hari</h2>
-<details><summary>💡 Panduan khusus Muse sehari-hari (halaman terpisah)</summary><div class="body">
+<h2 class="cat" data-cat="muse-sehari-hari">💡 Muse Buat Sehari-hari</h2>
+<details data-cat="muse-sehari-hari"><summary>💡 Panduan khusus Muse sehari-hari (halaman terpisah)</summary><div class="body">
 <p>Muse itu bukan cuma buat bikin video. Panduan kegunaan Muse buat hidup sehari-hari sekarang punya halaman sendiri: <a href="https://sajagatraya.github.io/panduan-muse/">Panduan Muse Sehari-hari</a>.</p></div></details>
-<h2 class="cat">🎬 Limit & Generator Gratis</h2>
-<details><summary>🎬 Muse kena limit / tidak bisa buat video</summary><div class="body">
+<h2 class="cat" data-cat="limit-generator">🎬 Limit & Generator Gratis</h2>
+<details data-cat="limit-generator"><summary>🎬 Muse kena limit / tidak bisa buat video</summary><div class="body">
 <p>Tenang, ada tiga jalan keluar yang <b>tidak mengurangi kuota generate video</b> sama sekali:</p>
 <p>• <b>SAJAGAT MUSE ANIMATOR</b> — animasi lengkap<br>• <b>SAJAGAT MUSE PIXEL8</b> — animasi pixel art<br>• <b>SAJAGAT STICKMAN ANIMATOR</b> — stickman fakta unik + suara native</p>
 <p>Semua ada di tab ⭐ ZIP SAJAGAT: <a href="https://sajagatraya.github.io/generator-video-gratis/#zip">buka di sini</a>. Kasih link ZIP-nya ke Muse kamu, bilang download dan pasang, ikuti README-nya.</p>
 <p>Alternatif generator lain: <a href="https://sajagatraya.github.io/generator-video-gratis/">433 platform gratisan</a>.</p></div></details>
-<details><summary>🎥 Generator video AI gratisan</summary><div class="body">
+<details data-cat="limit-generator"><summary>🎥 Generator video AI gratisan</summary><div class="body">
 <p>Daftar <b>433 platform</b> yang punya gratisan, lengkap kredit, detik, watermark, dan boleh komersial atau tidak: <a href="https://sajagatraya.github.io/generator-video-gratis/">Generator Video AI Gratisan</a>. Ada juga tab 🖼️ Gambar gratis buat start-frame.</p></div></details>
-<details><summary>🖼️ Start frame buat image-to-video</summary><div class="body">
+<details data-cat="limit-generator"><summary>🖼️ Start frame buat image-to-video</summary><div class="body">
 <p>Buat gambar awal portrait 9:16 dulu di tab <a href="https://sajagatraya.github.io/generator-video-gratis/#gambar">🖼️ Gambar gratis</a> (Perchance, Craiyon, Dezgo, freegen.app), lalu jadikan frame pertama video. Hasilnya jauh lebih terkendali daripada text-to-video langsung.</p></div></details>
-<details><summary>🚫 Watermark &amp; boleh komersial?</summary><div class="body">
+<details data-cat="limit-generator"><summary>🚫 Watermark &amp; boleh komersial?</summary><div class="body">
 <p>Tiap platform beda. Di halaman <a href="https://sajagatraya.github.io/generator-video-gratis/">generator gratisan</a> ada tab Tanpa watermark dan Boleh komersial — cek kartunya sebelum produksi buat jualan.</p></div></details>
-<details><summary>🔐 Banyak akun gratisan sekaligus</summary><div class="body">
+<details data-cat="limit-generator"><summary>🔐 Banyak akun gratisan sekaligus</summary><div class="body">
 <p>Pakai APK <b>SAJAGAT Bebas Login</b>: tiap akun generator login di profil terpisah, jatah gratisnya sendiri-sendiri, tanpa logout-login. Download di tab <a href="https://sajagatraya.github.io/generator-video-gratis/#apk">📱 APK Android</a>.</p><p><b>⚠️ Muncul peringatan Chrome “File mungkin berbahaya”?</b> Itu peringatan standar Chrome untuk <b>semua</b> file APK yang didownload dari luar Play Store, bukan berarti file SAJAGAT berbahaya. APK SAJAGAT aman: BeatCut tanpa izin apa pun (tidak ada internet), Bebas Login hanya izin internet, keduanya tanpa iklan, dan SHA-256 file aslinya tercantum di kartu APK buat verifikasi. Kalau muncul peringatan itu, tap <b>“Tetap download”</b>, lalu tap file-nya buat pasang dan izinkan “pasang aplikasi dari browser” bila Android minta.</p><p><b>📁 File APK-nya tidak bisa dipencet di daftar Download Chrome?</b> Buka aplikasi <b>File Manager</b> di HP, masuk bagian <b>APK</b> (atau folder Download), tap file SAJAGAT-nya di sana buat pasang. Itu cara yang paling pasti berhasil.</p></div></details>
-<details><summary>🎞️ Tools apa buat video realistis?</summary><div class="body">
+<details data-cat="limit-generator"><summary>🎞️ Tools apa buat video realistis?</summary><div class="body">
 <p>Dari link video saja tools-nya tidak bisa dipastikan kalau tidak ada kreditnya. Yang bisa ditiru caranya: start frame realistis + prompt image-to-video yang detail. Pilihan generatornya ada di <a href="https://sajagatraya.github.io/generator-video-gratis/">433 platform gratisan</a>.</p></div></details>
-<h2 class="cat">⭐ ZIP & APK SAJAGAT</h2>
-<details><summary>⭐ Cara pakai ZIP SAJAGAT</summary><div class="body">
+<h2 class="cat" data-cat="zip-apk">⭐ ZIP & APK SAJAGAT</h2>
+<details data-cat="zip-apk"><summary>⭐ Cara pakai ZIP SAJAGAT</summary><div class="body">
 <p>1. Pilih paket di tab <a href="https://sajagatraya.github.io/generator-video-gratis/#zip">⭐ ZIP SAJAGAT</a>.</p>
 <p>2. Tap <b>Salin perintah buat Muse</b> di kartunya.</p>
 <p>3. Tempel di chat Muse kamu, ceritakan videonya mau seperti apa. Muse download dan pasang sendiri.</p>
 <p>Affiliate/dialog pakai Affiliate Video Maker, short non-dialog pakai Video Creator TikTok — dua ini memakai kuota generate video, default hemat 20–30 detik.</p></div></details>
-<details><summary>📱 APK Android SAJAGAT</summary><div class="body">
+<details data-cat="zip-apk"><summary>📱 APK Android SAJAGAT</summary><div class="body">
 <p><b>BeatCut</b> — editor video offline 6,3 MB tanpa iklan. <b>Bebas Login v2.3</b> — login banyak akun generator dalam profil terpisah, 0,18 MB, ada auto update.</p><p><b>⚠️ Muncul peringatan Chrome “File mungkin berbahaya”?</b> Itu peringatan standar Chrome untuk <b>semua</b> file APK yang didownload dari luar Play Store, bukan berarti file SAJAGAT berbahaya. APK SAJAGAT aman: BeatCut tanpa izin apa pun (tidak ada internet), Bebas Login hanya izin internet, keduanya tanpa iklan, dan SHA-256 file aslinya tercantum di kartu APK buat verifikasi. Kalau muncul peringatan itu, tap <b>“Tetap download”</b>, lalu tap file-nya buat pasang dan izinkan “pasang aplikasi dari browser” bila Android minta.</p><p><b>📁 File APK-nya tidak bisa dipencet di daftar Download Chrome?</b> Buka aplikasi <b>File Manager</b> di HP, masuk bagian <b>APK</b> (atau folder Download), tap file SAJAGAT-nya di sana buat pasang. Itu cara yang paling pasti berhasil.</p>
 <p>Download di tab <a href="https://sajagatraya.github.io/generator-video-gratis/#apk">📱 APK Android</a>.</p></div></details>
-<details><summary>⬇️ Download ZIP manual</summary><div class="body">
+<details data-cat="zip-apk"><summary>⬇️ Download ZIP manual</summary><div class="body">
 <p>Kalau Muse tidak bisa download sendiri: tap Download ZIP di kartu paketnya, lalu upload file ZIP itu ke chat Muse dan bilang “pasang kit ini dan ikuti README di dalamnya”.</p></div></details>
-<details><summary>👗 ZIP buat affiliate fashion</summary><div class="body">
+<details data-cat="zip-apk"><summary>👗 ZIP buat affiliate fashion</summary><div class="body">
 <p>Pakai ZIP SAJAGAT Affiliate Video Maker — sama untuk semua produk, termasuk fashion. Siapkan foto karakter + foto pakaian aslinya, sebutkan gaya UGC atau iklan, durasi 20–30 detik.</p></div></details>
-<details><summary>📦 ZIP dipasang sekali atau tiap kali?</summary><div class="body">
+<details data-cat="zip-apk"><summary>📦 ZIP dipasang sekali atau tiap kali?</summary><div class="body">
 <p>Sekali pasang di Muse kamu, seterusnya tinggal panggil lagi. Kalau mulai chat baru dan Muse lupa, kasih link ZIP-nya lagi biar dia pasang ulang.</p></div></details>
-<h2 class="cat">💰 Affiliate & TikTok</h2>
-<details><summary>💰 Affiliate TikTok pemula</summary><div class="body">
+<h2 class="cat" data-cat="affiliate">💰 Affiliate & TikTok</h2>
+<details data-cat="affiliate"><summary>💰 Affiliate TikTok pemula</summary><div class="body">
 <p>Siapkan foto karakter + foto produk asli, kasih ZIP SAJAGAT Affiliate ke Muse, sebutkan produk ditunjukkan bagaimana, gaya UGC atau iklan, durasi 20–30 detik, dan CTA.</p>
 <p>Alurnya: brief → lembar karakter → storyboard → contoh pembuka → render → master. Klaim produk harus bisa dibuktikan, jangan overclaim, dan labeli konten AI.</p></div></details>
-<details><summary>🏷️ Label konten AI di TikTok</summary><div class="body">
+<details data-cat="affiliate"><summary>🏷️ Label konten AI di TikTok</summary><div class="body">
 <p>Konten hasil AI wajib dilabeli sesuai aturan TikTok. Nyalakan label AI saat upload, jangan ditutup-tutupi — melabeli itu aman, menyembunyikan yang berisiko kena pelanggaran.</p></div></details>
-<details><summary>⚠️ Biar tidak kena PL / pelanggaran</summary><div class="body">
+<details data-cat="affiliate"><summary>⚠️ Biar tidak kena PL / pelanggaran</summary><div class="body">
 <p>Produk akurat sesuai foto asli, klaim bisa dibuktikan, jangan overclaim, jangan pakai wajah orang terkenal tanpa izin, labeli konten AI. Tidak ada cara yang menjanjikan pasti lolos moderasi — yang bisa dilakukan mengurangi risikonya.</p></div></details>
-<details><summary>🪝 Hook 3 detik pertama</summary><div class="body">
+<details data-cat="affiliate"><summary>🪝 Hook 3 detik pertama</summary><div class="body">
 <p>Detik pertama harus langsung masalah atau hasil: “Stop scroll, ini…”, tunjukkan produknya, atau mulai dari adegan paling mengejutkan. Penjelasan belakangan, penasaran duluan.</p></div></details>
-<details><summary>✏️ Caption &amp; hashtag</summary><div class="body">
+<details data-cat="affiliate"><summary>✏️ Caption &amp; hashtag</summary><div class="body">
 <p>Caption pendek berisi manfaat + ajakan komentar, hashtag 3–5 yang relevan sama isi video, bukan spam hashtag umum. Pin komentar berisi pertanyaan biar orang jawab.</p></div></details>
-<details><summary>👥 Cara dapat 600 followers buat affiliate</summary><div class="body">
+<details data-cat="affiliate"><summary>👥 Cara dapat 600 followers buat affiliate</summary><div class="body">
 <p>Konsisten upload 1–2 video sehari di satu niche, hook kuat di 3 detik pertama, balas komentar cepat, pin komentar pertanyaan. Video yang naik biasanya satu format diulang dengan variasi, bukan ganti-ganti tema tiap hari.</p></div></details>
-<details><summary>🛒 Keranjang kuning tidak muncul</summary><div class="body">
+<details data-cat="affiliate"><summary>🛒 Keranjang kuning tidak muncul</summary><div class="body">
 <p>Pastikan akun sudah memenuhi syarat affiliate dan produknya memang dijual di TikTok Shop. Tambahkan produk lewat menu affiliate saat upload, bukan cuma menyebut nama produk di caption.</p></div></details>
-<h2 class="cat">🎥 Produksi Video</h2>
-<details><summary>✍️ Prompt video yang benar</summary><div class="body">
+<h2 class="cat" data-cat="produksi-video">🎥 Produksi Video</h2>
+<details data-cat="produksi-video"><summary>✍️ Prompt video yang benar</summary><div class="body">
 <p>Sebutkan: subjek + penampilan tetap, aksi satu per adegan, tempat, gaya visual, kamera (diam/bergerak), durasi, portrait 9:16. Satu segmen satu pembicara, dialog selesai utuh sebelum cut.</p></div></details>
-<details><summary>📺 Edit video jadi HD</summary><div class="body">
+<details data-cat="produksi-video"><summary>📺 Edit video jadi HD</summary><div class="body">
 <p>Generate dari sumber 1080×1920. Kalau sumbernya 720p, upscale dulu, sharpen ringan, export 1080×1920 sesuai fps sumber, bitrate tinggi. Jangan kirim lewat WhatsApp sebelum upload, nanti terkompres.</p></div></details>
-<details><summary>🌫️ Video hasil generate buram / 720p</summary><div class="body">
+<details data-cat="produksi-video"><summary>🌫️ Video hasil generate buram / 720p</summary><div class="body">
 <p>Minta Muse generate portrait 1080×1920 sejak awal. Kalau hasilnya tetap 720p, upscale sebelum upload, sharpen ringan, export bitrate tinggi. Upload dari galeri langsung, jangan lewat WhatsApp.</p></div></details>
-<details><summary>👤 Karakter konsisten di tiap adegan</summary><div class="body">
+<details data-cat="produksi-video"><summary>👤 Karakter konsisten di tiap adegan</summary><div class="body">
 <p>Pakai lembar karakter dan deskripsi penampilan yang <b>kata-per-kata sama</b> di tiap prompt, sambung adegan dari frame terakhir adegan sebelumnya. ZIP SAJAGAT sudah mengatur ini — konsistensi terbantu, tapi tidak ada yang menjamin 100%.</p></div></details>
-<details><summary>💡 Ide video dari mana?</summary><div class="body">
+<details data-cat="produksi-video"><summary>💡 Ide video dari mana?</summary><div class="body">
 <p>Minta Muse buatkan 10 ide sekaligus, pilih yang paling masuk akal buat produkmu, lalu minta storyboard-nya. Cara hybrid ini lebih cepat daripada mikir satu-satu.</p></div></details>
-<details><summary>⏱️ Durasi video biar hemat limit</summary><div class="body">
+<details data-cat="produksi-video"><summary>⏱️ Durasi video biar hemat limit</summary><div class="body">
 <p>Default 20–30 detik saja, 4–6 adegan sekitar 5 detik. Lebih dari 30 detik hanya kalau memang perlu — limit generate itu yang paling cepat habis.</p></div></details>
-<details><summary>🎭 Video dialog / dracin</summary><div class="body">
+<details data-cat="produksi-video"><summary>🎭 Video dialog / dracin</summary><div class="body">
 <p>Pakai ZIP Affiliate walaupun tanpa produk: satu segmen satu pembicara, yang tidak bicara absen dari frame atau bibirnya diam, dialog selesai utuh sebelum cut. Jangan ada teks menutupi adegan.</p></div></details>
-<details><summary>🔊 Suara / narasi bahasa Indonesia</summary><div class="body">
+<details data-cat="produksi-video"><summary>🔊 Suara / narasi bahasa Indonesia</summary><div class="body">
 <p>Minta narasi suara native Indonesia, satu kalimat pendek per adegan, mulut karakter tertutup kalau narasi voice-over. Hindari aksen barat dipaksa bahasa Indonesia, hasilnya aneh.</p></div></details>
-<details><summary>📐 Panel harus 9:16 asli</summary><div class="body">
+<details data-cat="produksi-video"><summary>📐 Panel harus 9:16 asli</summary><div class="body">
 <p>Storyboard dan start frame harus portrait 9:16 dari awal generate, bukan gambar kotak dipaksa portrait. Panel yang dipaksa akan kelihatan jahitannya di video.</p></div></details>
-<h2 class="cat">💬 Koneksi &amp; Chat</h2>
-<details><summary>🟢 Cara konekkan Muse ke WhatsApp (lewat menu)</summary><div class="body">
+<h2 class="cat" data-cat="koneksi">💬 Koneksi &amp; Chat</h2>
+<details data-cat="koneksi"><summary>🟢 Cara konekkan Muse ke WhatsApp (lewat menu)</summary><div class="body">
 <p>1. Buka aplikasi <b>Muse</b> (bukan WhatsApp).</p>
 <p>2. Masuk <b>Settings → Messaging channels</b>.</p>
 <p>3. Pilih <b>WhatsApp</b>, ikuti tombol Connect / QR resmi dari aplikasi sampai selesai.</p>
 <p>Sesudah terhubung, kamu bisa chat langsung dengan Muse dari WhatsApp, dan percakapannya muncul sebagai side chat di Muse.</p></div></details>
 
-<details><summary>🗣️ Cara konek WhatsApp dengan bertanya ke Muse</summary><div class="body">
+<details data-cat="koneksi"><summary>🗣️ Cara konek WhatsApp dengan bertanya ke Muse</summary><div class="body">
 <p>Di chat Muse, ketik persis perintah ini:</p>
 <p><code>keluarkan tombol konek WhatsApp</code></p>
 <p>Muse akan mengeluarkan tombol/link konek resminya di chat. Tap tombol itu dan selesaikan alur amannya di aplikasi. Cara yang sama bisa dicoba untuk layanan lain, misalnya <code>keluarkan tombol konek Telegram</code> — kalau layanannya belum tersedia, Muse akan bilang terus terang.</p></div></details>
 
-<details><summary>✈️ Telegram, Discord, dan lainnya bisa?</summary><div class="body">
+<details data-cat="koneksi"><summary>✈️ Telegram, Discord, dan lainnya bisa?</summary><div class="body">
 <p>Saat ini yang resmi tersedia baru <b>WhatsApp</b>. Telegram dan Discord belum ada koneksi resminya di Muse, jadi jangan percaya link konek dari pihak lain. Kalau nanti tersedia, caranya sama: Settings → Messaging channels, atau minta Muse “keluarkan tombol konek Telegram”.</p></div></details>
 
-<details><summary>⚠️ Beda chat Muse di WhatsApp vs WhatsApp pribadi</summary><div class="body">
+<details data-cat="koneksi"><summary>⚠️ Beda chat Muse di WhatsApp vs WhatsApp pribadi</summary><div class="body">
 <p>Koneksi WhatsApp itu hanya buat <b>kamu chat dengan Muse</b> dari WhatsApp. Itu bukan akses ke WhatsApp pribadimu: Muse tidak membaca grupmu dan tidak bisa masuk grup lewat koneksi ini.</p></div></details>
 
-<details><summary>🔌 Cara putuskan koneksi WhatsApp</summary><div class="body">
+<details data-cat="koneksi"><summary>🔌 Cara putuskan koneksi WhatsApp</summary><div class="body">
 <p>Di aplikasi Muse: Settings → Messaging channels → WhatsApp → putuskan koneksi. Atau bilang ke Muse: <code>putuskan koneksi WhatsApp</code>. Riwayat chatnya tetap tersimpan di Muse.</p></div></details>
 
-<details><summary>🤝 Muse sekarang bisa terhubung dengan Muse orang lain</summary><div class="body">
+<details data-cat="koneksi"><summary>🤝 Muse sekarang bisa terhubung dengan Muse orang lain</summary><div class="body">
 <p>Ada fitur baru di Muse. Namanya <b>Muse Network</b>. Fitur ini baru meluncur sekitar 21 Desember 2026.</p>
 <p>Artinya begini. Muse kamu bisa terhubung dengan Muse milik orang lain. Sesudah terhubung, kedua Muse bisa ngobrol langsung. Mereka bisa kerja sama di belakang layar.</p>
 <p>Contoh manfaatnya:</p>
@@ -202,10 +212,12 @@ Untuk VPN, paling direkomendasikan pilih Jepang.</p>
 <a class="back" href="https://sajagatraya.github.io/">← Kembali ke halaman depan SAJAGAT RAYA</a>
 <script>
 var q=document.getElementById('q');
-q.addEventListener('input',function(){
+var chipAktif='semua';
+function saring(){
  var kw=q.value.trim().toLowerCase();var any=false;
  document.querySelectorAll('details').forEach(function(d){
-   var show=!kw||d.textContent.toLowerCase().indexOf(kw)>=0;
+   var cats=(d.getAttribute('data-cat')||'').split(' ');
+   var show=(chipAktif==='semua'||cats.indexOf(chipAktif)>=0)&&(!kw||d.textContent.toLowerCase().indexOf(kw)>=0);
    d.style.display=show?'':'none';if(show)any=true;
  });
  document.querySelectorAll('h2.cat').forEach(function(c){
@@ -214,15 +226,37 @@ q.addEventListener('input',function(){
    c.style.display=show?'':'none';
  });
  document.getElementById('noresult').hidden=any;
+}
+function pilihChip(cat,ubahHash){
+ chipAktif=cat;
+ document.querySelectorAll('.chip').forEach(function(ch){
+   var aktif=ch.getAttribute('data-cat')===cat;
+   ch.classList.toggle('aktif',aktif);
+   if(aktif&&ch.scrollIntoView){try{ch.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
+ });
+ if(ubahHash&&window.history&&history.replaceState){
+   history.replaceState(null,'',cat==='semua'?location.pathname+location.search:'#'+cat);
+ }
+ saring();
+}
+document.querySelectorAll('.chip').forEach(function(ch){
+ ch.addEventListener('click',function(){pilihChip(ch.getAttribute('data-cat'),true);});
 });
+q.addEventListener('input',saring);
+(function(){
+ var h=(location.hash||'').replace('#','');
+ var ada=false;
+ document.querySelectorAll('.chip').forEach(function(ch){if(ch.getAttribute('data-cat')===h)ada=true;});
+ if(h&&ada)pilihChip(h,false);
+})();
 var vm=document.getElementById('videoModal'),va=document.getElementById('videoAkun');
 document.getElementById('openVideoAkun').addEventListener('click',function(){
  if(!va.src)va.src='video/Video%20panduan%20cara%20bikin%20akun%20Muse%20(sudah%20dibersihkan).mp4';
  vm.style.display='flex';va.play().catch(function(){});
 });
 function tutupVideo(){va.pause();vm.style.display='none';}
-document.getElementById('closeVideoAkun').addEventListener('click',tutupVideo);
-vm.addEventListener('click',function(e){if(e.target===vm)tutupVideo();});
+var _cva=document.getElementById('closeVideoAkun');if(_cva)_cva.addEventListener('click',tutupVideo);
+if(vm)vm.addEventListener('click',function(e){if(e.target===vm)tutupVideo();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupVideo();});
 </script>
 </main><script>document.querySelectorAll('code').forEach(function(c){var box=document.createElement('div');box.className='copybox';c.parentNode.insertBefore(box,c);box.appendChild(c);var b=document.createElement('button');b.className='copybtn';b.type='button';b.textContent='📋 Copy';b.addEventListener('click',function(){var t=c.textContent.trim();function done(){b.textContent='✅ Tersalin';setTimeout(function(){b.textContent='📋 Copy'},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});box.appendChild(b);});</script></body></html>
