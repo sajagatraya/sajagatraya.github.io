@@ -324,4 +324,5 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(x){x.addEventL
 new MutationObserver(function(){if(document.documentElement.classList.contains('sajagat-mudah'))batasi();}).observe(document.getElementById('grid')||document.body,{childList:true});
 setTimeout(batasi,300);})();
 </script>
+<script>document.addEventListener('click',function(e){var t=e.target.closest('.tab,.chip,[data-tab]');if(!t)return;setTimeout(function(){var g=document.getElementById('grid')||document.getElementById('hero')||document.querySelector('main');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});},80);});</script>
 </body></html>
