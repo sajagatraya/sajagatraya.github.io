@@ -58,4 +58,23 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <a class="btn green" href="https://sajagatraya.github.io/">Ke beranda SAJAGAT</a>
 <h2>Info limit Muse diperbarui</h2>
 <p>Di halaman generator dan Panduan, keterangan limit Muse diperbarui jadi yang sebenarnya: <b>12 video × 10 detik = 120 detik per minggu</b>, reset setelah 1 minggu. Karena itu alternatif gratis harian di halaman generator bisa lebih longgar dari jatah Muse.</p>
-</main></body></html>
+</main><!-- Mode Mudah v2: isi sedikit -->
+<style>
+.mudah-ringkas{display:none}
+html.sajagat-mudah .mudah-ringkas{display:block;background:#111;color:#fff;padding:18px;border:3px solid #ffd54d;border-radius:16px;margin:14px}
+html.sajagat-mudah .mudah-ringkas h2{margin:0 0 8px}
+html.sajagat-mudah .lede,html.sajagat-mudah .dateline,html.sajagat-mudah .tag,html.sajagat-mudah .kind,html.sajagat-mudah .free,html.sajagat-mudah .hero,html.sajagat-mudah #q,html.sajagat-mudah #sort,html.sajagat-mudah #cat,html.sajagat-mudah #count,html.sajagat-mudah .chips,html.sajagat-mudah .badge,html.sajagat-mudah details .facts,html.sajagat-mudah .note,html.sajagat-mudah .src{display:none!important}
+html.sajagat-mudah .card.mudah-sembunyi{display:none!important}
+html.sajagat-mudah .mudah-lihat-semua{display:none;width:calc(100% - 28px);margin:14px;min-height:64px;font-size:24px;font-weight:800;background:#ffd54d;color:#000;border-radius:14px}
+html.sajagat-mudah .mudah-lihat-semua.tampil{display:block}
+</style>
+<div class="mudah-ringkas"><h2>Kabar baru SAJAGAT</h2><p>Baca yang paling atas dulu.</p><p>Sedikit saja. Tidak usah semua.</p></div>
+<button type="button" class="mudah-lihat-semua">Lihat semua</button>
+<script>
+(function(){var r=document.querySelector('.mudah-ringkas'),mb=document.querySelector('.sajagat-modebar');if(r&&mb)mb.after(r);function batasi(){var mudah=document.documentElement.classList.contains('sajagat-mudah');var cards=document.querySelectorAll('#grid .card');cards.forEach(function(c,i){c.classList.toggle('mudah-sembunyi',mudah&&i>=6);});var b=document.querySelector('.mudah-lihat-semua');if(b)b.classList.toggle('tampil',mudah&&cards.length>6);if(mudah)document.querySelectorAll('details').forEach(function(x){x.removeAttribute('open');});}
+var b=document.querySelector('.mudah-lihat-semua');if(b)b.addEventListener('click',function(){document.querySelectorAll('.card.mudah-sembunyi').forEach(function(c){c.classList.remove('mudah-sembunyi');});b.classList.remove('tampil');});
+document.querySelectorAll('[data-sajagat-mode]').forEach(function(x){x.addEventListener('click',function(){setTimeout(batasi,50);});});
+new MutationObserver(function(){if(document.documentElement.classList.contains('sajagat-mudah'))batasi();}).observe(document.getElementById('grid')||document.body,{childList:true});
+setTimeout(batasi,300);})();
+</script>
+</body></html>
