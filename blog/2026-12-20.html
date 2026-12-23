@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Update 20 Desember 2026: SAJAGAT mandiri, 756 platform, ZIP ide cerita, Virtual Office berkucing — Blog SAJAGAT</title>
 <meta name="description" content="Blog SAJAGAT: kabar update harian SAJAGAT RAYA."><style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1420;color:#eef2f8;line-height:1.65}main{max-width:760px;margin:0 auto;padding:18px 16px 60px}h1{font-size:28px;line-height:1.25}h2{font-size:21px;margin-top:30px;color:#ffb347}h3{font-size:17px;margin-top:22px}a{color:#7cc4ff}.meta{color:#9fb0c3;font-size:14px}.card{background:#182236;border:1px solid #2a3a57;border-radius:16px;padding:18px;margin:14px 0}.card h2{margin-top:0}.btn{display:inline-block;background:linear-gradient(135deg,#ff7a18,#ffb347);color:#1a1200;font-weight:800;padding:11px 18px;border-radius:12px;text-decoration:none;margin:6px 6px 6px 0}.btn.green{background:linear-gradient(135deg,#22c55e,#4ade80)}ul{padding-left:22px}li{margin:6px 0}.tag{display:inline-block;background:#24365a;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}</style></head><body>
 <!-- SAJAGAT Mode Mudah/Lengkap -->
@@ -31,9 +32,9 @@ html.sajagat-mudah .sajagat-ticker,html.sajagat-mudah small,html.sajagat-mudah .
 </style>
 <header class="sajagat-top"><a class="sajagat-brand" href="https://sajagatraya.github.io/">SAJAGAT&nbsp;<span>RAYA</span></a><div class="sajagat-modepilih" role="group" aria-label="Pilih tampilan"><button type="button" data-sajagat-mode="mudah" aria-pressed="false">😊 Mudah</button><button type="button" data-sajagat-mode="lengkap" aria-pressed="false">⚙️ Lengkap</button></div></header>
 <script>
-(function(){var KEY='sajagat-mode';function apply(m){var mudah=m==='mudah';document.documentElement.classList.toggle('sajagat-mudah',mudah);document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-sajagat-mode')===m));});var h=document.querySelector('[data-sm-hint]');if(h)h.textContent=mudah?'Mode Mudah aktif. Huruf besar, tombol besar.':'Mode Lengkap aktif, seperti tampilan biasa.';}
+(function(){var KEY='sajagat-mode-v2';function apply(m){var mudah=m==='mudah';document.documentElement.classList.toggle('sajagat-mudah',mudah);document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-sajagat-mode')===m));});var h=document.querySelector('[data-sm-hint]');if(h)h.textContent=mudah?'Mode Mudah aktif. Huruf besar, tombol besar.':'Mode Lengkap aktif, seperti tampilan biasa.';}
 var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
-apply(saved==='lengkap'?'lengkap':'mudah');
+apply(saved==='mudah'?'mudah':'lengkap');
 document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-sajagat-mode');try{localStorage.setItem(KEY,m);}catch(e){}apply(m);});});})();
 </script>
 <!-- /SAJAGAT Mode Mudah/Lengkap -->
@@ -220,5 +221,36 @@ html.sajagat-mudah .tab,html.sajagat-mudah .chip{height:auto!important;min-heigh
 .sajagat-bottomnav>a,.sajagat-bottomnav>button{min-width:0;padding:4px 2px}
 @media(max-width:480px){html.sajagat-mudah body .sajagat-bottomnav>a,html.sajagat-mudah body .sajagat-bottomnav>button{font-size:13px!important}.sajagat-bottomnav .bn-ico{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* === QA fix 23 Des: kontras, overlap, default Lengkap === */
+:root{color-scheme:light}
+html{color-scheme:light}
+body{padding-bottom:112px!important}
+.sajagat-top{background:#fffbf3!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:999!important;box-shadow:0 2px 14px rgba(124,45,18,.10)}
+html.sajagat-mudah body .sajagat-top{position:sticky!important;top:0!important;background:#fff!important}
+.filters{top:78px!important;background:#fff6e9!important;z-index:60!important}
+html.sajagat-mudah .filters{background:#fff!important;top:78px!important}
+.tab,.chip{background:#fff!important;color:#1c1917!important;border:2px solid #d6c3a3!important}
+.tab[aria-selected="true"],.chip.aktif,.chip[aria-pressed="true"]{background:#c2410c!important;color:#fff!important;border-color:#c2410c!important}
+html.sajagat-mudah .tab[aria-selected="true"],html.sajagat-mudah .chip.aktif{background:#000!important;color:#fde047!important;border-color:#000!important}
+main article,main .card,main .zip-card{background:#fff!important;color:#1c1917!important}
+main article a,main .card a{color:#9a3412}
+html.sajagat-mudah main article,html.sajagat-mudah main .card{background:#fff!important;color:#000!important}
+html:not(.sajagat-mudah) .mudah-lihat-semua{display:none!important}
+html.sajagat-mudah .mudah-lihat-semua.tampil{display:block!important;position:static!important;width:100%!important;margin:16px auto!important}
+/* Lengkap mewah di semua ukuran, ringan */
+html:not(.sajagat-mudah) h1{background:linear-gradient(92deg,#7c2d12,#c2410c 48%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html:not(.sajagat-mudah) .sajagat-kabar{background:linear-gradient(100deg,#7c2d12,#ea580c,#f59e0b,#ea580c)!important;background-size:220% 100%!important;animation:sajagat-shine 9s ease infinite}
+html:not(.sajagat-mudah) main{animation:sajagat-naik .5s ease both}
+html:not(.sajagat-mudah) .card,html:not(.sajagat-mudah) .pintu-masuk,html:not(.sajagat-mudah) details[data-cat]{transition:transform .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* QA auditor fix: filter HP tidak menelan layar, meta kontras, header Mudah sticky */
+@media(max-width:700px){.filters{position:static!important;top:auto!important}}
+.meta,main .meta{color:#475569!important}
+html.sajagat-mudah,html.sajagat-mudah body{overflow-x:clip!important}
+.sajagat-modepilih button[aria-pressed="true"]{background:#9a3412!important;color:#fff!important}
 </style>
 </body></html>
