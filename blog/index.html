@@ -238,4 +238,47 @@ html:not(.sajagat-mudah) .card,html:not(.sajagat-mudah) .pintu-masuk,html:not(.s
 html.sajagat-mudah,html.sajagat-mudah body{overflow-x:clip!important}
 .sajagat-modepilih button[aria-pressed="true"]{background:#9a3412!important;color:#fff!important}
 </style>
+<style id="qa-dark-fix-23des">
+/* QA 23 Des: HP mode gelap — paksa palet terang utuh, variabel lama tidak boleh bocor */
+html{color-scheme:light!important;forced-color-adjust:none}
+:root{--bg:#fff6e9!important;--card:#ffffff!important;--card2:#fff7ea!important;--text:#1c1917!important;--ink:#1c1917!important;--muted:#44403c!important;--accent:#9a3412!important;--accent2:#075985!important;--line:#d6a05a!important;--soft:#ffedd5!important;--coral:#9a3412!important;--amber:#92400e!important;--lime:#d9f99d!important;--kartu:#ffffff!important;--garis:#e7c9a9!important}
+@media(prefers-color-scheme:dark){:root{--bg:#fff6e9!important;--card:#ffffff!important;--card2:#fff7ea!important;--text:#1c1917!important;--ink:#1c1917!important;--muted:#44403c!important;--accent:#9a3412!important;--accent2:#075985!important;--line:#d6a05a!important;--soft:#ffedd5!important;--coral:#9a3412!important;--amber:#92400e!important;--lime:#d9f99d!important;--kartu:#ffffff!important;--garis:#e7c9a9!important}}
+body{background:#fff6e9!important;color:#1c1917!important}
+h1,h2,h3{color:#7c2d12!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#7c2d12!important;overflow-wrap:break-word;scroll-margin-top:96px}
+main{scroll-margin-top:96px}
+a{color:#9a3412!important}
+.sajagat-hero-visual h2,.sajagat-hero-visual p,.sajagat-hero-visual span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:transparent!important}
+.sajagat-kabar,.sajagat-kabar span{color:#ffffff!important}
+.sajagat-kabar .kb-cta{background:#ffffff!important;color:#7c2d12!important}
+.sajagat-kabar-lain,.sajagat-kabar-lain summary,.sajagat-kabar-lain a{background:#ffffff!important;color:#9a3412!important}
+.sajagat-top{background:#fff6e9!important}
+.sajagat-bottomnav a{color:#44403c!important}
+.sajagat-bottomnav a.aktif,.sajagat-bottomnav button.aktif{color:#9a3412!important}
+.sajagat-sheet a{color:#1c1917!important}
+a.tombol-pintu,.pintu-muse a.tombol-pintu{color:#ffffff!important}
+input,select,textarea{background:#ffffff!important;color:#1c1917!important;border-color:#d6a05a!important}
+input::placeholder,textarea::placeholder{color:#57534e!important;opacity:1!important}
+.tag,.badge,.chip,.kind,.dateline .tag{background:#fff7ea!important;color:#431407!important;border-color:#fdba74!important}
+.chip.aktif,.tab[aria-selected="true"]{background:#c2410c!important;color:#ffffff!important;border-color:#c2410c!important}
+code{background:#ffedd5!important;color:#7c2d12!important}
+pre{background:#1c1917!important;color:#ffffff!important}
+pre code{background:transparent!important;color:#ffffff!important}
+.seconds{color:#166534!important}.dd-mid{color:#92400e!important}.dd-bad{color:#b91c1c!important}.dd-good{color:#166534!important}
+.copy-url,.copy-prompt{background:#166534!important;color:#ffffff!important}
+section[style*="182236"]{background:#ffffff!important;color:#1c1917!important;border-color:#e7c9a9!important}
+.card,details,article{background:#ffffff!important;color:#1c1917!important}
+.hero{background:#d9f99d!important;color:#1a2e05!important}
+.hero h2,.hero p{color:#1a2e05!important;-webkit-text-fill-color:#1a2e05!important}
+html.sajagat-mudah body{background:#000000!important;color:#ffffff!important}
+html.sajagat-mudah h1,html.sajagat-mudah h2,html.sajagat-mudah h3{color:#ffd54d!important;-webkit-text-fill-color:#ffd54d!important}
+html.sajagat-mudah a{color:#7ee8fa!important}
+html.sajagat-mudah .card,html.sajagat-mudah details,html.sajagat-mudah article,html.sajagat-mudah section{background:#111111!important;color:#ffffff!important}
+html.sajagat-mudah .tag,html.sajagat-mudah .chip,html.sajagat-mudah .badge{background:#000000!important;color:#ffffff!important}
+html.sajagat-mudah .chip.aktif,html.sajagat-mudah .tab[aria-selected="true"]{background:#000000!important;color:#fde047!important}
+html.sajagat-mudah input,html.sajagat-mudah select,html.sajagat-mudah textarea{background:#ffffff!important;color:#000000!important}
+html.sajagat-mudah .sajagat-top{background:#ffffff!important}
+html.sajagat-mudah .sajagat-kabar,html.sajagat-mudah .sajagat-kabar span{background:#000000!important;color:#ffffff!important}
+html.sajagat-mudah .sajagat-kabar .kb-cta{background:#ffd54d!important;color:#000000!important}
+.btn,a[style*="linear-gradient"]{color:#1a1200!important}
+</style>
 </body></html>
