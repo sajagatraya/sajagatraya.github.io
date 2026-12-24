@@ -1629,4 +1629,29 @@ document.addEventListener('click',function(e){
 
 
 
+
+<style id="mode-mudah-benar-mudah">
+/* Mode Mudah = sedikit pilihan, bukan cuma huruf besar */
+html.sajagat-mudah .sajagat-kabar,html.sajagat-mudah .sajagat-kabar-lain,html.sajagat-mudah .sajagat-ticker,html.sajagat-mudah .sajagat-sheet,html.sajagat-mudah .mudah-ringkas{display:none!important}
+html.sajagat-mudah body .chips,html.sajagat-mudah body .tabs{display:none!important}
+html.sajagat-mudah .sajagat-bottomnav .bn-sembunyi-mudah{display:none!important}
+html.sajagat-mudah .sajagat-bottomnav{grid-template-columns:repeat(3,1fr)!important}
+html.sajagat-mudah #baru-mulai-toggle{display:none!important}
+html.sajagat-mudah #dua-pintu[hidden]{display:grid!important}
+html.sajagat-mudah a.card,html.sajagat-mudah .sajagat-hero-visual,html.sajagat-mudah .video-muse-thumb{display:none!important}
+html.sajagat-mudah .filters,html.sajagat-mudah .tabs,html.sajagat-mudah .chips{display:none!important}
+html.sajagat-mudah .card:not(.mudah-utama){display:none!important}
+html.sajagat-mudah details[data-cat]:not(.mudah-utama){display:none!important}
+html.sajagat-mudah .prompt-limit-sajagat{display:block!important}
+</style>
+<script>
+(function(){
+ function tandai(){
+  document.querySelectorAll('.sajagat-bottomnav > *').forEach(function(e,i){if(i>=3)e.classList.add('bn-sembunyi-mudah')});
+  document.querySelectorAll('.card').forEach(function(e){var t=e.textContent||'';if(/LoreMotion|Viggle|Ludyte/.test(t)&&!/Dewasa|Face Swap/.test(t))e.classList.add('mudah-utama')});
+  document.querySelectorAll('details[data-cat]').forEach(function(e,i){if(i<6)e.classList.add('mudah-utama')});
+ }
+ tandai(); setInterval(tandai,1500);
+})();
+</script>
 </body></html>

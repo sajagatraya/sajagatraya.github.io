@@ -822,6 +822,14 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <span class="video-muse-play">▶ Putar</span>
 </button><p><b style="color:#ffd166">Muse bukan sekadar generator video.</b><br>Tap thumbnail buat nonton ceritanya.</p></div>
 </div>
+
+<div class="prompt-limit-sajagat" style="border:3px solid #ffd166;border-radius:20px;padding:18px;margin:16px 0;background:#111827;color:#fff">
+<h3 style="margin:0 0 8px">🙋 Muse kena limit atau tidak bisa bikin video?</h3>
+<p style="margin:0 0 12px">Tidak bisa prompt? Biar Muse yang kerja. Tap tombol besar ini, tempel ke Muse kamu, kirim foto produk. Muse yang bikin storyboard, gambar, dan videonya pakai ZIP SAJAGAT Affiliate dan generator gratis terbukti.</p>
+<button type="button" data-prompt-limit style="display:block;width:100%;min-height:64px;border:0;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-size:20px;font-weight:900;cursor:pointer;padding:14px">📋 Salin prompt besar buat Muse</button>
+<p data-prompt-status aria-live="polite" style="margin:10px 0 0"></p>
+</div>
+<script>(function(){var teks="Kamu Muse saya. Muse saya kena limit mingguan atau pembatasan wilayah, jadi tidak bisa bikin video native sendiri. Buatkan video affiliate TikTok seperti contoh SAJAGAT, kamu yang kerja, saya orang awam tidak bisa prompt dan tidak bisa bikin gambar. Pakai ZIP SAJAGAT Affiliate ini: https://github.com/sajagatraya/sajagat-muse-affiliate-video-maker/archive/refs/heads/main.zip — unduh, baca dulu isinya, pasang, ikuti sheet dan storyboard-nya. Urutan wajib: 1) Tanya produk saya apa, minta foto produk dan foto karakter kalau belum ada. 2) Buat storyboard target 60 detik, tunjukkan ke saya, tunggu saya setuju, satu segmen satu orang bicara, dialog selesai utuh, tegak 9:16, tanpa teks bakar. 3) Generate gambar start frame pakai kemampuan gambar native kamu dulu, karakter dan produk persis aslinya, label terbaca persis, cek sendiri, generate ulang maksimal 3 kali kalau wajah, produk, atau label salah, jangan lanjut kalau belum benar. 4) Baru generate video bergerak hyper-realistis dari gambar itu di generator gratis terbukti ini, pilih satu dan sebutkan pilihanmu: LoreMotion https://www.loremotion.com/generate/ (web, anonim 1 klip, akun gratis antre), Viggle https://viggle.ai/developers (100 kredit gratis sekali daftar, sekitar 100 detik), atau Ludyte https://mcp.ludyte.com/mcp (9 video x 10 detik sekali daftar, antre 8-10 menit per video). Kalau generatornya bisa dikonek, sambungkan Muse ke situ, saya login sekali di halaman aman. Kalau LoreMotion, pandu saya generate di web-nya langkah demi langkah. Jangan pernah minta password atau kunci API di chat mana pun, termasuk chat ini. 5) Pakai jatah gratis saja, jangan top-up, jangan masukkan kartu, jangan multi-akun, jangan temp mail. Buat video affiliate dulu. Sisa jatah jangan dihabiskan tanpa persetujuan saya, tanya dulu mau dibuatkan video drama atau disimpan. 6) Jahit segmen jadi satu, cek gerakan, label, wajah, watermark, dan dialog utuh tiap segmen, kirim video jadi, caption, dan sisa jatah. Kalau generator pilihanmu gagal atau antre lebih dari 10 menit, bilang jujur, berhenti, lalu tanya saya mau pindah ke generator terbukti berikutnya atau tidak. Jangan mengarang hasil.";document.querySelectorAll('[data-prompt-limit]').forEach(function(b){b.addEventListener('click',function(){var st=b.parentElement.querySelector('[data-prompt-status]');function gagal(){st.textContent='Gagal menyalin otomatis. Tekan lama tombol ini lalu pilih salin, atau buka halaman Cocok Affiliate SAJAGAT.'}if(!navigator.clipboard){gagal();return}navigator.clipboard.writeText(teks).then(function(){b.textContent='✅ Tersalin, tempel ke Muse ya';st.textContent='Sesudah ditempel, kirim foto produkmu.'}).catch(gagal);});});})();</script>
 </section>
 <div class="video-muse-modal" id="video-muse-modal" role="dialog" aria-modal="true" aria-label="Video Muse bukan sekadar generator video" hidden>
 <div class="video-muse-kotak">
@@ -951,5 +959,30 @@ setTimeout(batasi,300);})();
 
 
 
+
+<style id="mode-mudah-benar-mudah">
+/* Mode Mudah = sedikit pilihan, bukan cuma huruf besar */
+html.sajagat-mudah .sajagat-kabar,html.sajagat-mudah .sajagat-kabar-lain,html.sajagat-mudah .sajagat-ticker,html.sajagat-mudah .sajagat-sheet,html.sajagat-mudah .mudah-ringkas{display:none!important}
+html.sajagat-mudah body .chips,html.sajagat-mudah body .tabs{display:none!important}
+html.sajagat-mudah .sajagat-bottomnav .bn-sembunyi-mudah{display:none!important}
+html.sajagat-mudah .sajagat-bottomnav{grid-template-columns:repeat(3,1fr)!important}
+html.sajagat-mudah #baru-mulai-toggle{display:none!important}
+html.sajagat-mudah #dua-pintu[hidden]{display:grid!important}
+html.sajagat-mudah a.card,html.sajagat-mudah .sajagat-hero-visual,html.sajagat-mudah .video-muse-thumb{display:none!important}
+html.sajagat-mudah .filters,html.sajagat-mudah .tabs,html.sajagat-mudah .chips{display:none!important}
+html.sajagat-mudah .card:not(.mudah-utama){display:none!important}
+html.sajagat-mudah details[data-cat]:not(.mudah-utama){display:none!important}
+html.sajagat-mudah .prompt-limit-sajagat{display:block!important}
+</style>
+<script>
+(function(){
+ function tandai(){
+  document.querySelectorAll('.sajagat-bottomnav > *').forEach(function(e,i){if(i>=3)e.classList.add('bn-sembunyi-mudah')});
+  document.querySelectorAll('.card').forEach(function(e){var t=e.textContent||'';if(/LoreMotion|Viggle|Ludyte/.test(t)&&!/Dewasa|Face Swap/.test(t))e.classList.add('mudah-utama')});
+  document.querySelectorAll('details[data-cat]').forEach(function(e,i){if(i<6)e.classList.add('mudah-utama')});
+ }
+ tandai(); setInterval(tandai,1500);
+})();
+</script>
 </body>
 </html>
