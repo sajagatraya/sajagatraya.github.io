@@ -746,7 +746,45 @@ html body .zip-card h3{margin:0 0 8px!important}
 html body .zip-btns{gap:8px!important;margin-top:16px!important}
 @media(max-width:480px){html body .zip-card{padding:16px!important}}
 </style>
-</head>
+
+<style id="sajagat-hero">
+/* Layar pertama profesional: ticker ringkas + hero (24 Des) */
+html body .sajagat-kabar{min-height:0!important;padding:8px 14px!important;font-size:13px!important;line-height:1.35!important;gap:10px!important;justify-content:space-between!important;text-align:left!important}
+html body .sajagat-kabar>span:first-child{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;min-width:0}
+html body .sajagat-kabar .kb-cta{flex:none;padding:7px 12px!important;font-size:13px!important;border-radius:999px!important}
+html body .sajagat-kabar-lain summary{min-height:40px!important;padding:9px 14px!important;font-size:14px!important}
+.sj-hero{text-align:left;background:linear-gradient(160deg,rgba(46,168,255,.14),rgba(139,92,255,.16) 55%,rgba(245,166,35,.10));border:1px solid rgba(139,92,255,.45);border-radius:24px;padding:24px 20px;margin:14px 0 16px;box-shadow:0 18px 44px rgba(0,0,10,.5)}
+.sj-eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd166;margin:0 0 10px}
+.sj-hero h1{font-size:clamp(28px,7vw,40px)!important;line-height:1.15!important;letter-spacing:-.01em;margin:0 0 10px!important;text-align:left!important}
+.sj-hero .sj-sub{font-size:16px;line-height:1.55;color:#e8ecff;margin:0 0 18px;max-width:34em}
+.sj-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.sj-cta a{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border-radius:14px;font-size:15px;font-weight:800;text-decoration:none}
+.sj-cta .sj-primer{background:linear-gradient(135deg,#f5a623,#ffd166);color:#231600}
+.sj-cta .sj-sekunder{background:rgba(46,168,255,.14);color:#cfe9ff;border:1px solid rgba(46,168,255,.55)}
+.sj-bawah{display:flex;gap:16px;align-items:stretch}
+.sj-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;align-content:start}
+.sj-stat{background:rgba(5,8,22,.55);border:1px solid rgba(139,92,255,.35);border-radius:16px;padding:12px 14px}
+.sj-stat b{display:block;font-size:24px;line-height:1.15;color:#ffd166}
+.sj-stat span{font-size:13px;line-height:1.35;color:#c9d2ff}
+.sj-hero-video{flex:none;width:132px}
+.sj-hero-video .video-muse-thumb{width:132px!important;margin:0!important}
+.sj-hero-video p{font-size:12px;line-height:1.35;color:#c9d2ff;margin:8px 0 0;text-align:center}
+@media(max-width:480px){.sj-hero{padding:20px 16px}.sj-hero-video{width:112px}.sj-hero-video .video-muse-thumb{width:112px!important}.sj-stat b{font-size:20px}}
+html body main{padding-top:10px!important}
+#baru-mulai-toggle{min-height:52px!important;font-size:17px!important;border-radius:16px!important;margin:4px 0 14px!important;color:#231600!important}
+
+.sj-cta .sj-primer{color:#231600!important}
+.sj-cta .sj-sekunder{color:#cfe9ff!important}
+.sj-bawah{flex-direction:column}
+.sj-stats{grid-template-columns:1fr 1fr;width:100%}
+.sj-hero-video{width:100%;display:flex;gap:14px;align-items:center}
+.sj-hero-video .video-muse-thumb{width:84px!important;flex:none}
+.sj-hero-video p{text-align:left;font-size:13px;margin:0}
+</style>
+<style id="sajagat-hero-fix2">
+@media(max-width:480px){.sj-cta{flex-wrap:nowrap}.sj-cta a{flex:1;justify-content:center;padding:11px 6px;font-size:14px;text-align:center}.sj-stat{padding:10px 12px}.sj-hero .sj-sub{margin-bottom:14px}.sj-cta{margin-bottom:14px}}
+@media(min-width:861px){.sj-bawah{flex-direction:row}.sj-hero-video{width:300px}.sj-hero-video .video-muse-thumb{width:110px!important}}
+</style><style id="sajagat-hero-fix3">.sj-cta a{height:52px;line-height:1.2;box-sizing:border-box}</style><style id="sajagat-hero-fix4">.sj-hero-video .video-muse-play{font-size:11px!important;padding:6px 10px!important;white-space:nowrap}</style><style id="sajagat-hero-mudah">html.sajagat-mudah .sj-hero,body.sajagat-mudah .sj-hero{display:none!important}</style></head>
 <body>
 <!-- SAJAGAT Mode Mudah/Lengkap -->
 
@@ -763,6 +801,35 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 <a class="sajagat-kabar" href="https://sajagatraya.github.io/blog/2026-12-24.html"><span>🆕 Baru 24 Des: tampilan Cyber Luxury total + 7 contoh video ZIP + 482 platform video gratis + Panduan Muse 96 artikel</span><span class="kb-cta">Baca kabar</span></a><details class="sajagat-kabar-lain"><summary>📰 Kabar lain SAJAGAT</summary><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-muse">🤖 Baru 23 Desember: APK Muse v21.0.0.21.138 + installer Windows — tap buat download</a><a href="https://sajagatraya.github.io/generator-video-gratis/#apk">🔐 Baru 24 Desember: SAJAGAT Bebas Login v3.8 Android + Windows 1.1.8 — tombol sync masuk tirai, cek update otomatis lewat scan QR — yang sudah pakai, cek update di aplikasi, tap buat download</a><a href="https://sajagatraya.github.io/panduan-muse/#bangun">🔨 Baru 22 Desember: tab Bangun Sesuatu di Panduan Muse — 17 contoh Muse membangun game, sistem, dan aplikasi, tap buat lihat</a><a href="https://sajagatraya.github.io/">🚪 Baru 22 Desember: beranda sekarang dua pintu — video affiliate TikTok, atau Muse bantu kerja, usaha, dan bangun sesuatu</a><a href="https://sajagatraya.github.io/blog/2026-12-24.html">📝 Blog SAJAGAT — baca update lengkap hari ini di sini</a><a href="https://sajagatraya.github.io/generator-video-gratis/#bebas">📱 Tab Bebas Login: 125 platform reset + tombol salin URL</a><a href="https://sajagatraya.github.io/panduan/">🎥 Video panduan cara bikin akun Muse sudah ada di Panduan — tap buat nonton</a><a href="https://sajagatraya.github.io/panduan-muse/#muse-network-keluarga">🤝 Muse bisa terhubung dengan Muse pasangan atau keluarga — panduannya diperdalam, tap buat baca</a><a href="https://sajagatraya.github.io/generator-video-gratis/">🔥 Baru 24 Desember: Generator video AI gratisan naik jadi 482 platform umum + 355 dewasa, total 837 disisir, tab Cocok Affiliate 32</a><a href="https://sajagatraya.github.io/panduan-muse/">💡 Panduan Muse Sehari-hari — Muse bukan cuma bikin video, sekarang 96 artikel</a><a href="https://sajagatraya.github.io/">💬 Grup WhatsApp SAKAREPE DEWE — gabung gratis lewat tombol hijau di beranda</a></details>
 
 <main>
+<section class="sj-hero" aria-label="SAJAGAT RAYA">
+<p class="sj-eyebrow">🔑 SAJAGAT RAYA · Gratis buat semua</p>
+<h1>Belajar Muse, bikin video AI, dan affiliate TikTok — mulai dari nol.</h1>
+<p class="sj-sub">Panduan bahasa sederhana buat kreator Indonesia. Video pakai generator gratis, Muse jadi asisten kerja dan usahamu.</p>
+<div class="sj-cta"><a class="sj-primer" href="https://sajagatraya.github.io/generator-video-gratis/#affiliate">🎬 Video affiliate</a><a class="sj-sekunder" href="https://sajagatraya.github.io/panduan-muse/">💡 Muse bantu kerja</a></div>
+<div class="sj-bawah">
+<div class="sj-stats">
+<div class="sj-stat"><b>482</b><span>generator video gratis</span></div>
+<div class="sj-stat"><b>96</b><span>artikel Panduan Muse</span></div>
+<div class="sj-stat"><b>32</b><span>cocok buat affiliate</span></div>
+<div class="sj-stat"><b>Rp0</b><span>mulai, tanpa kartu</span></div>
+</div>
+<div class="sj-hero-video"><button type="button" class="video-muse-thumb" aria-label="Putar video: Muse jangan ditinggal cuma karena limit video" aria-haspopup="dialog" onclick="bukaVideoMuse()">
+<img src="poster-video-muse.png" alt="Poster video Muse bukan sekadar generator video" width="540" height="960" loading="lazy">
+<span class="video-muse-play">▶ Putar</span>
+</button><p><b style="color:#ffd166">Muse bukan sekadar generator video.</b><br>Tap thumbnail buat nonton ceritanya.</p></div>
+</div>
+</section>
+<div class="video-muse-modal" id="video-muse-modal" role="dialog" aria-modal="true" aria-label="Video Muse bukan sekadar generator video" hidden>
+<div class="video-muse-kotak">
+<button type="button" class="video-modal-tutup" aria-label="Tutup video" onclick="tutupVideoMuse()">✕</button>
+<p class="video-muse-judul">Muse Bukan Sekadar Generator Video</p>
+<video id="video-muse-player" controls preload="none" poster="poster-video-muse.png" playsinline>
+<source src="video-muse-bukan-video.mp4" type="video/mp4">
+Browser kamu tidak bisa memutar video ini.
+</video>
+</div>
+</div>
+
 
 <button type="button" id="baru-mulai-toggle" aria-expanded="false" aria-controls="dua-pintu" style="display:block;width:100%;min-height:72px;margin:16px 0;border:0;border-radius:20px;background:linear-gradient(135deg,#f5a623,#f5a623);color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(194,65,12,.35)">🆕 BARU MULAI? KLIK DI SINI</button>
 <div class="dua-pintu" id="dua-pintu" hidden>
@@ -787,20 +854,7 @@ document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventL
 </div>
 <!-- Video Muse bukan sekadar generator video: thumbnail -> modal -->
 
-<button type="button" class="video-muse-thumb" aria-label="Putar video: Muse jangan ditinggal cuma karena limit video" aria-haspopup="dialog" onclick="bukaVideoMuse()">
-<img src="poster-video-muse.png" alt="Poster video Muse bukan sekadar generator video" width="540" height="960" loading="lazy">
-<span class="video-muse-play">▶ Putar video</span>
-</button>
-<div class="video-muse-modal" id="video-muse-modal" role="dialog" aria-modal="true" aria-label="Video Muse bukan sekadar generator video" hidden>
-<div class="video-muse-kotak">
-<button type="button" class="video-modal-tutup" aria-label="Tutup video" onclick="tutupVideoMuse()">✕</button>
-<p class="video-muse-judul">Muse Bukan Sekadar Generator Video</p>
-<video id="video-muse-player" controls preload="none" poster="poster-video-muse.png" playsinline>
-<source src="video-muse-bukan-video.mp4" type="video/mp4">
-Browser kamu tidak bisa memutar video ini.
-</video>
-</div>
-</div>
+
 <script>
 function bukaVideoMuse(){var m=document.getElementById('video-muse-modal');m.hidden=false;m.classList.add('buka');document.body.style.overflow='hidden';var v=document.getElementById('video-muse-player');v.play().catch(function(){});m.querySelector('.video-modal-tutup').focus()}
 function tutupVideoMuse(){var m=document.getElementById('video-muse-modal');var v=document.getElementById('video-muse-player');v.pause();m.classList.remove('buka');m.hidden=true;document.body.style.overflow='';var t=document.querySelector('.video-muse-thumb');if(t)t.focus()}
@@ -809,8 +863,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupVideoMu
 </script>
 
 
-<h1>SAJAGAT <span>RAYA</span> 🫠</h1>
-<p class="tag">Tools gratis buat kreator TikTok &amp; affiliate Indonesia.<br>Disisir sampai kerak bumi, diperbarui rutin.</p>
+
 <a class="card" href="https://chat.whatsapp.com/GkJCSCqT17NLU7jW6zkknX?s=sh&amp;p=a&amp;iam=2" style="border-color:#25d366">
 <span class="badge" style="background:#25d366;color:#052e16">GRUP WHATSAPP · GRATIS</span>
 <h2>💬 Gabung Grup WhatsApp SAKAREPE DEWE</h2>
@@ -875,7 +928,7 @@ new MutationObserver(function(){if(document.documentElement.classList.contains('
 setTimeout(batasi,300);})();
 </script>
 <script>document.addEventListener('click',function(e){var t=e.target.closest('.tab,.chip,[data-tab]');if(!t)return;setTimeout(function(){var g=document.getElementById('grid')||document.getElementById('hero')||document.querySelector('main');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});},80);});</script>
-<nav class="sajagat-bottomnav" aria-label="Menu utama SAJAGAT"><a href="https://sajagatraya.github.io/" class="aktif" aria-current="page"><span class="bn-ico">🏠</span>Beranda</a><a href="https://sajagatraya.github.io/generator-video-gratis/"><span class="bn-ico">🎬</span>Video</a><button type="button" data-sheet="sheet-panduan" aria-expanded="false" class=""><span class="bn-ico">📚</span>Panduan ▾</button><button type="button" data-sheet="sheet-aplikasi" aria-expanded="false"><span class="bn-ico">📱</span>Aplikasi ▾</button><a href="https://sajagatraya.github.io/blog/"><span class="bn-ico">📝</span>Blog</a></nav><div class="sajagat-sheet" id="sheet-panduan" role="dialog" aria-label="Pilih panduan"><h2>📚 Mau baca panduan apa?</h2><p>Pilih satu, KK.</p><a href="https://sajagatraya.github.io/panduan-muse/">💡 Panduan Muse Sehari-hari</a><a href="https://sajagatraya.github.io/panduan/">🎬 Panduan Affiliator TikTok</a><button type="button" class="tutup" data-tutup-sheet>Tutup</button></div><div class="sajagat-sheet" id="sheet-aplikasi" role="dialog" aria-label="Pilih aplikasi SAJAGAT"><h2>📱 Aplikasi SAJAGAT</h2><p>Pilih aplikasi yang mau didownload, KK.</p><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-beatcut">✂️ SAJAGAT BeatCut — edit video</a><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-bebaslogin">🔐 SAJAGAT Bebas Login — Android + Windows</a><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-muse">🤖 APK Muse dari Meta</a><a href="https://sajagatraya.github.io/generator-video-gratis/downloads/Muse%20from%20Meta%20Installer.exe">🪟 Muse untuk Windows</a><button type="button" class="tutup" data-tutup-sheet>Tutup</button></div><script>(function(){var r=document.querySelector('.mudah-ringkas'),mn=document.querySelector('main');if(r&&mn)mn.parentNode.insertBefore(r,mn);function tutup(){document.querySelectorAll('.sajagat-sheet').forEach(function(x){x.classList.remove('buka')});document.querySelectorAll('[data-sheet]').forEach(function(b){b.setAttribute('aria-expanded','false')});}document.querySelectorAll('[data-sheet]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-sheet'));var was=t.classList.contains('buka');tutup();if(!was){t.classList.add('buka');b.setAttribute('aria-expanded','true');}});});document.querySelectorAll('[data-tutup-sheet]').forEach(function(b){b.addEventListener('click',tutup);});document.addEventListener('keydown',function(e){if(e.key==='Escape')tutup();});if(window.matchMedia('(min-width:1100px)').matches){var hv=document.createElement('section');hv.className='sajagat-hero-visual';hv.setAttribute('aria-hidden','true');hv.innerHTML='<div class="hv-frame"><div class="hv-in"><div><h2>Bikin video, belajar, dan bangun usaha — semua gratis.</h2><p>482 generator video, 96 panduan Muse, 44 panduan affiliate. Pelan-pelan saja, kami temani.</p><div class="hv-chips"><span>🎬 482 Video Gratis</span><span>💡 Panduan Muse</span><span>📱 Aplikasi SAJAGAT</span></div></div>'+'<svg viewBox="0 0 360 300"><rect x="105" y="18" width="150" height="268" rx="28" fill="#111827"/><rect x="117" y="34" width="126" height="220" rx="18" fill="#0a0e2e"/><circle cx="180" cy="132" r="42" fill="#f5a623"/><path d="M168 112 L204 132 L168 152 Z" fill="#fff"/><rect x="133" y="196" width="94" height="14" rx="7" fill="#33408a"/><rect x="145" y="220" width="70" height="14" rx="7" fill="#f5a623"/><circle cx="180" cy="270" r="7" fill="#fbbf24"/><circle cx="52" cy="70" r="26" fill="#ffd166" opacity=".9"/><circle cx="312" cy="92" r="18" fill="#fff" opacity=".85"/><path d="M38 210 q34-28 62 0 q-34 24-62 0" fill="#fff" opacity=".8"/><path d="M262 226 q34-28 62 0 q-34 24-62 0" fill="#ffd166" opacity=".85"/></svg></div></div>';var mn2=document.querySelector('main');if(mn2)mn2.parentNode.insertBefore(hv,mn2);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.addEventListener('mousemove',function(e){var x=(e.clientX/window.innerWidth-.5)*10,y=(e.clientY/window.innerHeight-.5)*8;hv.style.transform='translate3d('+x+'px,'+y+'px,0)';});}}})();</script>
+<nav class="sajagat-bottomnav" aria-label="Menu utama SAJAGAT"><a href="https://sajagatraya.github.io/" class="aktif" aria-current="page"><span class="bn-ico">🏠</span>Beranda</a><a href="https://sajagatraya.github.io/generator-video-gratis/"><span class="bn-ico">🎬</span>Video</a><button type="button" data-sheet="sheet-panduan" aria-expanded="false" class=""><span class="bn-ico">📚</span>Panduan ▾</button><button type="button" data-sheet="sheet-aplikasi" aria-expanded="false"><span class="bn-ico">📱</span>Aplikasi ▾</button><a href="https://sajagatraya.github.io/blog/"><span class="bn-ico">📝</span>Blog</a></nav><div class="sajagat-sheet" id="sheet-panduan" role="dialog" aria-label="Pilih panduan"><h2>📚 Mau baca panduan apa?</h2><p>Pilih satu, KK.</p><a href="https://sajagatraya.github.io/panduan-muse/">💡 Panduan Muse Sehari-hari</a><a href="https://sajagatraya.github.io/panduan/">🎬 Panduan Affiliator TikTok</a><button type="button" class="tutup" data-tutup-sheet>Tutup</button></div><div class="sajagat-sheet" id="sheet-aplikasi" role="dialog" aria-label="Pilih aplikasi SAJAGAT"><h2>📱 Aplikasi SAJAGAT</h2><p>Pilih aplikasi yang mau didownload, KK.</p><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-beatcut">✂️ SAJAGAT BeatCut — edit video</a><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-bebaslogin">🔐 SAJAGAT Bebas Login — Android + Windows</a><a href="https://sajagatraya.github.io/generator-video-gratis/#apk-muse">🤖 APK Muse dari Meta</a><a href="https://sajagatraya.github.io/generator-video-gratis/downloads/Muse%20from%20Meta%20Installer.exe">🪟 Muse untuk Windows</a><button type="button" class="tutup" data-tutup-sheet>Tutup</button></div><script>(function(){var r=document.querySelector('.mudah-ringkas'),mn=document.querySelector('main');if(r&&mn)mn.parentNode.insertBefore(r,mn);function tutup(){document.querySelectorAll('.sajagat-sheet').forEach(function(x){x.classList.remove('buka')});document.querySelectorAll('[data-sheet]').forEach(function(b){b.setAttribute('aria-expanded','false')});}document.querySelectorAll('[data-sheet]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-sheet'));var was=t.classList.contains('buka');tutup();if(!was){t.classList.add('buka');b.setAttribute('aria-expanded','true');}});});document.querySelectorAll('[data-tutup-sheet]').forEach(function(b){b.addEventListener('click',tutup);});document.addEventListener('keydown',function(e){if(e.key==='Escape')tutup();});if(false){var hv=document.createElement('section');hv.className='sajagat-hero-visual';hv.setAttribute('aria-hidden','true');hv.innerHTML='<div class="hv-frame"><div class="hv-in"><div><h2>Bikin video, belajar, dan bangun usaha — semua gratis.</h2><p>482 generator video, 96 panduan Muse, 44 panduan affiliate. Pelan-pelan saja, kami temani.</p><div class="hv-chips"><span>🎬 482 Video Gratis</span><span>💡 Panduan Muse</span><span>📱 Aplikasi SAJAGAT</span></div></div>'+'<svg viewBox="0 0 360 300"><rect x="105" y="18" width="150" height="268" rx="28" fill="#111827"/><rect x="117" y="34" width="126" height="220" rx="18" fill="#0a0e2e"/><circle cx="180" cy="132" r="42" fill="#f5a623"/><path d="M168 112 L204 132 L168 152 Z" fill="#fff"/><rect x="133" y="196" width="94" height="14" rx="7" fill="#33408a"/><rect x="145" y="220" width="70" height="14" rx="7" fill="#f5a623"/><circle cx="180" cy="270" r="7" fill="#fbbf24"/><circle cx="52" cy="70" r="26" fill="#ffd166" opacity=".9"/><circle cx="312" cy="92" r="18" fill="#fff" opacity=".85"/><path d="M38 210 q34-28 62 0 q-34 24-62 0" fill="#fff" opacity=".8"/><path d="M262 226 q34-28 62 0 q-34 24-62 0" fill="#ffd166" opacity=".85"/></svg></div></div>';var mn2=document.querySelector('main');if(mn2)mn2.parentNode.insertBefore(hv,mn2);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.addEventListener('mousemove',function(e){var x=(e.clientX/window.innerWidth-.5)*10,y=(e.clientY/window.innerHeight-.5)*8;hv.style.transform='translate3d('+x+'px,'+y+'px,0)';});}}})();</script>
 
 
 
