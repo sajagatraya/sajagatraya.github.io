@@ -703,7 +703,7 @@ html body .zip-card h3{margin:0 0 8px!important}
 html body .zip-btns{gap:8px!important;margin-top:16px!important}
 @media(max-width:480px){html body .zip-card{padding:16px!important}}
 </style>
-<script>(function(){try{var t=localStorage.getItem('sajagat-tema-v1');if(['hijau','navy','oranye','krem','emas'].indexOf(t)>=0)document.documentElement.dataset.tema=t;else document.documentElement.dataset.tema='navy';}catch(e){document.documentElement.dataset.tema='navy';}try{var l=localStorage.getItem('sajagat-layout-v1');document.documentElement.dataset.layout=(['bawaan','kartu','ringkas','galeri','berita','forum','temuin','toko'].indexOf(l)>=0)?l:'bawaan';}catch(e){document.documentElement.dataset.layout='kartu';}})();</script></head><body>
+<script>(function(){try{var t=localStorage.getItem('sajagat-tema-v1');if(['hijau','navy','oranye','krem','emas'].indexOf(t)>=0)document.documentElement.dataset.tema=t;else document.documentElement.dataset.tema='navy';}catch(e){document.documentElement.dataset.tema='navy';}try{var l=localStorage.getItem('sajagat-layout-v1');document.documentElement.dataset.layout=(['bawaan','kartu','ringkas','galeri','berita','forum','temuin','toko'].indexOf(l)>=0)?l:'bawaan';}catch(e){document.documentElement.dataset.layout='kartu';}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"></head><body>
 <!-- SAJAGAT Mode Mudah/Lengkap -->
 
 <header class="sajagat-top"><a class="sajagat-brand" href="https://sajagatraya.github.io/">SAJAGAT&nbsp;<span>RAYA</span></a><div class="sajagat-modepilih" role="group" aria-label="Pilih tampilan"><button type="button" data-sajagat-mode="mudah" aria-pressed="false">😊 Mudah</button><button type="button" data-sajagat-mode="lengkap" aria-pressed="false">⚙️ Lengkap</button></div><button type="button" class="gear" data-gear aria-label="Pengaturan tampilan">⚙️</button><button type="button" class="hamburger" data-menu-buka aria-label="Buka menu" aria-expanded="false">☰</button></header>
@@ -748,7 +748,7 @@ html body .zip-btns{gap:8px!important;margin-top:16px!important}
 <script>
 (function(){var KEY='sajagat-mode-v2';function apply(m){var mudah=m==='mudah';document.documentElement.classList.toggle('sajagat-mudah',mudah);document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-sajagat-mode')===m));});var h=document.querySelector('[data-sm-hint]');if(h)h.textContent=mudah?'Mode Mudah aktif. Huruf besar, tombol besar, pilihan sedikit.':'Mode Lengkap aktif, seperti tampilan biasa.';}
 var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
-apply(saved==='mudah'||saved==='lengkap'?saved:((window.matchMedia&&matchMedia('(max-width:768px)').matches)?'mudah':'lengkap'));
+apply(saved==='mudah'||saved==='lengkap'?saved:'lengkap');
 document.querySelectorAll('[data-sajagat-mode]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-sajagat-mode');try{localStorage.setItem(KEY,m);}catch(e){}apply(m);});});})();
 </script>
 <!-- /SAJAGAT Mode Mudah/Lengkap -->
@@ -1191,4 +1191,219 @@ html.sajagat-mudah body .onboarding{position:fixed!important}
  new MutationObserver(labelPanduan).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
-</body></html>
+<style id="fix-kontras-font">
+/* === FIX KONTRAS+FONT 25 Des v2 === */
+html[data-tema="oranye"]{--bg:#fff6ec!important;--card:#fffdf9!important;--kartu:#fffdf9!important;--text:#3d1402!important;--ink:#3d1402!important;--muted:#7a3410!important;--garis:#c2410c!important;--line:#c2410c!important;--accent:#9a3412!important;--amber:#9a3412!important;--soft:#ffedd5!important;--di-aksen:#ffffff!important}
+html[data-tema="krem"]{--bg:#fdf6e9!important;--card:#fffdf7!important;--kartu:#fffdf7!important;--text:#33200f!important;--ink:#33200f!important;--muted:#63452a!important;--garis:#a16207!important;--line:#a16207!important;--accent:#854d0e!important;--amber:#854d0e!important;--soft:#fef3c7!important;--di-aksen:#ffffff!important}
+html[data-tema="navy"]{--card:#121a4d!important;--kartu:#121a4d!important;--soft:#1d2766!important;--di-aksen:#111827!important}
+html[data-tema="hijau"]{--card:#0a3d2c!important;--kartu:#0a3d2c!important;--soft:#0f5136!important;--di-aksen:#04231a!important}
+html[data-tema="emas"]{--card:#2e2307!important;--kartu:#2e2307!important;--soft:#453310!important;--di-aksen:#1a1202!important}
+html body,html body button,html body input,html body select,html body textarea{
+ font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body{font-size:16px;line-height:1.55;font-weight:500}
+html body h1{font-size:clamp(32px,6vw,42px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+html body h2{font-size:clamp(24px,4.5vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:800}
+html body h3{font-size:20px;line-height:1.3;font-weight:700}
+html body h4{font-size:17px;line-height:1.35;font-weight:700}
+html[data-layout="berita"] body h1,html[data-layout="berita"] body h2,html[data-layout="berita"] body h3{
+ font-family:"Montserrat","Plus Jakarta Sans",sans-serif!important;font-weight:700;letter-spacing:-.01em}
+/* --- Palet TERANG: semua komponen dipasangkan ulang, specificity tinggi --- */
+html[data-tema="oranye"] body,html[data-tema="krem"] body{background:var(--bg)!important;color:var(--text)!important}
+html[data-tema="oranye"] body main,html[data-tema="krem"] body main,
+html[data-tema="oranye"] body footer,html[data-tema="krem"] body footer{color:var(--text)!important;background:transparent!important}
+html.sajagat-mudah[data-tema="oranye"] body main section,html.sajagat-mudah[data-tema="krem"] body main section,
+html.sajagat-mudah[data-tema="oranye"] body main details,html.sajagat-mudah[data-tema="krem"] body main details,
+html.sajagat-mudah[data-tema="oranye"] body main article,html.sajagat-mudah[data-tema="krem"] body main article,
+html[data-tema="oranye"] body main .card,html[data-tema="krem"] body main .card,
+html[data-tema="oranye"] body main details,html[data-tema="krem"] body main details,
+html[data-tema="oranye"] body main article,html[data-tema="krem"] body main article,
+html[data-tema="oranye"] body .prompt-limit-sajagat,html[data-tema="krem"] body .prompt-limit-sajagat,
+html[data-tema="oranye"] body .card-mudah,html[data-tema="krem"] body .card-mudah,
+html[data-tema="oranye"] body .menu-panel,html[data-tema="krem"] body .menu-panel,
+html[data-tema="oranye"] body .mudah-ringkas,html[data-tema="krem"] body .mudah-ringkas{
+ background:var(--card)!important;color:var(--text)!important}
+html[data-tema="oranye"] body main h1,html[data-tema="krem"] body main h1,
+html[data-tema="oranye"] body main h2,html[data-tema="krem"] body main h2,
+html[data-tema="oranye"] body main h3,html[data-tema="krem"] body main h3,
+html[data-tema="oranye"] body main h4,html[data-tema="krem"] body main h4,
+html[data-tema="oranye"] body main p,html[data-tema="krem"] body main p,
+html[data-tema="oranye"] body main li,html[data-tema="krem"] body main li,
+html[data-tema="oranye"] body main td,html[data-tema="krem"] body main td,
+html[data-tema="oranye"] body main summary,html[data-tema="krem"] body main summary,
+html[data-tema="oranye"] body main label,html[data-tema="krem"] body main label,
+html[data-tema="oranye"] body main small,html[data-tema="krem"] body main small,
+html[data-tema="oranye"] body main span,html[data-tema="krem"] body main span,
+html[data-tema="oranye"] body main div,html[data-tema="krem"] body main div,
+html[data-tema="oranye"] body footer *,html[data-tema="krem"] body footer *{color:var(--text)!important}
+html[data-tema="oranye"] body main a,html[data-tema="krem"] body main a{color:var(--accent)!important}
+html[data-tema="oranye"] body main button,html[data-tema="krem"] body main button,
+html[data-tema="oranye"] body .prompt-limit-sajagat button,html[data-tema="krem"] body .prompt-limit-sajagat button{
+ background:var(--amber)!important;color:#ffffff!important}
+html[data-tema="oranye"] body main button *,html[data-tema="krem"] body main button *{color:#ffffff!important}
+html[data-tema="oranye"] body .tema-panel button,html[data-tema="krem"] body .tema-panel button,
+html[data-tema="oranye"] body .layout-panel button,html[data-tema="krem"] body .layout-panel button,
+html[data-tema="oranye"] body .menu-panel a,html[data-tema="krem"] body .menu-panel a{
+ background:var(--card)!important;color:var(--text)!important}
+html[data-tema="oranye"] body .tema-panel button *,html[data-tema="krem"] body .tema-panel button *,
+html[data-tema="oranye"] body .layout-panel button *,html[data-tema="krem"] body .layout-panel button *,
+html[data-tema="oranye"] body .menu-panel a *,html[data-tema="krem"] body .menu-panel a *,
+html[data-tema="oranye"] body .menu-panel h3,html[data-tema="krem"] body .menu-panel h3{color:var(--text)!important}
+html[data-tema="oranye"] body .dipakai,html[data-tema="krem"] body .dipakai{color:var(--accent)!important}
+html[data-tema="oranye"] body main .chip,html[data-tema="krem"] body main .chip,
+html[data-tema="oranye"] body main .badge,html[data-tema="krem"] body main .badge,
+html[data-tema="oranye"] body main .tag,html[data-tema="krem"] body main .tag{
+ background:var(--soft)!important;color:var(--text)!important}
+html[data-tema="oranye"] body main input,html[data-tema="krem"] body main input,
+html[data-tema="oranye"] body main select,html[data-tema="krem"] body main select,
+html[data-tema="oranye"] body main textarea,html[data-tema="krem"] body main textarea{
+ background:#ffffff!important;color:var(--text)!important}
+html[data-tema="oranye"] body main input::placeholder,html[data-tema="krem"] body main input::placeholder,
+html[data-tema="oranye"] body main textarea::placeholder,html[data-tema="krem"] body main textarea::placeholder{color:var(--muted)!important;opacity:1}
+/* --- Semua palet: titik gagal spesifik --- */
+html[data-tema] body .card-mudah a,html[data-tema] body .peta-mudah a{
+ background:var(--amber)!important;color:var(--di-aksen)!important}
+html[data-tema] body .card-mudah a *,html[data-tema] body .peta-mudah a *{color:var(--di-aksen)!important}
+html[data-tema] body .sj-hero a.sj-primer{background:#ffd166!important;color:#111827!important}
+html[data-tema] body .sajagat-bottomnav{background:#0a0f38!important;color:#ffffff!important}
+html[data-tema] body .sajagat-bottomnav a,html[data-tema] body .sajagat-bottomnav button{color:#ffffff!important}
+html[data-tema] body .sajagat-bottomnav .bn-ico{color:#ffffff!important}
+html[data-tema] body .sajagat-bottomnav a[aria-current],html[data-tema] body .sajagat-bottomnav .aktif,
+html[data-tema] body .sajagat-bottomnav a.on,html[data-tema] body .sajagat-bottomnav button.on{
+ background:#ffd166!important;color:#111827!important}
+html[data-tema] body .sajagat-bottomnav a[aria-current] *,html[data-tema] body .sajagat-bottomnav .aktif *,
+html[data-tema] body .sajagat-bottomnav a.on *,html[data-tema] body .sajagat-bottomnav button.on *{color:#111827!important}
+html[data-tema="oranye"] body .sajagat-top,html[data-tema="krem"] body .sajagat-top{background:#0a0f38!important;color:#ffffff!important}
+html[data-tema="oranye"] body .sajagat-top *,html[data-tema="krem"] body .sajagat-top *{color:#ffffff!important}
+html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"]{background:#ffd166!important;color:#111827!important}
+html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] *{color:#111827!important}
+html[data-tema="oranye"] body .sj-hero,html[data-tema="krem"] body .sj-hero{background:#0a0f38!important;color:#ffffff!important}
+html[data-tema="oranye"] body .sj-hero h1,html[data-tema="krem"] body .sj-hero h1,
+html[data-tema="oranye"] body .sj-hero h2,html[data-tema="krem"] body .sj-hero h2,
+html[data-tema="oranye"] body .sj-hero p,html[data-tema="krem"] body .sj-hero p,
+html[data-tema="oranye"] body .sj-hero span,html[data-tema="krem"] body .sj-hero span,
+html[data-tema="oranye"] body .sj-hero li,html[data-tema="krem"] body .sj-hero li,
+html[data-tema="oranye"] body .sj-hero div,html[data-tema="krem"] body .sj-hero div{color:#ffffff!important}
+html[data-tema="oranye"] body .sj-hero a,html[data-tema="krem"] body .sj-hero a{color:#ffd166!important}
+html[data-tema] body .sj-hero a.sj-primer{color:#111827!important}
+
+html[data-tema="oranye"] body main div,html[data-tema="krem"] body main div,
+html[data-tema="oranye"] body main dl,html[data-tema="krem"] body main dl,
+html[data-tema="oranye"] body main dt,html[data-tema="krem"] body main dt,
+html[data-tema="oranye"] body main dd,html[data-tema="krem"] body main dd,
+html[data-tema="oranye"] body main ul,html[data-tema="krem"] body main ul,
+html[data-tema="oranye"] body main ol,html[data-tema="krem"] body main ol,
+html[data-tema="oranye"] body main summary,html[data-tema="krem"] body main summary{background:transparent!important}
+html[data-tema="oranye"] body main a.card,html[data-tema="krem"] body main a.card,
+html[data-tema="oranye"] body main a.back,html[data-tema="krem"] body main a.back{color:var(--accent)!important}
+html[data-tema="oranye"] body main a.card,html[data-tema="krem"] body main a.card{background:var(--card)!important}
+html[data-tema="oranye"] body .sj-hero div,html[data-tema="krem"] body .sj-hero div{background:transparent!important}
+
+html[data-tema="oranye"] body main p,html[data-tema="krem"] body main p,
+html[data-tema="oranye"] body main li,html[data-tema="krem"] body main li{background:transparent!important}
+html[data-tema="oranye"] body main dt,html[data-tema="krem"] body main dt,
+html[data-tema="oranye"] body main dd,html[data-tema="krem"] body main dd{color:var(--text)!important}
+html.sajagat-mudah[data-tema="oranye"] body .mudah-ringkas,html.sajagat-mudah[data-tema="krem"] body .mudah-ringkas{
+ background:var(--card)!important;color:var(--text)!important}
+html[data-tema="oranye"] body a,html[data-tema="krem"] body a{color:var(--accent)!important}
+html[data-tema="oranye"] body p,html[data-tema="krem"] body p{color:var(--text)!important}
+html[data-tema] body .sajagat-top button{background:transparent!important;color:#ffffff!important}
+html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"]{background:#ffd166!important;color:#111827!important}
+html[data-tema="oranye"] body .card-mudah a,html[data-tema="krem"] body .card-mudah a,
+html[data-tema="oranye"] body .peta-mudah a,html[data-tema="krem"] body .peta-mudah a{color:#ffffff!important}
+
+html[data-tema] body .sajagat-kabar{background:#0a0f38!important;color:#ffffff!important}
+html[data-tema] body .sajagat-kabar a,html[data-tema] body .sajagat-kabar span{color:#ffd166!important}
+html.sajagat-mudah[data-tema="oranye"] body main h2 a,html.sajagat-mudah[data-tema="krem"] body main h2 a,
+html[data-tema="oranye"] body main h2 a,html[data-tema="krem"] body main h2 a{color:var(--accent)!important}
+html.sajagat-mudah[data-tema="oranye"] body .mudah-ringkas p,html.sajagat-mudah[data-tema="krem"] body .mudah-ringkas p,
+html.sajagat-mudah[data-tema="oranye"] body .mudah-ringkas h2,html.sajagat-mudah[data-tema="krem"] body .mudah-ringkas h2{color:var(--text)!important}
+html[data-tema] body .video-muse-play{color:#111827!important}
+
+html[data-tema="oranye"] body details.sajagat-kabar-lain,html[data-tema="krem"] body details.sajagat-kabar-lain{
+ background:var(--card)!important;color:var(--text)!important}
+html[data-tema="oranye"] body details.sajagat-kabar-lain a,html[data-tema="krem"] body details.sajagat-kabar-lain a{
+ background:var(--soft)!important;color:var(--accent)!important}
+html[data-tema] body .kb-cta{color:#111827!important}
+html[data-tema] body .sajagat-top{background:#0a0f38!important;color:#ffffff!important}
+html[data-tema] body main .video-muse-play{color:#111827!important}
+html[data-tema] body main .card-mudah a,html[data-tema] body main .peta-mudah a,
+html[data-tema="oranye"] body main .card-mudah a,html[data-tema="krem"] body main .card-mudah a,
+html[data-tema="oranye"] body main .peta-mudah a,html[data-tema="krem"] body main .peta-mudah a{color:#ffffff!important}
+
+html[data-tema] body .sajagat-modepilih button{background:transparent!important;color:#ffffff!important}
+html[data-tema] body .sajagat-modepilih button[aria-pressed="true"]{background:#ffd166!important;color:#111827!important}
+html[data-tema] body main .kb-cta,html[data-tema] body .sajagat-kabar .kb-cta{color:#111827!important}
+html[data-tema] body .sajagat-bottomnav button[aria-pressed="true"],
+html[data-tema] body .sajagat-bottomnav button[aria-current]{background:#ffd166!important;color:#111827!important}
+html[data-tema] body .sajagat-bottomnav button[aria-pressed="true"] *,
+html[data-tema] body .sajagat-bottomnav button[aria-current] *{color:#111827!important}
+html[data-tema="oranye"] body main .tabs a,html[data-tema="krem"] body main .tabs a,
+html[data-tema="oranye"] body main .tabbar a,html[data-tema="krem"] body main .tabbar a{color:#ffd166!important}
+html[data-tema] body .menu-panel a{color:var(--text)!important}
+
+html[data-tema] body .sajagat-modepilih{background:#1d2766!important}
+html[data-tema="oranye"] body main section,html[data-tema="krem"] body main section{background:var(--card)!important;color:var(--text)!important}
+html[data-tema] body .sajagat-sheet a,html[data-tema] body .sheet a{color:#ffd166!important}
+html.sajagat-mudah[data-tema] body .sajagat-bottomnav button,
+html.sajagat-mudah[data-tema] body .sajagat-top button{background:transparent!important;color:#ffffff!important}
+html.sajagat-mudah[data-tema] body .sajagat-bottomnav a.aktif,
+html.sajagat-mudah[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"]{background:#ffd166!important;color:#111827!important}
+html.sajagat-mudah[data-tema] body .sajagat-bottomnav a.aktif *,
+html.sajagat-mudah[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] *{color:#111827!important}
+
+html[data-tema="oranye"] body main section.hero,html[data-tema="krem"] body main section.hero{
+ background:#0a0f38!important;color:#ffffff!important}
+html[data-tema="oranye"] body main section.hero h1,html[data-tema="krem"] body main section.hero h1,
+html[data-tema="oranye"] body main section.hero h2,html[data-tema="krem"] body main section.hero h2,
+html[data-tema="oranye"] body main section.hero p,html[data-tema="krem"] body main section.hero p,
+html[data-tema="oranye"] body main section.hero span,html[data-tema="krem"] body main section.hero span{color:#ffffff!important}
+html[data-tema] body main section a{background-image:none!important}
+html[data-tema] body main .card-mudah a,html[data-tema] body main .peta-mudah a{background:var(--amber)!important}
+
+html[data-tema] body .sajagat-bottomnav .bn-ico{color:#ffffff!important}
+html[data-tema] body .sajagat-bottomnav a.aktif .bn-ico{color:#111827!important}
+html[data-tema] body main section a{color:var(--accent)!important}
+html[data-tema] body main .card-mudah a.buka-mudah{background:var(--amber)!important;color:var(--di-aksen)!important}
+html[data-tema="oranye"] body .sajagat-sheet a,html[data-tema="krem"] body .sajagat-sheet a{color:#ffd166!important}
+/* Onboarding: bubble opaque, backdrop dim, tidak tumpang tindih */
+html[data-tema] body .onboarding{position:fixed!important;left:12px!important;right:12px!important;bottom:96px!important;
+ z-index:999!important;max-width:560px!important;margin:auto!important;opacity:1!important;
+ background:var(--card)!important;color:var(--text)!important;border:3px solid var(--amber)!important;
+ border-radius:8px!important;padding:18px!important;max-height:calc(100dvh - 130px)!important;overflow-y:auto!important;
+ box-shadow:0 0 0 100vmax rgba(3,6,20,.72),0 18px 44px rgba(0,0,0,.55)!important}
+html[data-tema] body .onboarding h2{color:var(--text)!important}
+html[data-tema] body .onboarding p{color:var(--text)!important}
+html[data-tema] body .onboarding button{background:var(--soft)!important;color:var(--text)!important}
+html[data-tema] body .onboarding .ob-next{display:block!important;width:100%!important;margin-top:12px!important;
+ background:var(--amber)!important;color:var(--di-aksen)!important}
+html[data-tema] body .onboarding .ob-lewati{display:block!important;width:100%!important;margin-top:8px!important}
+html[data-tema] body .onboarding .ob-pilih{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+
+html[data-tema] body .sajagat-bottomnav button{background:transparent!important;color:#ffffff!important}
+html[data-tema] body .sajagat-bottomnav a.aktif{background:#ffd166!important;color:#111827!important}
+html[data-tema="oranye"] body main section.hero a,html[data-tema="krem"] body main section.hero a{color:#ffd166!important}
+html[data-tema] body main a.btn{background:var(--amber)!important;color:var(--di-aksen)!important}
+html[data-tema] body nav.sajagat-bottomnav button[data-sheet]{background:transparent!important;color:#ffffff!important}
+
+html[data-tema] body main h1,html[data-tema] body main h2,html[data-tema] body main h3,
+html[data-tema] body main p,html[data-tema] body .onboarding h2,html[data-tema] body .onboarding p{
+ -webkit-text-fill-color:currentColor!important}
+html[data-tema] body .peta-mudah h2,html[data-tema] body .mudah-tiga h2{
+ color:var(--text)!important;-webkit-text-fill-color:currentColor!important}
+
+html[data-tema] body main summary,html[data-tema] body main .hl,html[data-tema] body main .tag,
+html[data-tema] body main a.btn,html[data-tema] body main span{
+ -webkit-text-fill-color:currentColor!important}
+html[data-tema] body main summary,html[data-tema] body main .hl{background-image:none!important}
+
+html.sajagat-mudah[data-tema] body main *{-webkit-text-fill-color:currentColor!important}
+html.sajagat-mudah[data-tema] body main h2,html.sajagat-mudah[data-tema] body main p,
+html.sajagat-mudah[data-tema] body main a,html.sajagat-mudah[data-tema] body main li,
+html.sajagat-mudah[data-tema] body main b{background-image:none!important}
+
+html.sajagat-mudah[data-tema] body .mudah-ringkas *{-webkit-text-fill-color:currentColor!important}
+html.sajagat-mudah[data-tema] body .mudah-ringkas h2,html.sajagat-mudah[data-tema] body .mudah-ringkas p{background-image:none!important}
+html[data-tema] body main input,html[data-tema] body main textarea{background:var(--card)!important;color:var(--text)!important}
+html[data-tema] body main input::placeholder,html[data-tema] body main textarea::placeholder{color:var(--muted)!important;opacity:1!important}
+</style></body></html>
