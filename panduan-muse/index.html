@@ -3027,4 +3027,157 @@ document.querySelectorAll('summary,h2,h3').forEach(function(s){
     +'Muse yang satu itu asistenmu, dan Muse bisa langsung memakai generator gratis untuk videonya.';
    s.insertAdjacentElement('afterend',catatan);}}});
 })();</script>
-<style id="sj-filter-fix">.sj-kartu[style*="display: none"],.sj-kartu[style*="display:none"]{display:none!important}</style></body></html>
+<style id="sj-filter-fix">.sj-kartu[style*="display: none"],.sj-kartu[style*="display:none"]{display:none!important}</style>
+
+
+
+
+
+
+
+
+
+<style id="sj-rapi-style">
+/* RAPI KARTU POLA TEMUIN 25 Des: nomor bulat kiri, judul maks 2 baris,
+   ringkasan 2 baris, panah bulat kanan, spacing 4/8, tipografi skala tetap.
+   Kartu sempit (2-3 kolom HP, 6 kolom desktop) pola bertumpuk:
+   baris atas nomor+panah, lalu judul, lalu ringkasan. Tanpa tinggi tetap
+   176px yang bikin ruang kosong; baris grid tetap sejajar (stretch). */
+.sj-grid-kartu{gap:12px!important}
+@media(min-width:1100px){.sj-grid-kartu{gap:16px!important}}
+.sj-kartu{height:auto!important;min-height:0!important;padding:16px!important;justify-content:center!important;
+ border-radius:20px!important;container-type:inline-size}
+.sj-kartu::after{content:none!important}
+html[data-tema] body .sj-kartu>.sj-judul,html[data-tema] body .sj-kartu>.card-top,
+html[data-tema] body .sj-kartu>.sj-ringkas{display:none!important}
+html[data-tema] body .sj-kartu>summary.sj-judul{display:block!important;font-size:0!important;
+ line-height:0!important;padding:0!important;margin:0!important;background:none!important}
+html[data-tema] body .sj-kartu .sj-nomor{background:var(--accent,#f5c451)!important;
+ color:var(--di-aksen,#141414)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kartu .sj-panah{background:var(--soft,#1b2350)!important;
+ color:var(--text,#f4f6ff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kartu .sj-rapi-judul{color:var(--text,#f4f6ff)!important;
+ -webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kartu .sj-rapi-ringkas{color:var(--muted,#c9cff5)!important;
+ -webkit-text-fill-color:currentColor!important}
+.sj-rapi-depan{display:grid!important;grid-template-columns:44px minmax(0,1fr) 36px!important;
+ gap:12px!important;align-items:center!important;width:100%!important;
+ font-family:inherit!important;text-align:left!important}
+.sj-nomor{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:44px!important;height:44px!important;border-radius:999px!important;flex:0 0 auto!important;
+ background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important;
+ -webkit-text-fill-color:currentColor!important;
+ font-size:17px!important;line-height:1!important;font-weight:800!important;letter-spacing:-.01em!important}
+.sj-panah{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:36px!important;height:36px!important;border-radius:999px!important;flex:0 0 auto!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#f4f6ff)!important;
+ border:1px solid var(--line,rgba(120,150,255,.45))!important;
+ -webkit-text-fill-color:currentColor!important;
+ font-size:18px!important;line-height:1!important;font-weight:800!important}
+.sj-rapi-teks{display:block!important;min-width:0!important}
+.sj-rapi-judul{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;
+ font-size:16px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:-.01em!important;
+ color:var(--text,#f4f6ff)!important;-webkit-text-fill-color:currentColor!important;margin:0!important}
+.sj-rapi-ringkas{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;
+ font-size:13px!important;line-height:1.45!important;font-weight:500!important;
+ color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important;margin:4px 0 0!important}
+/* Kartu sempit: nomor+panah sebaris di atas, teks selebar kartu */
+@container (max-width:260px){
+ .sj-rapi-depan{grid-template-columns:36px minmax(0,1fr) 32px!important;
+  grid-template-areas:"nomor . panah" "teks teks teks"!important;
+  gap:8px 10px!important;align-content:start!important}
+ .sj-nomor{grid-area:nomor!important;width:36px!important;height:36px!important;font-size:15px!important}
+ .sj-panah{grid-area:panah!important;width:32px!important;height:32px!important;font-size:16px!important;justify-self:end!important}
+ .sj-rapi-teks{grid-area:teks!important}
+ .sj-rapi-judul{font-size:15px!important}
+}
+/* Pengaturan font pengguna tetap berlaku di pola baru */
+html[data-sj-font="kecil"] .sj-rapi-judul{font-size:14px!important}
+html[data-sj-font="kecil"] .sj-rapi-ringkas{font-size:12px!important}
+html[data-sj-font="besar"] .sj-rapi-judul{font-size:19px!important}
+html[data-sj-font="besar"] .sj-rapi-ringkas{font-size:16px!important}
+html[data-sj-keluarga="montserrat"] .sj-rapi-judul,html[data-sj-keluarga="montserrat"] .sj-rapi-ringkas{font-family:"Montserrat","Plus Jakarta Sans",system-ui,sans-serif!important}
+html[data-sj-keluarga="helvetica"] .sj-rapi-judul,html[data-sj-keluarga="helvetica"] .sj-rapi-ringkas{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important}
+html[data-sj-keluarga="serif"] .sj-rapi-judul,html[data-sj-keluarga="serif"] .sj-rapi-ringkas{font-family:Georgia,"Times New Roman",Times,serif!important}
+html.sajagat-mudah .sj-rapi-judul{font-size:18px!important}
+html.sajagat-mudah .sj-rapi-ringkas{font-size:15px!important}
+/* Popup: pola depan tidak dobel, judul asli tampil utuh */
+.sj-sheet .sj-rapi-depan{display:none!important}
+.sj-sheet summary.sj-judul{font-size:24px!important;line-height:1.25!important}
+</style>
+<script id="sj-rapi-script">(function(){
+"use strict";
+function teks(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+function potong(t,maks){
+  t=(t||'').trim(); if(t.length<=maks)return t;
+  var p=t.slice(0,maks).replace(/\s+\S*$/,'').replace(/[,;:—-]+$/,'');
+  return p+'…';}
+function judulBersih(t){
+  /* Buang emoji/simbol pembuka saja; kata judul tetap utuh di popup/aria. */
+  return t.replace(/^[\s\u2600-\u27BF\uFE0F\u200D\ud83c-\ud83e][\s\S]{0,3}?\s+/,'').trim()||t;}
+function ringkasBersih(kartu,judul){
+  var r=kartu.querySelector(':scope > .sj-ringkas');
+  var t=r?teks(r):'';
+  if(!t||t===judul){
+    var kandidat=kartu.querySelectorAll('p');
+    for(var i=0;i<kandidat.length;i++){var x=teks(kandidat[i]);
+      if(x&&x!==judul&&x.length>20&&!/^Lihat detail|^Tutup detail|^Copy |^Salin /.test(x)){t=x;break;}}}
+  if(!t)t='Ketuk untuk melihat penjelasan lengkapnya.';
+  return potong(t,150);}
+function nomorKartu(kartu,indeksGrup){
+  var rank=kartu.querySelector('.rank');
+  var t=rank?teks(rank):'';
+  if(/^\d+$/.test(t))return t;
+  return String(indeksGrup+1);}
+function rapikan(kartu,indeksGrup){
+  if(kartu.closest('.sj-sheet'))return;
+  if(kartu.dataset.sjRapi){
+    /* Kartu lazy disisipkan: nomor fallback urut ulang, rank asli tetap. */
+    if(!kartu.querySelector('.rank')){
+      var n=kartu.querySelector('.sj-nomor');
+      var baru=String(indeksGrup+1);
+      if(n&&n.textContent!==baru)n.textContent=baru;}
+    return;}
+  var judulEl=kartu.querySelector(':scope > summary.sj-judul')||
+    kartu.querySelector(':scope > .card-top')||kartu.querySelector(':scope > .sj-judul');
+  if(!judulEl)return;
+  var judulMentah=teks(judulEl.querySelector('h3,h2')||judulEl);
+  /* card-top generator: rank+judul+kind tercampur; ambil h3-nya */
+  var h=judulEl.querySelector('h3,h2');
+  if(h)judulMentah=teks(h);
+  if(!judulMentah)return;
+  kartu.dataset.sjRapi='1';
+  var depan=document.createElement('span');depan.className='sj-rapi-depan';
+  depan.setAttribute('aria-hidden','true');
+  var nomor=document.createElement('span');nomor.className='sj-nomor';
+  nomor.textContent=nomorKartu(kartu,indeksGrup);
+  var teksBox=document.createElement('span');teksBox.className='sj-rapi-teks';
+  var judul=document.createElement('span');judul.className='sj-rapi-judul';
+  judul.textContent=judulBersih(judulMentah);
+  var ring=document.createElement('span');ring.className='sj-rapi-ringkas';
+  ring.textContent=ringkasBersih(kartu,judulMentah);
+  teksBox.appendChild(judul);teksBox.appendChild(ring);
+  var panah=document.createElement('span');panah.className='sj-panah';panah.textContent='→';
+  depan.appendChild(nomor);depan.appendChild(teksBox);depan.appendChild(panah);
+  if(kartu.tagName==='DETAILS'){
+    /* Anak details tertutup disembunyikan browser; pola depan wajib di
+       dalam summary supaya ringkasan benar-benar terlihat. */
+    judulEl.appendChild(depan);
+  }else{
+    kartu.insertBefore(depan,kartu.firstChild);
+  }}
+function proses(){
+  /* Nomor urut per grup grid; kartu lazy generator menyusul lewat observer */
+  var grup=new Map();
+  document.querySelectorAll('.sj-kartu').forEach(function(k){
+    var induk=k.parentElement||document.body;
+    var i=grup.get(induk)||0; grup.set(induk,i+1);
+    rapikan(k,i);});}
+proses();
+new MutationObserver(function(){proses();}).observe(document.body,{childList:true,subtree:true});
+window.__sjRapi={proses:proses};
+})();</script>
+
+</body></html>
