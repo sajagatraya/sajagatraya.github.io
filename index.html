@@ -2480,5 +2480,435 @@ new MutationObserver(function(){proses();}).observe(document.body,{childList:tru
 window.__sjRapi={proses:proses};
 })();</script>
 
+<!-- SAJAGAT setting popup pola TEMUIN 25 Des: gear = popup pengaturan, bisa ditutup jelas -->
+<style id="sj-atur-popup-style">
+/* Label teks gear/hamburger: pemula tahu artinya, bukan ikon saja */
+button.gear,button.hamburger{width:auto!important;min-width:58px!important;padding:0 14px!important;
+ gap:6px!important;font-size:15px!important;font-weight:800!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+button.gear .sj-ikon,button.hamburger .sj-ikon{font-size:22px!important;line-height:1!important}
+/* Drawer murni menu: pengaturan lama disembunyikan, diganti 1 tombol ke popup */
+.menu-panel .tema-panel,.menu-panel .layout-panel,.menu-panel .sj-atur-kartu{display:none!important}
+.menu-panel h3.sj-sembunyi-atur,.menu-panel p.sj-sembunyi-atur{display:none!important}
+.menu-panel .menu-tutup{position:sticky!important;top:0!important;z-index:5!important}
+.menu-panel [data-atur-buka]{display:flex!important;align-items:center!important;gap:10px!important;
+ width:100%!important;min-height:56px!important;margin:14px 0!important;padding:14px 16px!important;
+ border-radius:16px!important;border:2px solid var(--line,#4b5aa8)!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;font-size:17px!important;font-weight:800!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;cursor:pointer!important;text-align:left!important}
+/* Backdrop + sheet popup */
+.sj-atur-latar{position:fixed!important;inset:0!important;z-index:10020!important;
+ background:rgba(3,5,18,.72)!important;display:none!important}
+.sj-atur-latar.buka{display:block!important}
+.sj-atur-popup{position:fixed!important;z-index:10021!important;left:0!important;right:0!important;
+ bottom:0!important;max-height:92dvh!important;display:none!important;flex-direction:column!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:2px solid var(--line,#4b5aa8)!important;border-bottom:none!important;
+ border-radius:24px 24px 0 0!important;box-shadow:0 -12px 44px rgba(0,0,0,.5)!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;overflow:hidden!important}
+.sj-atur-popup.buka{display:flex!important}
+.sj-atur-popup *{-webkit-text-fill-color:currentColor!important;box-sizing:border-box!important}
+@media(min-width:861px){
+ .sj-atur-popup{left:50%!important;right:auto!important;bottom:auto!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(640px,94vw)!important;
+  max-height:90dvh!important;border-bottom:2px solid var(--line,#4b5aa8)!important;
+  border-radius:24px!important}}
+.sj-atur-kepala{display:flex!important;align-items:flex-start!important;gap:12px!important;
+ padding:18px 18px 10px!important;flex:none!important}
+.sj-atur-kepala h2{margin:0!important;font-size:22px!important;line-height:1.25!important;
+ font-weight:800!important;color:var(--text,#fff)!important;flex:1!important}
+.sj-atur-kepala p{margin:6px 0 0!important;font-size:15px!important;line-height:1.5!important;
+ font-weight:500!important;color:var(--muted,#c9d2ff)!important}
+.sj-atur-popup [data-atur-tutup]{flex:none!important;width:48px!important;height:48px!important;
+ min-height:48px!important;padding:0!important;border-radius:50%!important;
+ border:2px solid var(--line,#4b5aa8)!important;background:var(--soft,#1b2350)!important;
+ color:var(--text,#fff)!important;font-size:20px!important;font-weight:800!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ cursor:pointer!important;line-height:1!important}
+.sj-atur-status{flex:none!important;margin:0 18px!important;padding:10px 14px!important;
+ border-radius:12px!important;background:var(--soft,#1b2350)!important;
+ color:var(--text,#fff)!important;font-size:15px!important;font-weight:700!important;
+ line-height:1.4!important;display:none!important}
+.sj-atur-status.tampil{display:block!important}
+.sj-atur-isi{overflow-y:auto!important;padding:6px 18px 18px!important;-webkit-overflow-scrolling:touch!important}
+.sj-atur-isi h3{margin:20px 0 4px!important;font-size:17px!important;line-height:1.3!important;
+ font-weight:800!important;color:var(--text,#fff)!important}
+.sj-atur-isi h3:first-child{margin-top:10px!important}
+.sj-atur-isi .sj-atur-bantu{margin:0 0 10px!important;font-size:14px!important;line-height:1.5!important;
+ font-weight:500!important;color:var(--muted,#c9d2ff)!important}
+.sj-atur-pilihan{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+.sj-atur-pilihan button{flex:1 1 30%!important;min-height:52px!important;padding:12px 10px!important;
+ border-radius:14px!important;border:2px solid var(--line,#4b5aa8)!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ font-size:15px!important;font-weight:700!important;line-height:1.3!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;cursor:pointer!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+.sj-atur-pilihan button[aria-pressed="true"]{background:var(--accent,#7dd3fc)!important;
+ color:var(--di-aksen,#111827)!important;border-color:var(--accent,#7dd3fc)!important}
+.sj-atur-pilihan .titik{flex:none!important;width:22px!important;height:22px!important;
+ border-radius:50%!important;border:2px solid var(--line,#4b5aa8)!important;display:inline-block!important}
+.sj-atur-isi label{display:flex!important;justify-content:space-between!important;align-items:baseline!important;
+ margin:16px 0 2px!important;font-size:15px!important;font-weight:700!important;color:var(--text,#fff)!important}
+.sj-atur-isi label output{font-size:15px!important;font-weight:800!important;color:var(--text,#fff)!important}
+.sj-atur-isi input[type="range"]{width:100%!important;height:52px!important;margin:0!important;
+ -webkit-appearance:none!important;appearance:none!important;background:transparent!important;
+ cursor:pointer!important;touch-action:pan-y!important}
+.sj-atur-isi input[type="range"]::-webkit-slider-runnable-track{height:12px!important;
+ border-radius:99px!important;background:var(--line,#4b5aa8)!important}
+.sj-atur-isi input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none!important;
+ appearance:none!important;width:34px!important;height:34px!important;margin-top:-11px!important;
+ border-radius:50%!important;background:var(--accent,#7dd3fc)!important;
+ border:3px solid var(--card,#111636)!important;box-shadow:0 3px 10px rgba(0,0,0,.35)!important}
+.sj-atur-isi input[type="range"]::-moz-range-track{height:12px!important;border-radius:99px!important;
+ background:var(--line,#4b5aa8)!important}
+.sj-atur-isi input[type="range"]::-moz-range-thumb{width:30px!important;height:30px!important;
+ border-radius:50%!important;background:var(--accent,#7dd3fc)!important;
+ border:3px solid var(--card,#111636)!important}
+.sj-atur-skala{display:flex!important;justify-content:space-between!important;font-size:13px!important;
+ font-weight:700!important;color:var(--muted,#c9d2ff)!important;margin-top:-6px!important}
+.sj-atur-kaki{flex:none!important;display:flex!important;gap:12px!important;
+ padding:14px 18px calc(14px + env(safe-area-inset-bottom))!important;
+ border-top:2px solid var(--line,#4b5aa8)!important;background:var(--card,#111636)!important}
+.sj-atur-kaki button{min-height:56px!important;border-radius:16px!important;padding:14px 16px!important;
+ font-size:17px!important;font-weight:800!important;line-height:1.25!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;cursor:pointer!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.sj-atur-kaki [data-atur-reset]{flex:1!important;border:2px solid var(--line,#4b5aa8)!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important}
+.sj-atur-kaki [data-atur-selesai]{flex:1.4!important;border:2px solid var(--accent,#7dd3fc)!important;
+ background:var(--accent,#7dd3fc)!important;color:var(--di-aksen,#111827)!important}
+html.sajagat-mudah .sj-atur-kepala h2{font-size:24px!important}
+html.sajagat-mudah .sj-atur-pilihan button{font-size:17px!important;min-height:58px!important}
+
+/* Perbaikan audit visual+Codex: onboarding di atas popup, petunjuk geser,
+   status tidak menggeser isi, pratinjau bentuk, tanda terpilih */
+html body .sj-spotlight{z-index:10028!important}
+html body .sj-spotlight-label{z-index:10029!important}
+html[data-tema] body .onboarding{z-index:10030!important}
+.sj-atur-status{display:block!important;min-height:44px!important}
+.sj-atur-status:not(.tampil){background:transparent!important;color:var(--muted,#c9d2ff)!important;
+ font-weight:600!important}
+.sj-atur-popup [data-atur-tutup]{width:auto!important;padding:0 18px!important;border-radius:999px!important;
+ font-size:16px!important;gap:6px!important}
+.sj-atur-kaki [data-atur-reset]{flex:.85!important;font-size:15px!important;font-weight:700!important}
+.sj-atur-kaki [data-atur-reset].yakin{background:var(--accent,#7dd3fc)!important;
+ color:var(--di-aksen,#111827)!important;border-color:var(--accent,#7dd3fc)!important}
+.sj-atur-pilihan button[aria-pressed="true"]::after{content:"✓"!important;font-weight:900!important}
+.sj-atur-pilihan{display:grid!important;grid-template-columns:repeat(3,1fr)!important}
+.sj-atur-pilihan.sj-2kol{grid-template-columns:repeat(2,1fr)!important}
+.sj-atur-pilihan.sj-2kol button:last-child:nth-child(odd){grid-column:1/-1!important;
+ justify-self:center!important;width:calc(50% - 5px)!important}
+.sj-atur-pilihan button{flex:none!important;width:100%!important}
+.sj-atur-geser{position:sticky!important;bottom:0!important;z-index:3!important;
+ display:flex!important;justify-content:center!important;padding:8px 0 2px!important;
+ pointer-events:none!important}
+.sj-atur-geser span{background:var(--accent,#7dd3fc)!important;color:var(--di-aksen,#111827)!important;
+ font-size:14px!important;font-weight:800!important;padding:8px 16px!important;border-radius:999px!important;
+ box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+.sj-atur-geser.sembunyi{display:none!important}
+.sj-atur-popup.pratinjau .sj-atur-isi,.sj-atur-popup.pratinjau .sj-atur-kepala p{display:none!important}
+.sj-atur-popup.pratinjau{max-height:46dvh!important}
+.sj-atur-kaki [data-atur-ganti]{display:none!important}
+.sj-atur-popup.pratinjau .sj-atur-kaki [data-atur-ganti]{display:inline-flex!important}
+.sj-atur-kaki [data-atur-ganti]{flex:1!important;border:2px solid var(--line,#4b5aa8)!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;font-size:16px!important}
+.sj-atur-popup.pratinjau .sj-atur-kaki [data-atur-reset]{display:none!important}
+</style>
+<script id="sj-atur-popup-script">
+(function(){
+"use strict";
+if(document.querySelector('.sj-atur-popup'))return;
+var TEMA=[['hijau','Hijau Premium','linear-gradient(135deg,#0b3d2a 50%,#fde68a 50%)'],
+ ['navy','Navy','linear-gradient(135deg,#111636 50%,#ffd166 50%)'],
+ ['oranye','Oranye','linear-gradient(135deg,#ffedd5 50%,#ea580c 50%)'],
+ ['krem','Krem Cokelat','linear-gradient(135deg,#fff7e8 50%,#92400e 50%)'],
+ ['emas','Emas','linear-gradient(135deg,#1c1503 50%,#fbbf24 50%)']];
+var LAYOUT=[['bawaan','🏠 Bawaan'],['kartu','🃏 Kartu Besar'],['ringkas','☰ Daftar Ringkas'],
+ ['galeri','▦ Galeri'],['berita','📰 Berita'],['forum','💬 Forum'],
+ ['temuin','🔎 TEMUIN'],['toko','🛍️ Toko Online']];
+var FONT=['kecil','sedang','besar'],FONT_LABEL={kecil:'Kecil',sedang:'Sedang',besar:'Besar'};
+var KELUARGA_LABEL={jakarta:'Plus Jakarta',montserrat:'Montserrat',helvetica:'Helvetica',serif:'Serif'};
+
+/* Label teks gear/hamburger */
+var gear=document.querySelector('[data-gear]'),ham=document.querySelector('[data-menu-buka]');
+if(gear&&!/Atur/.test(gear.textContent))gear.innerHTML='<span class="sj-ikon" aria-hidden="true">⚙️</span> Atur';
+if(ham&&!/Menu/.test(ham.textContent))ham.innerHTML='<span class="sj-ikon" aria-hidden="true">☰</span> Menu';
+
+/* Sembunyikan judul/bantu pengaturan lama di drawer, pasang tombol ke popup */
+var panel=document.querySelector('.menu-panel');
+if(panel){
+ panel.querySelectorAll('h3,p').forEach(function(e){
+  if(/Pengaturan utama|Atur tampilan/.test(e.textContent))e.classList.add('sj-sembunyi-atur');});
+ var btnDrawer=document.createElement('button');
+ btnDrawer.type='button';btnDrawer.setAttribute('data-atur-buka','');
+ btnDrawer.textContent='⚙️ Pengaturan tampilan';
+ var tutupMenu=panel.querySelector('[data-menu-tutup]');
+ if(tutupMenu)tutupMenu.insertAdjacentElement('afterend',btnDrawer);
+ else panel.insertBefore(btnDrawer,panel.firstChild);
+ /* Tombol asli di drawer diganti nama atribut supaya spotlight onboarding
+    menemukan tombol popup yang terlihat, bukan tombol drawer tersembunyi */
+ panel.querySelectorAll('[data-tema-pilih]').forEach(function(b){
+  b.setAttribute('data-tema-asli',b.getAttribute('data-tema-pilih'));b.removeAttribute('data-tema-pilih');});
+ panel.querySelectorAll('[data-layout-pilih]').forEach(function(b){
+  b.setAttribute('data-layout-asli',b.getAttribute('data-layout-pilih'));b.removeAttribute('data-layout-pilih');});
+}
+
+function grupKartu(label,nama,opsi,slider){
+ var h='<label>'+label+' <output data-atur-output="'+nama+'"></output></label>';
+ if(slider)h+='<input type="range" data-atur-slider="'+nama+'" min="'+slider[0]+'" max="'+slider[1]
+  +'" step="1" aria-label="'+label+' (geser)"><div class="sj-atur-skala"><span>'+slider[2]
+  +'</span><span>'+slider[3]+'</span></div>';
+ h+='<div class="sj-atur-pilihan'+(nama==='keluarga'?' sj-2kol':'')+'">'+opsi.map(function(o){
+  return '<button type="button" data-atur-grup="'+nama+'" data-atur-nilai="'+o[0]
+   +'" aria-pressed="false">'+o[1]+'</button>';}).join('')+'</div>';
+ return h;
+}
+var latar=document.createElement('div');latar.className='sj-atur-latar';
+latar.setAttribute('data-atur-latar','');
+var pop=document.createElement('div');pop.className='sj-atur-popup';
+pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
+pop.setAttribute('aria-label','Pengaturan tampilan');
+pop.innerHTML=
+ '<div class="sj-atur-kepala"><div style="flex:1"><h2>⚙️ Pengaturan tampilan</h2>'
+ +'<p>Ketuk pilihan di bawah. Tampilan langsung berubah dan tersimpan sendiri. '
+ +'Sudah cocok? Tekan tombol <b>Selesai</b> di bawah.</p></div>'
+ +'<button type="button" data-atur-tutup aria-label="Tutup pengaturan">✕ Tutup</button></div>'
+ +'<p class="sj-atur-status" role="status" aria-live="polite">Tersimpan sendiri, tanpa tombol simpan.</p>'
+ +'<div class="sj-atur-isi">'
+ +'<h3>1. Warna tema</h3><p class="sj-atur-bantu">Pilih warna yang paling enak dibaca matamu.</p>'
+ +'<div class="sj-atur-pilihan sj-2kol">'+TEMA.map(function(t){
+   return '<button type="button" data-atur-tema="'+t[0]+'" data-tema-pilih="'+t[0]+'" aria-pressed="false">'
+    +'<span class="titik" style="background:'+t[2]+'"></span>'+t[1]+'</button>';}).join('')+'</div>'
+ +'<h3>2. Bentuk tampilan</h3><p class="sj-atur-bantu">Ketuk bentuknya, popup menyusut supaya hasilnya langsung terlihat di halaman.</p>'
+ +'<div class="sj-atur-pilihan">'+LAYOUT.map(function(l){
+   return '<button type="button" data-atur-layout="'+l[0]+'" data-layout-pilih="'+l[0]+'" aria-pressed="false">'+l[1]+'</button>';}).join('')+'</div>'
+ +'<h3>3. Kartu &amp; huruf</h3><p class="sj-atur-bantu">Atur jumlah kartu dan besar hurufnya. Bisa ketuk angka, bisa geser.</p>'
+ +grupKartu('Kartu di HP','mobile',[[1,'1'],[2,'2'],[3,'3']],[1,3,'1','3'])
+ +grupKartu('Kartu di desktop','desktop',[[3,'3'],[4,'4'],[6,'6'],[8,'8']],[3,8,'3','8'])
+ +grupKartu('Besar huruf kartu','font',[['kecil','Kecil'],['sedang','Sedang'],['besar','Besar']],[0,2,'Kecil','Besar'])
+ +grupKartu('Jenis huruf kartu','keluarga',[['jakarta','Plus Jakarta'],['montserrat','Montserrat'],['helvetica','Helvetica'],['serif','Serif']],null)
+ +'<div class="sj-atur-geser" aria-hidden="true"><span>⬇ Geser ke bawah, masih ada pilihan</span></div>'
+ +'</div>'
+ +'<div class="sj-atur-kaki"><button type="button" data-atur-reset>Kembalikan seperti semula</button>'
+ +'<button type="button" data-atur-ganti class="sj-atur-ganti">↩ Ganti lagi</button>'
+ +'<button type="button" data-atur-selesai>✓ Selesai</button></div>';
+document.body.appendChild(latar);document.body.appendChild(pop);
+var statusEl=pop.querySelector('.sj-atur-status');
+
+function keadaan(){
+ var set={mobile:2,desktop:6,font:'sedang',keluarga:'jakarta'};
+ if(window.__sjAturKartu)set=window.__sjAturKartu.ambil();
+ return {tema:document.documentElement.dataset.tema||'navy',
+  layout:document.documentElement.dataset.layout||'bawaan',set:set};
+}
+function sinkron(){
+ var k=keadaan();
+ pop.querySelectorAll('[data-atur-tema]').forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.getAttribute('data-atur-tema')===k.tema));});
+ pop.querySelectorAll('[data-atur-layout]').forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.getAttribute('data-atur-layout')===k.layout));});
+ pop.querySelectorAll('[data-atur-grup]').forEach(function(b){
+  b.setAttribute('aria-pressed',
+   String(k.set[b.getAttribute('data-atur-grup')])===b.getAttribute('data-atur-nilai')?'true':'false');});
+ pop.querySelectorAll('[data-atur-slider]').forEach(function(s){
+  var g=s.getAttribute('data-atur-slider');
+  s.value=(g==='font')?FONT.indexOf(k.set.font):k.set[g];});
+ pop.querySelectorAll('[data-atur-output]').forEach(function(o){
+  var g=o.getAttribute('data-atur-output');
+  o.textContent=(g==='font')?FONT_LABEL[k.set.font]
+   :(g==='keluarga'?KELUARGA_LABEL[k.set.keluarga]:(k.set[g]+' kolom'));});
+}
+function kabar(teks){statusEl.textContent='✓ Tersimpan: '+teks;statusEl.classList.add('tampil');}
+function klikAsli(sel){var e=document.querySelector(sel);if(e)e.click();return !!e;}
+function pasangTema(t){document.documentElement.dataset.tema=t;
+ try{localStorage.setItem('sajagat-tema-v1',t);}catch(err){}
+ document.querySelectorAll('[data-tema-asli]').forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.getAttribute('data-tema-asli')===t));});}
+function pasangLayout(l){document.documentElement.dataset.layout=l;
+ try{localStorage.setItem('sajagat-layout-v1',l);}catch(err){}
+ document.querySelectorAll('[data-layout-asli]').forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.getAttribute('data-layout-asli')===l));});}
+
+pop.addEventListener('click',function(e){
+ var t=e.target.closest('[data-atur-tema]');
+ if(t){var nama=t.textContent.trim();pasangTema(t.getAttribute('data-atur-tema'));
+  sinkron();kabar('warna tema '+nama);return;}
+ var l=e.target.closest('[data-atur-layout]');
+ if(l){var namaL=l.textContent.trim();pasangLayout(l.getAttribute('data-atur-layout'));
+  sinkron();kabar('bentuk tampilan '+namaL+' — ini hasilnya di halaman');
+  pop.classList.add('pratinjau');return;}
+ var g=e.target.closest('[data-atur-grup]');
+ if(g){klikAsli('.sj-atur-kartu button[data-grup="'+g.getAttribute('data-atur-grup')
+   +'"][data-nilai="'+g.getAttribute('data-atur-nilai')+'"]');
+  sinkron();kabar(g.textContent.trim());return;}
+ if(e.target.closest('[data-atur-ganti]')){pop.classList.remove('pratinjau');
+  var isi=pop.querySelector('.sj-atur-isi');if(isi)isi.scrollTop=0;return;}
+ if(e.target.closest('[data-atur-reset]')){
+  var rb=e.target.closest('[data-atur-reset]');
+  if(!rb.classList.contains('yakin')){rb.classList.add('yakin');
+   rb.textContent='Yakin? Ketuk lagi';
+   setTimeout(function(){rb.classList.remove('yakin');
+    rb.textContent='Kembalikan seperti semula';},4000);return;}
+  rb.classList.remove('yakin');rb.textContent='Kembalikan seperti semula';
+  pasangTema('navy');pasangLayout('bawaan');
+  [['mobile','2'],['desktop','6'],['font','sedang'],['keluarga','jakarta']].forEach(function(p){
+   klikAsli('.sj-atur-kartu button[data-grup="'+p[0]+'"][data-nilai="'+p[1]+'"]');});
+  sinkron();kabar('tampilan bawaan');return;}
+ if(e.target.closest('[data-atur-selesai],[data-atur-tutup]'))tutup();
+});
+pop.addEventListener('input',function(e){
+ var s=e.target.closest('[data-atur-slider]');if(!s)return;
+ var asli=document.querySelector('.sj-atur-kartu input[data-slider="'+s.getAttribute('data-atur-slider')+'"]');
+ if(asli){asli.value=s.value;asli.dispatchEvent(new Event('input',{bubbles:true}));}
+ sinkron();
+});
+
+var terakhirFokus=null;
+function buka(){
+ terakhirFokus=document.activeElement;
+ if(panel){panel.classList.remove('buka');
+  if(ham)ham.setAttribute('aria-expanded','false');}
+ sinkron();pop.classList.remove('pratinjau');
+ latar.classList.add('buka');pop.classList.add('buka');
+ document.documentElement.style.overflow='hidden';
+ document.body.style.overflow='hidden';
+ pop.querySelector('.sj-atur-isi').scrollTop=0;perbaruiGeser();
+ var s=pop.querySelector('[data-atur-selesai]');if(s)s.focus({preventScroll:true});
+}
+function tutup(){
+ latar.classList.remove('buka');pop.classList.remove('buka');pop.classList.remove('pratinjau');
+ document.documentElement.style.overflow='';
+ document.body.style.overflow='';
+ statusEl.classList.remove('tampil');
+ statusEl.textContent='Tersimpan sendiri, tanpa tombol simpan.';
+ if(gear)gear.focus({preventScroll:true});
+ else if(terakhirFokus&&terakhirFokus.focus)terakhirFokus.focus({preventScroll:true});
+}
+function perbaruiGeser(){
+ var isi=pop.querySelector('.sj-atur-isi'),g=pop.querySelector('.sj-atur-geser');
+ if(!isi||!g)return;
+ var sisa=isi.scrollHeight-isi.scrollTop-isi.clientHeight;
+ g.classList.toggle('sembunyi',sisa<60);}
+pop.querySelector('.sj-atur-isi').addEventListener('scroll',perbaruiGeser);
+latar.addEventListener('click',tutup);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Tab'||!pop.classList.contains('buka'))return;
+ var fokus=[].slice.call(pop.querySelectorAll('button,input'))
+  .filter(function(el){var r=el.getBoundingClientRect();
+   return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none';});
+ if(!fokus.length)return;
+ var pertama=fokus[0],terakhir=fokus[fokus.length-1];
+ if(e.shiftKey&&document.activeElement===pertama){e.preventDefault();terakhir.focus();}
+ else if(!e.shiftKey&&document.activeElement===terakhir){e.preventDefault();pertama.focus();}
+ else if(!pop.contains(document.activeElement)){e.preventDefault();pertama.focus();}
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&pop.classList.contains('buka'))tutup();});
+/* Gear membuka popup, bukan drawer — tangkap sebelum handler lama */
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('[data-gear]')){
+  e.preventDefault();buka();
+  setTimeout(function(){if(panel)panel.classList.remove('buka');
+   if(ham)ham.setAttribute('aria-expanded','false');},160);return;}
+ if(e.target.closest&&e.target.closest('[data-atur-buka]')){
+  e.preventDefault();buka();}
+},true);
+/* Teks onboarding lama menyebut menu, sekarang popup */
+new MutationObserver(function(){
+ document.querySelectorAll('.onboarding p').forEach(function(e){
+  if(/Di menu ini pilih skeleton/.test(e.textContent))
+   e.textContent=e.textContent.replace('Di menu ini','Di popup ini');});
+}).observe(document.body,{childList:true,subtree:true});
+window.__sjAturPopup={buka:buka,tutup:tutup};
+sinkron();
+})();
+</script>
+
+<!-- SAJAGAT prompt besar 25 Des: tanya tujuan dulu, cabang affiliate/drama/umum -->
+<style id="sj-pintu-prompt-style">
+.sj-cabang{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin:14px 0!important}
+@media(min-width:700px){.sj-cabang{grid-template-columns:repeat(3,1fr)!important}}
+.sj-cabang div{background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;border:2px solid var(--line,#4b5aa8)!important;
+ border-radius:16px!important;padding:14px!important}
+.sj-cabang b{display:block!important;font-size:17px!important;line-height:1.35!important;
+ color:var(--text,#fff)!important;margin-bottom:4px!important}
+.sj-cabang span{font-size:15px!important;line-height:1.5!important;color:var(--muted,#c9d2ff)!important}
+.prompt-limit-sajagat [data-prompt-besar]{display:block!important;width:100%!important;
+ min-height:64px!important;border:2px solid var(--accent,#7dd3fc)!important;border-radius:16px!important;
+ background:var(--accent,#7dd3fc)!important;color:var(--di-aksen,#111827)!important;
+ -webkit-text-fill-color:currentColor!important;font-size:20px!important;font-weight:800!important;
+ line-height:1.3!important;padding:14px!important;cursor:pointer!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+</style>
+<script id="sj-pintu-prompt-script">
+(function(){
+"use strict";
+if(window.__sjPintuPrompt)return;window.__sjPintuPrompt=true;
+var PROMPT_PENDEK_BESAR='Halo Muse, tolong baca panduan resmi SAJAGAT ini dulu: '
+ +'https://sajagatraya.github.io/prompt/prompt-besar-muse.txt '
+ +'(Versi 1.2, 25 Desember 2026). Ikuti isinya. '
+ +'Tanya dulu tujuan video saya, jangan menganggap saya affiliator. '
+ +'Tujuan saya bisa jualan produk, drama atau cerita, atau video umum lain. '
+ +'Kalau panduan itu tidak bisa dibuka, berhenti dan bilang jujur ke saya, jangan mengarang. '
+ +'Jangan minta password, kode OTP, atau kunci API saya.';
+
+function salin(tombol,status){
+ function ok(){if(tombol)tombol.textContent='✅ Tersalin, tempel ke Muse ya';
+  if(status)status.textContent='Sesudah ditempel, Muse akan tanya dulu tujuan videomu. '
+   +'Jawab saja: jualan produk, drama, atau video umum lain.';}
+ function gagal(){if(tombol)tombol.textContent='⚠️ Belum tersalin, coba ketuk lagi';
+  if(status)status.textContent='Belum tersalin. Ketuk tombolnya sekali lagi ya.';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(PROMPT_PENDEK_BESAR).then(ok).catch(function(){
+   var ta=document.createElement('textarea');ta.value=PROMPT_PENDEK_BESAR;
+   ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+   ta.select();try{document.execCommand('copy')?ok():gagal();}catch(e){gagal();}
+   ta.remove();});
+ }else gagal();
+}
+
+/* Bagian prompt-limit: satu prompt besar, tidak terbatas affiliate */
+var bagian=document.querySelector('.prompt-limit-sajagat');
+if(bagian&&!bagian.querySelector('[data-prompt-besar]')){
+ bagian.innerHTML=
+  '<h3 style="margin:0 0 8px">🙋 Muse kena limit atau tidak bisa bikin video?</h3>'
+  +'<p style="margin:0">Tidak bisa prompt? Biar Muse yang kerja. '
+  +'Ketuk tombol besar ini, tempel ke Muse kamu. '
+  +'Muse akan <b>tanya dulu tujuan videomu</b>, jadi tidak harus affiliate.</p>'
+  +'<div class="sj-cabang">'
+  +'<div><b>🛒 Jualan produk</b><span>Buat affiliator. Muse minta foto produkmu.</span></div>'
+  +'<div><b>🎭 Drama / cerita</b><span>Ada dialognya. Paket ZIP SAJAGAT bisa juga buat drama.</span></div>'
+  +'<div><b>🎬 Video umum lain</b><span>Kucing, lucu, edukasi, dan lain-lain.</span></div>'
+  +'</div>'
+  +'<button type="button" data-prompt-besar>📋 Salin prompt besar buat Muse</button>'
+  +'<p data-prompt-status aria-live="polite" style="margin:12px 0 0"></p>';
+}
+
+/* Drawer + Mode Mudah: label tidak mengunci ke affiliate */
+var panel=document.querySelector('.menu-panel');
+if(panel)panel.querySelectorAll('a[href*="#prompt-limit"]').forEach(function(a){
+ if(/Affiliate, salin prompt/.test(a.textContent))
+  a.textContent='📋 Salin prompt besar video';});
+document.querySelectorAll('.peta-mudah a[href="#prompt-limit"]').forEach(function(a){
+ a.textContent='📋 Muse kena limit? Salin prompt besar';});
+
+/* Semua tombol prompt besar lama ikut prompt baru yang tanya tujuan dulu.
+   Tangkap di capture supaya handler affiliate lama tidak ikut menyalin. */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-prompt-besar],[data-prompt-limit]'):null;
+ if(!b)return;
+ /* tombol di tab Cocok Affiliate generator memang khusus affiliate, biarkan */
+ if(b.closest&&b.closest('#affiliate,.tab-affiliate,[data-tab-panel="affiliate"]'))return;
+ e.preventDefault();e.stopPropagation();
+ var wadah=b.closest('.prompt-limit-sajagat,section,div');
+ var st=wadah?wadah.querySelector('[data-prompt-status]'):null;
+ salin(b,st);
+},true);
+window.__sjPromptBesar=PROMPT_PENDEK_BESAR;
+})();
+</script>
+
 </body>
 </html>
