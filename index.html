@@ -1612,5 +1612,471 @@ html.sajagat-mudah[data-tema] body .mudah-ringkas *{-webkit-text-fill-color:curr
 html.sajagat-mudah[data-tema] body .mudah-ringkas h2,html.sajagat-mudah[data-tema] body .mudah-ringkas p{background-image:none!important}
 html[data-tema] body main input,html[data-tema] body main textarea{background:var(--card)!important;color:var(--text)!important}
 html[data-tema] body main input::placeholder,html[data-tema] body main textarea::placeholder{color:var(--muted)!important;opacity:1!important}
-</style></body>
+</style><style id="sj-kartu-style">
+/* REDESAIN KARTU SAJAGAT 25 Des: sederhana di depan, lengkap saat ditekan.
+   Mobile 2 kolom -> bottom sheet. Desktop padat 6 kolom -> modal. */
+.sj-grid-kartu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+@media(min-width:700px) and (max-width:1099px){.sj-grid-kartu{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:1100px){.sj-grid-kartu{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+ main:has(.sj-grid-kartu){max-width:1680px!important;width:min(1680px,96vw)!important;margin-inline:auto!important}}
+.sj-kartu{position:relative!important;cursor:pointer!important;border-radius:16px!important;padding:12px 14px!important;
+ display:flex!important;flex-direction:column!important;
+ background:var(--card,#111636)!important;color:var(--text,#f4f6ff)!important;border:1px solid var(--line,rgba(120,150,255,.45))!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;box-shadow:0 6px 18px rgba(0,0,0,.16)!important;
+ transition:transform .15s ease,box-shadow .15s ease!important;height:176px!important;overflow:hidden!important;text-align:left!important}
+.sj-kartu:hover,.sj-kartu:focus-visible{transform:translateY(-3px)!important;box-shadow:0 12px 26px rgba(0,0,0,.24)!important;outline:3px solid var(--accent,#f5c451)!important;outline-offset:2px!important}
+.sj-kartu>*{display:none!important}
+.sj-kartu>.sj-judul,.sj-kartu>.card-top,.sj-kartu>summary.sj-judul{display:block!important;flex:0 0 auto!important;min-width:0!important}
+.sj-kartu>.sj-ringkas{display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important;
+ font-size:13px!important;line-height:1.45!important;font-weight:500!important;color:var(--muted,#c9cff5)!important;margin:5px 0 0!important;flex:0 0 auto!important}
+.sj-kartu h3,.sj-kartu h2,.sj-kartu summary.sj-judul{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:ellipsis!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;
+ font-size:16px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:-.01em!important;
+ color:var(--text,#f4f6ff)!important;margin:0!important;list-style:none!important}
+.sj-kartu summary.sj-judul::-webkit-details-marker{display:none!important}
+.sj-kartu .kind{font-size:12px!important;color:var(--muted,#c9cff5)!important;margin:3px 0 0!important;
+ display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.sj-kartu .rank{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:28px!important;height:26px!important;
+ border-radius:999px!important;background:var(--accent,#f5c451)!important;color:#141414!important;font-weight:800!important;font-size:13px!important;margin-bottom:6px!important;padding:0 8px!important;flex:0 0 auto!important}
+.sj-kartu::after{content:"Ketuk untuk detail ›";display:block!important;margin-top:auto!important;padding-top:8px!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important;color:var(--accent,#f5c451)!important;flex:0 0 auto!important}
+html.sajagat-mudah .sj-kartu h3,html.sajagat-mudah .sj-kartu h2,html.sajagat-mudah .sj-kartu summary.sj-judul{font-size:18px!important}
+html.sajagat-mudah .sj-kartu>.sj-ringkas{font-size:15px!important}
+/* Bottom sheet (mobile) / modal (desktop) */
+.sj-sheet-backdrop{position:fixed!important;inset:0!important;background:rgba(0,0,0,.58)!important;z-index:10000!important;display:none!important}
+.sj-sheet-backdrop.buka{display:block!important}
+.sj-sheet{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:10001!important;display:none!important;
+ max-height:86dvh!important;overflow:auto!important;border-radius:22px 22px 0 0!important;padding:20px 18px calc(20px + env(safe-area-inset-bottom))!important;
+ background:var(--card,#111636)!important;color:var(--text,#f4f6ff)!important;border:1px solid var(--line,rgba(120,150,255,.45))!important;
+ font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;font-size:16px!important;line-height:1.55!important;
+ box-shadow:0 -18px 50px rgba(0,0,0,.4)!important}
+.sj-sheet.buka{display:block!important;animation:sjNaik .22s ease!important}
+@keyframes sjNaik{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:1100px){.sj-sheet{left:50%!important;right:auto!important;bottom:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ width:min(760px,92vw)!important;max-height:88dvh!important;border-radius:22px!important;padding:26px!important}
+ .sj-sheet.buka{animation:sjZoom .18s ease!important}
+ @keyframes sjZoom{from{transform:translate(-50%,-48%) scale(.98);opacity:.4}to{transform:translate(-50%,-50%);opacity:1}}}
+.sj-sheet::before{content:"";display:block;width:46px;height:5px;border-radius:99px;background:var(--muted,#c9cff5);margin:0 auto 14px;opacity:.7}
+@media(min-width:1100px){.sj-sheet::before{display:none}}
+.sj-sheet .sj-tutup{position:sticky!important;top:0!important;float:right!important;z-index:2!important;border:0!important;cursor:pointer!important;
+ border-radius:999px!important;padding:10px 16px!important;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif!important;
+ background:var(--accent,#f5c451)!important;color:#141414!important}
+.sj-sheet h2,.sj-sheet h3{font-size:24px!important;line-height:1.25!important;font-weight:800!important;color:var(--text,#f4f6ff)!important;margin:0 90px 10px 0!important}
+.sj-sheet p,.sj-sheet li,.sj-sheet dd,.sj-sheet dt{color:var(--text,#f4f6ff)!important}
+.sj-sheet a{color:var(--accent,#f5c451)!important;font-weight:700!important}
+.sj-sheet details{display:block!important}
+.sj-sheet summary{display:none!important}
+.sj-sheet img,.sj-sheet video{max-width:100%!important;height:auto!important;border-radius:14px!important}
+.sj-sheet button{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+body.sj-sheet-terbuka{overflow:hidden!important}
+html[data-tema] body .sj-kartu>.sj-ringkas{color:var(--muted)!important}
+html[data-tema] body .sj-kartu .rank{color:var(--di-aksen,#141414)!important}
+html[data-tema] body h1,html[data-tema] body h2,html[data-tema] body h3,html[data-tema] body h4{color:var(--text)!important}
+.sj-kartu>h3.sj-judul,.sj-kartu>h2.sj-judul{display:-webkit-box!important}
+.sj-kartu .card-top .kind,.sj-kartu .bebas,.sj-kartu .affiliate-badge{display:none!important}
+/* FIX LAZY MUDAH: grid katalog tetap tampil di Mode Mudah (kartu sederhana 2 kolom),
+   supaya scroll memuat sisa platform. Panel ZIP/APK/Dewasa tetap menyembunyikan grid. */
+html.sajagat-mudah body:not(.panel-mode) #grid.sj-grid-kartu{display:grid!important}
+html.sajagat-mudah body:not(.panel-mode) #grid>.sj-kartu{display:block!important}
+</style>
+<script id="sj-kartu-script">(function(){
+"use strict";
+var SELEKTOR='#grid > article.card, .zip-grid > .zip-card, main .card, main details:not(.sajagat-kabar-lain):not(.simple-detail):not(.bebas-detail)';
+function teks(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+function ringkasDari(kartu,judul){
+  var kandidat=kartu.querySelectorAll(':scope > p, :scope > .body > p, :scope > div > p, p');
+  for(var i=0;i<kandidat.length;i++){var t=teks(kandidat[i]);
+    if(t&&t!==judul&&t.length>8&&!/^Lihat detail|^Tutup detail/.test(t))return kandidat[i];}
+  return null;}
+function siapkan(kartu){
+  if(kartu.dataset.sjKartu||kartu.closest('.sj-sheet'))return;
+  if(kartu.classList.contains('hero')||kartu.closest('header,nav,footer,.tema-panel,.layout-panel,.onboarding'))return;
+  var judulEl=kartu.querySelector(':scope > summary')||kartu.querySelector(':scope > .card-top')||kartu.querySelector('h3,h2');
+  if(!judulEl)return;
+  kartu.dataset.sjKartu='1';kartu.classList.add('sj-kartu');
+  judulEl.classList.add('sj-judul');
+  if(kartu.tagName==='DETAILS')kartu.removeAttribute('open');
+  var judul=teks(judulEl);
+  var sudah=kartu.querySelector(':scope > .sj-ringkas');
+  if(!sudah){
+    var sumber=ringkasDari(kartu,judul);
+    var r=document.createElement('p');r.className='sj-ringkas';
+    r.textContent=sumber?teks(sumber):'Ketuk untuk melihat penjelasan lengkapnya.';
+    kartu.appendChild(r);}
+  kartu.setAttribute('tabindex','0');kartu.setAttribute('role','button');
+  kartu.setAttribute('aria-haspopup','dialog');
+  kartu.setAttribute('aria-label',judul+'. Ketuk untuk detail lengkap.');}
+function bungkusBerurutan(){
+  /* Kelompokkan kartu berurutan (panduan/blog/beranda) jadi satu grid,
+     tanpa memindahkan judul bab/chips yang bukan kartu. */
+  document.querySelectorAll('.sj-kartu').forEach(function(k){
+    var p=k.parentElement;if(!p||p.classList.contains('sj-grid-kartu'))return;
+    var saudara=[].filter.call(p.children,function(x){return x.classList&&x.classList.contains('sj-kartu');});
+    if(saudara.length>=2){p.classList.add('sj-grid-kartu');return;}
+    /* kartu tunggal di pembungkusnya: naik cari kakek dengan banyak kartu */
+    var kakek=p.parentElement;
+    if(kakek){var semua=kakek.querySelectorAll(':scope > * > .sj-kartu, :scope > .sj-kartu');
+      if(semua.length>=2&&semua.length===kakek.querySelectorAll('.sj-kartu').length)kakek.classList.add('sj-grid-kartu');}});}
+function proses(){document.querySelectorAll(SELEKTOR).forEach(siapkan);bungkusBerurutan();}
+var backdrop=document.createElement('div');backdrop.className='sj-sheet-backdrop';
+var sheet=document.createElement('div');sheet.className='sj-sheet';
+sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Detail lengkap');
+document.body.appendChild(backdrop);document.body.appendChild(sheet);
+var terakhir=null;
+function tutup(){sheet.classList.remove('buka');backdrop.classList.remove('buka');
+  document.body.classList.remove('sj-sheet-terbuka');sheet.innerHTML='';
+  if(terakhir&&terakhir.focus)terakhir.focus();}
+function buka(kartu){
+  terakhir=kartu;
+  var klon=kartu.cloneNode(true);
+  klon.classList.remove('sj-kartu');klon.removeAttribute('tabindex');klon.removeAttribute('role');
+  klon.querySelectorAll('.sj-ringkas').forEach(function(x){x.remove();});
+  klon.querySelectorAll('details').forEach(function(d){d.open=true;});
+  if(klon.tagName==='DETAILS')klon.open=true;
+  sheet.innerHTML='<button type="button" class="sj-tutup">Tutup ✕</button>';
+  var isi=document.createElement('div');isi.className='sj-sheet-isi';
+  /* Pindahkan isi klon (bukan bungkus kartunya) supaya gaya kartu ringkas tidak ikut */
+  while(klon.firstChild)isi.appendChild(klon.firstChild);
+  sheet.appendChild(isi);
+  sheet.classList.add('buka');backdrop.classList.add('buka');
+  document.body.classList.add('sj-sheet-terbuka');sheet.scrollTop=0;
+  var t=sheet.querySelector('.sj-tutup');if(t)t.focus();}
+backdrop.addEventListener('click',tutup);
+sheet.addEventListener('click',function(e){
+  if(e.target.closest('.sj-tutup')){tutup();return;}
+  var salin=e.target.closest('[data-copy]');
+  if(salin){var teksSalin=salin.getAttribute('data-copy');
+    var selesai=function(){var o=salin.textContent;salin.textContent='✅ Tersalin! Tempel ke Muse ya';
+      setTimeout(function(){salin.textContent=o;},2200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(teksSalin).then(selesai).catch(function(){prompt('Salin perintah ini:',teksSalin);});
+    else prompt('Salin perintah ini:',teksSalin);}});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&sheet.classList.contains('buka'))tutup();
+  if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.classList.contains('sj-kartu')){
+    e.preventDefault();buka(document.activeElement);}});
+document.addEventListener('click',function(e){
+  if(e.target.closest('.sj-sheet'))return;
+  var kartu=e.target.closest?e.target.closest('.sj-kartu'):null;
+  if(!kartu)return;
+  e.preventDefault();e.stopPropagation();buka(kartu);},true);
+proses();
+new MutationObserver(function(){proses();}).observe(document.body,{childList:true,subtree:true});
+window.__sjKartu={proses:proses,buka:buka,tutup:tutup};
+})();</script>
+<style id="sj-spotlight-style">
+/* SPOTLIGHT ONBOARDING: target terang cutout, sisanya gelap, bubble tidak menutup target */
+.sj-spotlight{position:fixed!important;z-index:998!important;pointer-events:none!important;
+ border:4px solid var(--accent,#f5c451)!important;border-radius:18px!important;
+ box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 24px 6px var(--accent,#f5c451)!important;
+ transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease!important}
+.sj-spotlight-label{position:fixed!important;z-index:1000!important;pointer-events:none!important;
+ background:var(--accent,#f5c451)!important;color:#141414!important;font:800 15px "Plus Jakarta Sans",system-ui,sans-serif!important;
+ padding:8px 14px!important;border-radius:999px!important;box-shadow:0 8px 22px rgba(0,0,0,.35)!important;white-space:nowrap!important}
+.onboarding{z-index:1001!important}
+.onboarding.ob-ringkas{padding:12px 14px!important}
+.onboarding.ob-ringkas h2{font-size:19px!important;margin:0 0 4px!important}
+.onboarding.ob-ringkas p{font-size:15px!important;line-height:1.4!important;margin:0 0 8px!important}
+/* Next & Lewati simetris: flex sama lebar, sama tinggi, sejajar, semua langkah & ukuran */
+.onboarding{display:flex!important;flex-wrap:wrap!important;column-gap:10px!important;row-gap:0!important}
+.onboarding>*{flex:1 1 100%!important;min-width:0!important}
+html[data-tema] body .onboarding .ob-next,html[data-tema] body .onboarding .ob-lewati,.onboarding .ob-next,.onboarding .ob-lewati,.onboarding.ob-ringkas .ob-next,.onboarding.ob-ringkas .ob-lewati{flex:1 1 0!important;align-self:flex-start!important;width:auto!important;min-width:0!important;
+ height:56px!important;min-height:56px!important;margin:12px 0 0!important;padding:0 10px!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ font-size:18px!important;line-height:1.2!important;border-radius:16px!important;box-sizing:border-box!important}
+.onboarding.sj-ob-bawah{top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+.onboarding.sj-ob-atas{bottom:auto!important;top:calc(12px + env(safe-area-inset-top))!important}
+</style>
+<script id="sj-spotlight-script">(function(){
+"use strict";
+var spot=null,label=null,raf=0;
+function buat(){
+ if(!spot){spot=document.createElement('div');spot.className='sj-spotlight';spot.setAttribute('aria-hidden','true');document.body.appendChild(spot);}
+ if(!label){label=document.createElement('div');label.className='sj-spotlight-label';label.setAttribute('aria-hidden','true');document.body.appendChild(label);}}
+function hapus(){if(spot)spot.remove();if(label)label.remove();spot=label=null;}
+function terlihat(el){if(!el)return false;var r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+ return r.width>0&&r.height>0&&cs.display!=='none'&&cs.visibility!=='hidden';}
+function cariTeks(pola){
+ var els=document.querySelectorAll('.menu-panel button,.menu-panel [role="button"],.tema-panel button,.layout-panel button,button');
+ for(var i=0;i<els.length;i++){if(pola.test(els[i].textContent)&&terlihat(els[i]))return els[i];}
+ return null;}
+function targetLangkah(n){
+ if(n===1||n===5){var m=document.querySelector('[data-sajagat-mode="lengkap"]')||document.querySelector('[data-sajagat-mode]');
+   return m?(m.closest('.sajagat-modepilih')||m.parentElement||m):null;}
+ if(n===2)return document.querySelector('[data-gear]');
+ if(n===3)return document.querySelector('[data-layout-pilih]');
+ if(n===4)return document.querySelector('[data-tema-pilih]');
+ return null;}
+var LABEL={1:'👆 Ini pilihan Mudah / Lengkap',2:'👆 Tekan gear ini',3:'👆 Pilih skeleton di sini',4:'👆 Pilih warna di sini',5:'👆 Pastikan modenya di sini'};
+function langkahDari(box){var m=/Langkah\s+(\d+)/.exec(box.textContent);return m?+m[1]:0;}
+function posisikan(){
+ var box=document.querySelector('.onboarding');
+ if(!box){hapus();return;}
+ var n=langkahDari(box),t=targetLangkah(n);
+ if(!t||!terlihat(t)){hapus();return;}
+ buat();
+ var r=t.getBoundingClientRect(),pad=8;
+ if(t.hasAttribute&&(t.hasAttribute('data-layout-pilih')||t.hasAttribute('data-tema-pilih'))){
+   var sel=t.hasAttribute('data-layout-pilih')?'[data-layout-pilih]':'[data-tema-pilih]';
+   var grup=[].slice.call(document.querySelectorAll(sel),0,3);
+   if(grup.length){var rs=grup.map(function(x){return x.getBoundingClientRect();});
+     r={top:Math.min.apply(null,rs.map(function(x){return x.top;})),left:Math.min.apply(null,rs.map(function(x){return x.left;})),
+        right:Math.max.apply(null,rs.map(function(x){return x.right;})),bottom:Math.max.apply(null,rs.map(function(x){return x.bottom;}))};
+     r.width=r.right-r.left;r.height=r.bottom-r.top;}}
+ var top=Math.max(4,r.top-pad),left=Math.max(4,r.left-pad);
+ var w=Math.min(innerWidth-8,r.width+pad*2),h=r.height+pad*2;
+ spot.style.top=top+'px';spot.style.left=left+'px';spot.style.width=w+'px';spot.style.height=h+'px';
+ label.textContent=LABEL[n]||'👆 Di sini';
+ /* label di bawah target bila muat, kalau tidak di atasnya */
+ var ly=top+h+10;if(ly+44>innerHeight)ly=Math.max(6,top-48);
+ label.style.top=ly+'px';
+ label.style.left=Math.max(6,Math.min(innerWidth-label.offsetWidth-6,left))+'px';
+ /* bubble menjauh dari target: target di atas -> bubble di bawah, sebaliknya */
+ var tengah=r.top+r.height/2;
+ box.classList.toggle('sj-ob-bawah',tengah<innerHeight/2);
+ box.classList.toggle('sj-ob-atas',tengah>=innerHeight/2);
+ /* pastikan bubble tidak menutup target; geser ke sisi berlawanan bila tumpang tindih */
+ var br=box.getBoundingClientRect();
+ var tumpang=!(br.bottom<=top||br.top>=top+h);
+ if(tumpang){box.classList.toggle('sj-ob-bawah');box.classList.toggle('sj-ob-atas');}}
+var langkahTerakhir=0;
+function jadwal(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){setTimeout(function(){
+ var box=document.querySelector('.onboarding');
+ if(box){var n=langkahDari(box);if((n===3||n===4)&&n!==langkahTerakhir){langkahTerakhir=n;var t=targetLangkah(n);
+   if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'});}}
+ setTimeout(posisikan,80);},60);});}
+new MutationObserver(jadwal).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+addEventListener('resize',jadwal);addEventListener('scroll',jadwal,true);
+jadwal();
+window.__sjSpotlight={posisikan:posisikan,targetLangkah:targetLangkah};
+})();</script>
+<style id="sj-tab-style">
+/* TAB/SORTIR/KATEGORI: satu baris scroll kiri-kanan, garis indikator menyala */
+.tabs,.chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+ scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;
+ padding:6px 2px 10px!important;gap:8px!important;max-width:100%!important}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{height:5px}
+.tabs::-webkit-scrollbar-thumb,.chips::-webkit-scrollbar-thumb{background:var(--accent,#f5c451);border-radius:99px}
+.tabs .tab,.chips>*{flex:0 0 auto!important;scroll-snap-align:start!important;position:relative!important;white-space:nowrap!important}
+.tabs .tab::after,.chips>*::after{content:"";position:absolute;left:14%;right:14%;bottom:3px;height:3px;border-radius:99px;
+ background:var(--accent,#f5c451);transform:scaleX(0);transform-origin:center;transition:transform .18s ease,box-shadow .18s ease}
+.tabs .tab:hover::after,.tabs .tab:focus-visible::after,.tabs .tab[aria-selected="true"]::after,
+.chips>*:hover::after,.chips>*:focus-visible::after,.chips>.aktif::after,.chips>[aria-pressed="true"]::after{
+ transform:scaleX(1);box-shadow:0 0 10px 2px var(--accent,#f5c451)}
+.filters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+ scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important;gap:8px!important;padding-bottom:8px!important;max-width:100%!important}
+.filters>*{flex:0 0 auto!important}
+.sj-tab-runtuh{max-height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0!important;pointer-events:none!important}
+.tabs,.chips,.filters{transition:max-height .25s ease,opacity .2s ease,padding .25s ease!important}
+.sj-tab-toggle{position:relative!important;z-index:5!important;scroll-margin-top:140px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;cursor:pointer!important;
+ border:1px solid var(--line,rgba(120,150,255,.45))!important;border-radius:999px!important;padding:7px 14px!important;margin:4px 0!important;
+ background:var(--card,#111636)!important;color:var(--text,#f4f6ff)!important;
+ font:700 14px "Plus Jakarta Sans",system-ui,sans-serif!important}
+.sj-tab-toggle:hover,.sj-tab-toggle:focus-visible{outline:3px solid var(--accent,#f5c451)!important;outline-offset:2px!important}
+</style>
+<script id="sj-tab-script">(function(){
+"use strict";
+document.querySelectorAll('.tabs,.chips').forEach(function(bar){
+ if(bar.dataset.sjTab)return;bar.dataset.sjTab='1';
+ var btn=document.createElement('button');btn.type='button';btn.className='sj-tab-toggle';
+ btn.setAttribute('aria-expanded','true');btn.textContent='▾ Sembunyikan pilihan';
+ var wadah=bar.closest('.filters')||bar;wadah.parentNode.insertBefore(btn,wadah);
+ btn.addEventListener('click',function(){
+  var runtuh=bar.classList.toggle('sj-tab-runtuh');
+  var f=document.querySelector('.filters');if(f)f.classList.toggle('sj-tab-runtuh',runtuh);
+  btn.setAttribute('aria-expanded',runtuh?'false':'true');
+  btn.textContent=runtuh?'▸ Tampilkan pilihan':'▾ Sembunyikan pilihan';});
+ /* tap tab: gulir tab terpilih ke tengah baris */
+ bar.addEventListener('click',function(e){
+  var t=e.target.closest('.tab,button,a');if(!t)return;
+  setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});},60);});
+});
+})();</script>
+<style id="sj-pengaturan-kartu-style">
+/* PENGATURAN KOLOM KARTU + FONT (ukuran & keluarga), tersimpan.
+   HP: slider geser besar + pilihan tap besar (target sentuh >=52px). */
+.sj-grid-kartu{grid-template-columns:repeat(var(--sj-kolom-mobile,2),minmax(0,1fr))!important}
+@media(min-width:700px) and (max-width:1099px){.sj-grid-kartu{grid-template-columns:repeat(var(--sj-kolom-tablet,4),minmax(0,1fr))!important}}
+@media(min-width:1100px){.sj-grid-kartu{grid-template-columns:repeat(var(--sj-kolom-desktop,6),minmax(0,1fr))!important}}
+html[data-sj-font="kecil"] .sj-kartu h3,html[data-sj-font="kecil"] .sj-kartu h2,html[data-sj-font="kecil"] .sj-kartu summary.sj-judul{font-size:14px!important}
+html[data-sj-font="kecil"] .sj-kartu>.sj-ringkas{font-size:12px!important}
+html[data-sj-font="kecil"] body{font-size:15px!important}
+html[data-sj-font="besar"] .sj-kartu h3,html[data-sj-font="besar"] .sj-kartu h2,html[data-sj-font="besar"] .sj-kartu summary.sj-judul{font-size:19px!important}
+html[data-sj-font="besar"] .sj-kartu>.sj-ringkas{font-size:16px!important}
+html[data-sj-font="besar"] body{font-size:18px!important}
+/* Keluarga font pilihan pengguna (lisensi aman):
+   Plus Jakarta Sans & Montserrat = OFL, sudah dimuat dari Google Fonts.
+   Helvetica & Serif = font sistem perangkat, tanpa unduhan. */
+html[data-sj-keluarga="montserrat"] body,html[data-sj-keluarga="montserrat"] h1,html[data-sj-keluarga="montserrat"] h2,
+html[data-sj-keluarga="montserrat"] h3,html[data-sj-keluarga="montserrat"] h4,html[data-sj-keluarga="montserrat"] p,
+html[data-sj-keluarga="montserrat"] button,html[data-sj-keluarga="montserrat"] .sj-kartu,html[data-sj-keluarga="montserrat"] .sj-sheet,
+html[data-sj-keluarga="montserrat"] .onboarding,html[data-sj-keluarga="montserrat"] .sj-atur-kartu
+{font-family:"Montserrat","Plus Jakarta Sans",system-ui,sans-serif!important}
+html[data-sj-keluarga="helvetica"] body,html[data-sj-keluarga="helvetica"] h1,html[data-sj-keluarga="helvetica"] h2,
+html[data-sj-keluarga="helvetica"] h3,html[data-sj-keluarga="helvetica"] h4,html[data-sj-keluarga="helvetica"] p,
+html[data-sj-keluarga="helvetica"] button,html[data-sj-keluarga="helvetica"] .sj-kartu,html[data-sj-keluarga="helvetica"] .sj-sheet,
+html[data-sj-keluarga="helvetica"] .onboarding,html[data-sj-keluarga="helvetica"] .sj-atur-kartu
+{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important}
+html[data-sj-keluarga="serif"] body,html[data-sj-keluarga="serif"] h1,html[data-sj-keluarga="serif"] h2,
+html[data-sj-keluarga="serif"] h3,html[data-sj-keluarga="serif"] h4,html[data-sj-keluarga="serif"] p,
+html[data-sj-keluarga="serif"] button,html[data-sj-keluarga="serif"] .sj-kartu,html[data-sj-keluarga="serif"] .sj-sheet,
+html[data-sj-keluarga="serif"] .onboarding,html[data-sj-keluarga="serif"] .sj-atur-kartu
+{font-family:Georgia,"Times New Roman",Times,serif!important}
+.sj-atur-kartu{margin:14px 0!important;padding:16px!important;border-radius:16px!important;
+ border:1px solid var(--line,rgba(120,150,255,.45))!important;background:var(--soft,rgba(46,90,255,.18))!important;
+ color:var(--text,#f4f6ff)!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+.sj-atur-kartu h4{margin:0 0 6px!important;font-size:18px!important;font-weight:800!important;color:var(--text,#f4f6ff)!important}
+.sj-atur-kartu label{display:flex!important;justify-content:space-between!important;align-items:baseline!important;
+ font-size:16px!important;font-weight:700!important;margin:16px 0 8px!important;color:var(--text,#f4f6ff)!important}
+.sj-atur-kartu label output{font-size:15px!important;font-weight:800!important;color:var(--accent,#f5c451)!important}
+.sj-atur-kartu .sj-pilihan{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+.sj-atur-kartu button{cursor:pointer!important;border-radius:14px!important;padding:12px 14px!important;flex:1 1 0!important;
+ min-height:52px!important;min-width:64px!important;
+ border:2px solid var(--line,rgba(120,150,255,.45))!important;background:var(--card,#111636)!important;
+ color:var(--text,#f4f6ff)!important;font-weight:700!important;font-size:16px!important;font-family:inherit!important;position:relative!important;
+ touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+.sj-atur-kartu button:active{transform:scale(.97)!important}
+.sj-atur-kartu button[aria-pressed="true"]{background:var(--accent,#f5c451)!important;color:#141414!important;
+ box-shadow:0 0 12px 2px var(--accent,#f5c451)!important}
+.sj-atur-kartu .sj-keluarga{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.sj-atur-kartu .sj-keluarga button{font-size:17px!important}
+.sj-atur-kartu button[data-nilai="jakarta"]{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+.sj-atur-kartu button[data-nilai="montserrat"]{font-family:"Montserrat",system-ui,sans-serif!important}
+.sj-atur-kartu button[data-nilai="helvetica"]{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
+.sj-atur-kartu button[data-nilai="serif"]{font-family:Georgia,"Times New Roman",serif!important}
+/* Slider geser besar: rel tebal, jempol 34px, area sentuh 52px */
+.sj-atur-kartu input[type="range"]{-webkit-appearance:none!important;appearance:none!important;
+ width:100%!important;height:52px!important;margin:0!important;background:transparent!important;cursor:pointer!important;
+ touch-action:pan-y!important}
+.sj-atur-kartu input[type="range"]::-webkit-slider-runnable-track{height:12px!important;border-radius:99px!important;
+ background:var(--line,rgba(120,150,255,.45))!important}
+.sj-atur-kartu input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;
+ width:34px!important;height:34px!important;margin-top:-11px!important;border-radius:50%!important;
+ background:var(--accent,#f5c451)!important;border:3px solid var(--card,#111636)!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.35)!important}
+.sj-atur-kartu input[type="range"]::-moz-range-track{height:12px!important;border-radius:99px!important;
+ background:var(--line,rgba(120,150,255,.45))!important}
+.sj-atur-kartu input[type="range"]::-moz-range-thumb{width:30px!important;height:30px!important;border-radius:50%!important;
+ background:var(--accent,#f5c451)!important;border:3px solid var(--card,#111636)!important}
+.sj-atur-kartu .sj-skala{display:flex!important;justify-content:space-between!important;font-size:13px!important;
+ font-weight:700!important;color:var(--muted,#c9cff5)!important;margin-top:-6px!important}
+</style>
+<script id="sj-pengaturan-kartu-script">(function(){
+"use strict";
+var K='sajagat-kolom-v1';
+var FONT=['kecil','sedang','besar'],FONT_LABEL={kecil:'Kecil',sedang:'Sedang',besar:'Besar'};
+var KELUARGA=['jakarta','montserrat','helvetica','serif'];
+var set={mobile:2,desktop:6,font:'sedang',keluarga:'jakarta'};
+try{var simpan=JSON.parse(localStorage.getItem(K)||'null');if(simpan)set=Object.assign(set,simpan);}catch(e){}
+if(FONT.indexOf(set.font)<0)set.font='sedang';
+if(KELUARGA.indexOf(set.keluarga)<0)set.keluarga='jakarta';
+function terapkan(){
+ document.documentElement.style.setProperty('--sj-kolom-mobile',set.mobile);
+ document.documentElement.style.setProperty('--sj-kolom-tablet',Math.min(4,set.desktop));
+ document.documentElement.style.setProperty('--sj-kolom-desktop',set.desktop);
+ document.documentElement.setAttribute('data-sj-font',set.font);
+ document.documentElement.setAttribute('data-sj-keluarga',set.keluarga);
+ try{localStorage.setItem(K,JSON.stringify(set));}catch(e){}
+ document.querySelectorAll('.sj-atur-kartu button').forEach(function(b){
+   var grup=b.getAttribute('data-grup'),nilai=b.getAttribute('data-nilai');
+   b.setAttribute('aria-pressed',String(set[grup])===nilai?'true':'false');});
+ document.querySelectorAll('.sj-atur-kartu input[type="range"]').forEach(function(s){
+   var g=s.getAttribute('data-slider');
+   s.value=(g==='font')?FONT.indexOf(set.font):set[g];});
+ document.querySelectorAll('.sj-atur-kartu output').forEach(function(o){
+   var g=o.getAttribute('data-output');
+   o.textContent=(g==='font')?FONT_LABEL[set.font]:(g==='keluarga'?{jakarta:'Plus Jakarta',montserrat:'Montserrat',helvetica:'Helvetica',serif:'Serif'}[set.keluarga]:(set[g]+' kolom'));});}
+function grup(label,nama,opsi,slider){
+ var h='<label>'+label+' <output data-output="'+nama+'"></output></label>';
+ if(slider)h+='<input type="range" data-slider="'+nama+'" min="'+slider[0]+'" max="'+slider[1]+'" step="1" aria-label="'+label+' (geser)">'
+   +'<div class="sj-skala"><span>'+slider[2]+'</span><span>'+slider[3]+'</span></div>';
+ h+='<div class="sj-pilihan'+(nama==='keluarga'?' sj-keluarga':'')+'">'+opsi.map(function(o){
+  return '<button type="button" data-grup="'+nama+'" data-nilai="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>';}).join('')+'</div>';
+ return h;}
+function pasang(){
+ var panel=document.querySelector('.menu-panel');
+ if(!panel||panel.querySelector('.sj-atur-kartu'))return;
+ var kotak=document.createElement('div');kotak.className='sj-atur-kartu';
+ kotak.innerHTML='<h4>🃏 Kolom kartu &amp; huruf</h4>'
+  +grup('Kartu di HP','mobile',[[1,'1'],[2,'2'],[3,'3']],[1,3,'1','3'])
+  +grup('Kartu di desktop','desktop',[[3,'3'],[4,'4'],[6,'6'],[8,'8']],[3,8,'3','8'])
+  +grup('Besar huruf','font',[['kecil','Kecil'],['sedang','Sedang'],['besar','Besar']],[0,2,'Kecil','Besar'])
+  +grup('Jenis huruf','keluarga',[['jakarta','Plus Jakarta'],['montserrat','Montserrat'],['helvetica','Helvetica'],['serif','Serif']],null);
+ panel.appendChild(kotak);
+ kotak.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-grup]');if(!b)return;
+  var g=b.getAttribute('data-grup'),v=b.getAttribute('data-nilai');
+  set[g]=(g==='font'||g==='keluarga')?v:+v;terapkan();});
+ kotak.addEventListener('input',function(e){
+  var s=e.target.closest('input[data-slider]');if(!s)return;
+  var g=s.getAttribute('data-slider'),v=+s.value;
+  set[g]=(g==='font')?FONT[v]:v;terapkan();});
+ terapkan();}
+terapkan();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pasang);else pasang();
+new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
+window.__sjAturKartu={terapkan:terapkan,ambil:function(){return Object.assign({},set);}};
+})();</script>
+<script id="sj-header-script">(function(){
+"use strict";
+/* Kontrak header: hamburger = menu samping dari paling atas.
+   Gear = pengaturan. Urutan klik tidak boleh tertukar posisi scroll panel. */
+document.addEventListener('click',function(e){
+ var ham=e.target.closest?e.target.closest('[data-menu-buka]'):null;
+ var gear=e.target.closest?e.target.closest('[data-gear]'):null;
+ if(ham){
+  setTimeout(function(){
+   var panel=document.querySelector('.menu-panel');
+   if(panel){panel.scrollTop=0;
+    var atas=panel.querySelector('h3,button,a');
+    if(atas&&atas.scrollIntoView)atas.scrollIntoView({block:'start'});}
+  },90);}
+ if(gear){
+  setTimeout(function(){
+   var panel=document.querySelector('.menu-panel');if(!panel)return;
+   var h=[].slice.call(panel.querySelectorAll('h3')).find(function(x){return /Pengaturan utama/.test(x.textContent);});
+   if(h)h.scrollIntoView({block:'start'});
+  },120);}
+},true);
+})();</script>
+<style id="sj-posisi-style">
+/* POSISI SAJAGAT: cukup satu Muse untuk satu orang */
+.sj-posisi{grid-column:1/-1!important;width:auto!important;max-width:none!important;margin:16px 0!important;padding:16px 18px!important;border-radius:16px!important;
+ border:2px solid var(--accent,#f5c451)!important;background:var(--card,#111636)!important;
+ color:var(--text,#f4f6ff)!important;font-size:16px!important;line-height:1.55!important}
+.sj-posisi h2{margin:0 0 8px!important;font-size:21px!important;line-height:1.3!important;font-weight:800!important;color:var(--text,#f4f6ff)!important}
+.sj-posisi p{margin:0 0 8px!important;color:var(--text,#f4f6ff)!important}
+.sj-posisi p:last-child{margin-bottom:0!important}
+.sj-posisi b{color:var(--accent,#f5c451)!important}
+html.sajagat-mudah .sj-posisi{font-size:18px!important}
+html.sajagat-mudah .sj-posisi h2{font-size:23px!important}
+</style>
+<script id="sj-posisi-script">(function(){
+"use strict";
+var halaman=(location.pathname.split('/').pop()||'').toLowerCase();
+var induk=location.pathname.toLowerCase();
+var relevan=true; /* semua permukaan SAJAGAT: beranda, generator, panduan, panduan-muse, blog */
+if(!relevan||document.querySelector('.sj-posisi'))return;
+var h1=document.querySelector('main h1,h1');if(!h1)return;
+var kotak=document.createElement('section');kotak.className='sj-posisi';
+kotak.setAttribute('aria-label','Cukup satu Muse untuk satu orang');
+kotak.innerHTML='<h2>🤝 Cukup satu Muse untuk satu orang</h2>'
+ +'<p><b>Jangan bikin Muse baru atau beli banyak akun hanya untuk bikin video.</b> '
+ +'Tidak ada alasan punya Muse kedua, ketiga, atau keempat.</p>'
+ +'<p>Muse kamu yang satu itu asistenmu: bantu riset, ide, naskah, caption, dan usaha. '
+ +'Untuk videonya, <b>Muse bisa langsung memakai generator gratis</b> yang terbukti di SAJAGAT — '
+ +'kamu cukup salin prompt besar, kirim foto produk, Muse yang kerja.</p>'
+ +'<p>Kalau Muse kena limit video atau pembatasan wilayah, jangan ganti akun. '
+ +'Tetap pakai Muse yang sama, videonya lewat generator gratis. '
+ +'Bebas Login itu untuk akun generator, bukan untuk bikin banyak Muse.</p>';
+var wadahHero=h1.closest('section,header')||h1;(wadahHero===h1?h1:wadahHero).insertAdjacentElement('afterend',kotak);
+/* Sisir Panduan: artikel bikin akun Muse ditegaskan satu Muse saja */
+document.querySelectorAll('summary,h2,h3').forEach(function(s){
+ if(/Cara bikin akun Muse dari nol/.test(s.textContent)){
+  var wadah=s.closest('details,article,section')||s.parentElement;
+  if(wadah&&!wadah.querySelector('.sj-satu-muse')){
+   var catatan=document.createElement('p');catatan.className='sj-satu-muse';
+   catatan.innerHTML='<b>Ingat: cukup satu Muse untuk satu orang.</b> Jangan bikin Muse baru '
+    +'atau beli banyak akun hanya untuk bikin video — tidak ada alasan Muse kedua, ketiga, keempat. '
+    +'Muse yang satu itu asistenmu, dan Muse bisa langsung memakai generator gratis untuk videonya.';
+   s.insertAdjacentElement('afterend',catatan);}}});
+})();</script>
+</body>
 </html>
