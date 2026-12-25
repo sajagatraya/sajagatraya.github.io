@@ -1533,8 +1533,8 @@ html.sajagat-mudah body .onboarding{position:fixed!important}
   function gambar(){
    var isi={
     1:'<h2>👋 Selamat datang!</h2><p>Pilih tampilan dulu. <b>Mudah</b> huruf besar pilihan sedikit. <b>Lengkap</b> semua fitur.</p><div class="ob-pilih"><button type="button" data-ob-mode="mudah">😊 Mudah</button><button type="button" data-ob-mode="lengkap">⚙️ Lengkap</button></div>',
-    2:'<h2>⚙️ Tekan gear</h2><p>Gear di kanan atas buat atur selera tampilanmu. Tekan gear-nya sekarang.</p>',
-    3:'<h2>🧩 Pilih skeleton</h2><p>Di menu ini pilih skeleton tampilan yang kamu suka, lalu tekan Next.</p>',
+    2:'<h2>⚙️ Tekan tombol Atur</h2><p>Tombol Atur di kanan atas buat mengatur tampilan. Tekan tombol Atur-nya sekarang.</p>',
+    3:'<h2>🧩 Pilih bentuk tampilan</h2><p>Di popup ini pilih bentuk tampilan yang kamu suka, lalu tekan Next.</p>',
     4:'<h2>🎨 Pilih warna</h2><p>Sekarang pilih palet warna kesukaanmu, lalu tekan Next.</p>',
     5:'<h2>😊 Mode Mudah</h2><p>Terakhir, pastikan mode-nya pas. Mudah buat pemula, Lengkap buat yang sudah biasa.</p><div class="ob-pilih"><button type="button" data-ob-mode="mudah">😊 Mudah</button><button type="button" data-ob-mode="lengkap">⚙️ Lengkap</button></div>'
    }[langkah];
@@ -2051,7 +2051,7 @@ function tanganiHash(id,e){
     try{history.replaceState(null,'','#'+id);}catch(err){}}}
 function tutup(){sheet.classList.remove('buka');backdrop.classList.remove('buka');
   document.body.classList.remove('sj-sheet-terbuka');sheet.innerHTML='';
-  if(terakhir&&terakhir.focus)terakhir.focus();}
+  if(terakhir&&terakhir.focus)terakhir.focus({preventScroll:true});}
 function buka(kartu){
   terakhir=kartu;
   /* Popup ZIP SAJAGAT sederhana: copy prompt utama + download ringkas.
@@ -2084,7 +2084,7 @@ function buka(kartu){
     sheet.appendChild(isiZ);
     sheet.classList.add('buka');backdrop.classList.add('buka');
     document.body.classList.add('sj-sheet-terbuka');sheet.scrollTop=0;
-    var tz=sheet.querySelector('.sj-tutup');if(tz)tz.focus();
+    var tz=sheet.querySelector('.sj-tutup');if(tz)tz.focus({preventScroll:true});
     return;}
 
   var klon=kartu.cloneNode(true);
@@ -2118,7 +2118,7 @@ function buka(kartu){
   sheet.appendChild(isi);
   sheet.classList.add('buka');backdrop.classList.add('buka');
   document.body.classList.add('sj-sheet-terbuka');sheet.scrollTop=0;
-  var t=sheet.querySelector('.sj-tutup');if(t)t.focus();}
+  var t=sheet.querySelector('.sj-tutup');if(t)t.focus({preventScroll:true});}
 backdrop.addEventListener('click',tutup);
 sheet.addEventListener('click',function(e){
   if(e.target.closest('.sj-tutup')){tutup();return;}
@@ -2220,7 +2220,7 @@ function targetLangkah(n){
  if(n===3)return document.querySelector('[data-layout-pilih]');
  if(n===4)return document.querySelector('[data-tema-pilih]');
  return null;}
-var LABEL={1:'👆 Ini pilihan Mudah / Lengkap',2:'👆 Tekan gear ini',3:'👆 Pilih skeleton di sini',4:'👆 Pilih warna di sini',5:'👆 Pastikan modenya di sini'};
+var LABEL={1:'👆 Ini pilihan Mudah / Lengkap',2:'👆 Tekan tombol Atur ini',3:'👆 Pilih bentuk tampilan di sini',4:'👆 Pilih warna di sini',5:'👆 Pastikan modenya di sini'};
 function langkahDari(box){var m=/Langkah\s+(\d+)/.exec(box.textContent);return m?+m[1]:0;}
 function posisikan(){
  var box=document.querySelector('.onboarding');
@@ -2960,9 +2960,9 @@ document.addEventListener('keydown',function(e){
    return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none';});
  if(!fokus.length)return;
  var pertama=fokus[0],terakhir=fokus[fokus.length-1];
- if(e.shiftKey&&document.activeElement===pertama){e.preventDefault();terakhir.focus();}
- else if(!e.shiftKey&&document.activeElement===terakhir){e.preventDefault();pertama.focus();}
- else if(!pop.contains(document.activeElement)){e.preventDefault();pertama.focus();}
+ if(e.shiftKey&&document.activeElement===pertama){e.preventDefault();terakhir.focus({preventScroll:true});}
+ else if(!e.shiftKey&&document.activeElement===terakhir){e.preventDefault();pertama.focus({preventScroll:true});}
+ else if(!pop.contains(document.activeElement)){e.preventDefault();pertama.focus({preventScroll:true});}
 });
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&pop.classList.contains('buka'))tutup();});
@@ -3071,4 +3071,737 @@ window.__sjPromptBesar=PROMPT_PENDEK_BESAR;
 })();
 </script>
 
+<style id="sj-header-ringkas-style">
+/* HEADER RINGKAS + POPUP MODE MUDAH (25 Des 2026)
+   Keluhan Sajagat Raya: header mengganggu (150px sticky, dua baris),
+   Mode Mudah Panduan kartu diklik loncat ke bawah, bukan popup taskbar.
+   Root cause popup: html.sajagat-mudah *{position:static!important}
+   mengalahkan .sj-sheet{position:fixed}, dan aturan restore lama memakai
+   nama class lama .sajagat-sheet sehingga sheet baru tidak kena.
+   Header: satu baris kecil, teks+ikon ringan, warna ikut token palet tema. */
+html[data-tema] body .sajagat-top,html.sajagat-mudah body .sajagat-top{
+ position:sticky!important;top:0!important;z-index:999!important;
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:6px!important;height:56px!important;min-height:56px!important;max-height:56px!important;
+ padding:6px 10px!important;box-sizing:border-box!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border-bottom:1px solid var(--line,#4b5aa8)!important;
+ box-shadow:0 2px 10px rgba(0,0,0,.12)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-tema] body .sajagat-brand,html.sajagat-mudah body .sajagat-brand{
+ order:1!important;display:inline-flex!important;align-items:center!important;flex:none!important;
+ min-height:44px!important;height:44px!important;margin:0!important;padding:0 2px!important;
+ font-size:14px!important;font-weight:800!important;letter-spacing:.06em!important;
+ line-height:1!important;white-space:nowrap!important;text-decoration:none!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html[data-tema] body .sajagat-modepilih,html.sajagat-mudah body .sajagat-modepilih{
+ display:flex!important;align-items:center!important;flex:none!important;gap:2px!important;
+ order:2!important;width:auto!important;justify-content:flex-start!important;margin:0 0 0 auto!important;padding:3px!important;border-radius:999px!important;
+ background:var(--soft,#1b2350)!important;border:1px solid var(--line,#4b5aa8)!important;
+ box-shadow:none!important;box-sizing:border-box!important}
+html[data-tema] body .sajagat-top .sajagat-modepilih button,
+html.sajagat-mudah body .sajagat-top .sajagat-modepilih button{
+ flex:none!important;width:auto!important;min-width:0!important;
+ height:38px!important;min-height:38px!important;margin:0!important;padding:0 9px!important;
+ border:0!important;border-radius:999px!important;box-sizing:border-box!important;
+ font-size:13px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important;
+ background:transparent!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;box-shadow:none!important;cursor:pointer!important}
+html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"],
+html.sajagat-mudah body .sajagat-top .sajagat-modepilih button[aria-pressed="true"]{
+ background:var(--accent,#7dd3fc)!important;color:var(--di-aksen,#111827)!important;
+ -webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sajagat-top button.gear,html[data-tema] body .sajagat-top button.hamburger,
+html.sajagat-mudah body .sajagat-top button.gear,html.sajagat-mudah body .sajagat-top button.hamburger{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ flex:none!important;width:auto!important;min-width:0!important;margin-left:0!important;
+ height:44px!important;min-height:44px!important;margin:0!important;padding:0 10px!important;
+ border-radius:12px!important;box-sizing:border-box!important;
+ font-size:13px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:1px solid var(--line,#4b5aa8)!important;box-shadow:none!important;cursor:pointer!important}
+html[data-tema] body .sajagat-top .sj-ikon,html.sajagat-mudah body .sajagat-top .sj-ikon{
+ font-size:16px!important;line-height:1!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important}
+@media(max-width:480px){
+ html[data-tema] body .sajagat-brand span{display:none!important}
+ html[data-tema] body .sajagat-top,html.sajagat-mudah body .sajagat-top{gap:5px!important;padding:6px 8px!important}
+ html[data-tema] body .sajagat-brand{font-size:12.5px!important;letter-spacing:.03em!important}
+ html[data-tema] body .sajagat-top .sajagat-modepilih button,
+ html.sajagat-mudah body .sajagat-top .sajagat-modepilih button{font-size:12px!important;padding:0 6px!important}
+ html[data-tema] body .sajagat-top button.gear,html[data-tema] body .sajagat-top button.hamburger,
+ html.sajagat-mudah body .sajagat-top button.gear,html.sajagat-mudah body .sajagat-top button.hamburger{
+  font-size:12px!important;padding:0 7px!important}
+}
+@media(min-width:861px){
+ html[data-tema] body .sajagat-top,html.sajagat-mudah body .sajagat-top{
+  height:60px!important;min-height:60px!important;max-height:60px!important;padding:8px 20px!important;gap:10px!important}
+ html[data-tema] body .sajagat-brand{font-size:15px!important}
+ html[data-tema] body .sajagat-top .sajagat-modepilih button{font-size:14px!important;padding:0 14px!important}
+ html[data-tema] body .sajagat-top button.gear,html[data-tema] body .sajagat-top button.hamburger{
+  font-size:14px!important;padding:0 14px!important}
+}
+html[data-tema] body .sajagat-top button.gear{order:3!important}
+html[data-tema] body .sajagat-top button.hamburger{order:4!important}
+/* Anchor lompatan tidak tertutup header ringkas */
+html{scroll-padding-top:64px!important}
+/* POPUP TASKBAR MODE MUDAH: kembalikan overlay fixed yang dibatalkan
+   aturan global Mudah. Spesifisitas html.sajagat-mudah body ... menang. */
+html.sajagat-mudah body .sj-sheet-backdrop{
+ position:fixed!important;inset:0!important;z-index:10000!important;
+ background:rgba(0,0,0,.58)!important;height:auto!important;max-height:none!important}
+html.sajagat-mudah body .sj-sheet{
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+ z-index:10001!important;max-height:86dvh!important;height:auto!important;overflow:auto!important;
+ border-radius:22px 22px 0 0!important;
+ padding:20px 18px calc(20px + env(safe-area-inset-bottom))!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:1px solid var(--line,#4b5aa8)!important;box-sizing:border-box!important}
+@media(min-width:1100px){
+ html.sajagat-mudah body .sj-sheet{left:50%!important;right:auto!important;bottom:auto!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(760px,92vw)!important;max-height:88dvh!important;border-radius:22px!important}
+}
+html.sajagat-mudah body .sj-sheet .sj-tutup{
+ position:sticky!important;top:0!important;float:right!important;z-index:2!important;
+ min-height:48px!important;height:auto!important}
+html.sajagat-mudah body .sj-sheet h2,html.sajagat-mudah body .sj-sheet h3,
+html.sajagat-mudah body .sj-sheet summary,html.sajagat-mudah body .sj-sheet .card-top{
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html.sajagat-mudah body .sj-sheet p,html.sajagat-mudah body .sj-sheet li,
+html.sajagat-mudah body .sj-sheet summary{
+ font-size:18px!important;line-height:1.6!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html.sajagat-mudah body .sj-atur-latar{
+ position:fixed!important;inset:0!important;z-index:10020!important;height:auto!important;max-height:none!important}
+html.sajagat-mudah body .sj-atur-popup{
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+ z-index:10021!important;max-height:92dvh!important;height:auto!important;overflow:hidden!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;box-sizing:border-box!important}
+@media(min-width:861px){
+ html.sajagat-mudah body .sj-atur-popup{left:50%!important;right:auto!important;bottom:auto!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(640px,94vw)!important;max-height:90dvh!important;border-radius:24px!important}
+}
+html.sajagat-mudah body .sj-atur-isi{overflow-y:auto!important;max-height:none!important}
+html.sajagat-mudah body .video-muse-modal,html.sajagat-mudah body #videoModal{
+ position:fixed!important;inset:0!important;z-index:10010!important;height:auto!important;max-height:none!important;overflow:auto!important}
+html.sajagat-mudah body .onboarding{
+ position:fixed!important;max-height:calc(100dvh - 120px)!important;overflow-y:auto!important}
+html.sajagat-mudah body .sj-spotlight{position:fixed!important;z-index:998!important;height:auto!important}
+html.sajagat-mudah body .sj-spotlight-label{position:fixed!important;z-index:1000!important;height:auto!important}
+html.sajagat-mudah body .menu-panel{
+ position:fixed!important;top:0!important;right:0!important;bottom:0!important;
+ height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important}
+</style>
+<style id="sj-spot-skeleton-style">
+/* SPOTLIGHT TERANG: panel/target ditunjukkan terang, sekitarnya gelap ringan,
+   label kuning terang teks gelap dekat target, semua palet. */
+html body .sj-spotlight{
+ border:4px solid #ffd166!important;border-radius:18px!important;
+ background:rgba(255,209,102,.16)!important;
+ box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 0 0 3px #ffffff,0 0 28px 8px rgba(255,209,102,.95)!important;
+ z-index:10028!important;pointer-events:none!important}
+html body .sj-spotlight-label{
+ background:#ffd166!important;color:#1c1503!important;
+ -webkit-text-fill-color:currentColor!important;
+ font:800 16px "Plus Jakarta Sans",system-ui,sans-serif!important;
+ padding:10px 16px!important;border-radius:999px!important;border:2px solid #ffffff!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.45)!important;z-index:10029!important;
+ max-width:calc(100vw - 12px)!important;white-space:normal!important;text-align:center!important}
+@media(prefers-reduced-motion:no-preference){
+ html body .sj-spotlight{animation:sjSpotDenyut 1.6s ease-in-out infinite!important}
+ @keyframes sjSpotDenyut{0%,100%{box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 0 0 3px #fff,0 0 22px 5px rgba(255,209,102,.8)}
+  50%{box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 0 0 3px #fff,0 0 34px 12px rgba(255,209,102,1)}}}
+/* Header HP sangat sempit: ikon saja Atur/Menu, tetap satu baris */
+@media(max-width:360px){
+ html[data-tema] body .sajagat-top,html.sajagat-mudah body .sajagat-top{gap:4px!important;padding:6px!important}
+ html[data-tema] body .sajagat-brand{font-size:11.5px!important}
+ html[data-tema] body .sajagat-top .sajagat-modepilih button,
+ html.sajagat-mudah body .sajagat-top .sajagat-modepilih button{font-size:11.5px!important;padding:0 5px!important}
+ html[data-tema] body .sajagat-top button.gear,html[data-tema] body .sajagat-top button.hamburger,
+ html.sajagat-mudah body .sajagat-top button.gear,html.sajagat-mudah body .sajagat-top button.hamburger{
+  font-size:0!important;padding:0!important;width:42px!important;min-width:42px!important}
+ html[data-tema] body .sajagat-top .sj-ikon{font-size:19px!important}
+}
+/* SKELETON FUNGSI NYATA: 8 bentuk mengubah grid+ kartu sungguhan.
+   Bawaan = pilihan kolom pengguna. Bentuk lain menentukan kolomnya. */
+html[data-layout="kartu"] body .sj-grid-kartu{grid-template-columns:1fr!important;gap:14px!important}
+html[data-layout="kartu"] body .sj-kartu{border-radius:28px!important;padding:22px!important}
+html[data-layout="kartu"] body .sj-rapi-judul{font-size:20px!important;line-height:1.3!important}
+html[data-layout="ringkas"] body .sj-grid-kartu{grid-template-columns:1fr!important;gap:8px!important}
+html[data-layout="ringkas"] body .sj-kartu{border-radius:10px!important;padding:10px 12px!important;box-shadow:none!important}
+html[data-layout="ringkas"] body .sj-rapi-judul{font-size:15px!important}
+html[data-layout="ringkas"] body .sj-rapi-ringkas{display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html[data-layout="galeri"] body .sj-grid-kartu{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html[data-layout="galeri"] body .sj-kartu{border-radius:14px!important;padding:10px!important}
+html[data-layout="galeri"] body .sj-rapi-judul{font-size:13px!important;line-height:1.3!important}
+html[data-layout="galeri"] body .sj-rapi-ringkas{display:none!important}
+html[data-layout="galeri"] body .sj-panah{display:none!important}
+html[data-layout="berita"] body .sj-grid-kartu{grid-template-columns:1fr!important;gap:10px!important}
+html[data-layout="berita"] body .sj-kartu{border-radius:4px!important;padding:14px 16px!important;
+ border-left:6px solid var(--accent,#f5c451)!important;box-shadow:none!important}
+html[data-layout="berita"] body .sj-rapi-judul{font-family:Montserrat,"Plus Jakarta Sans",system-ui,sans-serif!important;
+ font-size:19px!important;line-height:1.3!important}
+html[data-layout="forum"] body .sj-grid-kartu{grid-template-columns:1fr!important;gap:6px!important}
+html[data-layout="forum"] body .sj-kartu{border-radius:8px!important;padding:10px 12px!important;
+ background:var(--soft,#1b2350)!important;box-shadow:none!important}
+html[data-layout="forum"] body .sj-rapi-judul{font-size:15.5px!important}
+html[data-layout="temuin"] body .sj-grid-kartu{grid-template-columns:1fr!important;gap:12px!important}
+html[data-layout="temuin"] body .sj-kartu{border-radius:22px!important;padding:18px!important}
+html[data-layout="temuin"] body .sj-rapi-judul{font-size:17.5px!important}
+html[data-layout="temuin"] body .sj-nomor{width:48px!important;height:48px!important;min-width:48px!important;font-size:19px!important}
+html[data-layout="toko"] body .sj-grid-kartu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html[data-layout="toko"] body .sj-kartu{border-radius:12px!important;padding:12px!important;
+ border:2px solid var(--accent,#f5c451)!important;box-shadow:0 10px 22px rgba(0,0,0,.22)!important}
+html[data-layout="toko"] body .sj-rapi-judul{font-size:15px!important}
+html[data-layout="toko"] body .sj-nomor{border-radius:8px!important}
+@media(min-width:1100px){
+ html[data-layout="kartu"] body .sj-grid-kartu{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html[data-layout="ringkas"] body .sj-grid-kartu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-layout="galeri"] body .sj-grid-kartu{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ html[data-layout="berita"] body .sj-grid-kartu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-layout="forum"] body .sj-grid-kartu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-layout="temuin"] body .sj-grid-kartu{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html[data-layout="toko"] body .sj-grid-kartu{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+</style>
+<script id="sj-onboarding-panel-script">(function(){
+"use strict";
+/* Langkah 3/4 menunjukkan panel di popup pengaturan. Kalau pengguna menekan
+   Next (bukan gear), popup belum terbuka dan spotlight hilang membingungkan.
+   Buka popupnya otomatis sekali per langkah supaya panelnya terang terlihat. */
+var sudah={};
+function cek(){
+ var box=document.querySelector('.onboarding');if(!box)return;
+ var m=/Langkah\s+(\d+)/.exec(box.textContent);if(!m)return;
+ var n=+m[1];if(n!==3&&n!==4)return;
+ var pop=document.querySelector('.sj-atur-popup');
+ if(pop&&!pop.classList.contains('buka')&&!sudah[n]){
+  sudah[n]=1;var gear=document.querySelector('[data-gear]');if(gear)gear.click();}
+ /* Gulir isi popup supaya panel yang ditunjukkan terlihat di atas bubble */
+ var isi=document.querySelector('.sj-atur-isi');
+ var target=document.querySelector(n===3?'[data-atur-layout]':'[data-atur-tema]');
+ if(isi&&target){
+  var y=target.offsetTop-isi.offsetTop-64;
+  isi.scrollTo({top:Math.max(0,y),behavior:'instant'});}
+ if(window.__sjSpotlight&&window.__sjSpotlight.posisikan){
+  setTimeout(window.__sjSpotlight.posisikan,160);
+  setTimeout(window.__sjSpotlight.posisikan,420);}
+}
+new MutationObserver(function(){setTimeout(cek,60);})
+ .observe(document.body,{childList:true,subtree:true});
+setTimeout(cek,300);
+})();
+</script>
+<style id="sj-video-samping-style">
+/* Thumbnail video Panduan: HTML kecil samping teks seperti beranda,
+   bukan portrait besar sendirian di tengah. */
+html body .sj-video-samping{
+ display:flex!important;gap:14px!important;align-items:center!important;width:100%!important;
+ box-sizing:border-box!important;margin:14px 0!important;padding:14px!important;
+ border-radius:18px!important;background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ border:1px solid var(--line,#4b5aa8)!important}
+html body .sj-video-samping .video-muse-thumb{
+ width:84px!important;flex:none!important;margin:0!important}
+html body .sj-video-samping .video-muse-play{
+ font-size:11px!important;padding:6px 10px!important;white-space:nowrap!important}
+html body .sj-video-samping p{
+ margin:0!important;text-align:left!important;font-size:14px!important;line-height:1.5!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html body .sj-video-samping p b{color:var(--accent,#ffd166)!important}
+@media(min-width:861px){
+ html body .sj-video-samping .video-muse-thumb{width:110px!important}
+ html body .sj-video-samping p{font-size:15px!important}
+}
+</style>
+<script id="sj-video-samping-script">(function(){
+"use strict";
+document.querySelectorAll('.video-muse-thumb').forEach(function(thumb){
+ if(thumb.closest('.sj-hero-video,.sj-video-samping'))return;
+ var wrap=document.createElement('div');wrap.className='sj-video-samping';
+ thumb.parentNode.insertBefore(wrap,thumb);wrap.appendChild(thumb);
+ var play=thumb.querySelector('.video-muse-play');
+ if(play)play.textContent='▶ Putar';
+ var p=document.createElement('p');
+ p.innerHTML='<b>Muse bukan sekadar generator video.</b><br>Tap thumbnail kecil ini buat nonton ceritanya.';
+ wrap.appendChild(p);
+});
+})();
+</script>
+<style id="sj-cari-atas-style">
+/* Form pencarian Panduan di atas daftar kartu, semua skeleton/mode. */
+html body main .sj-grid-kartu,html body main>h2.cat,html body main>details.sj-kartu{order:6!important}
+html body .sj-cari-atas{order:5!important;width:100%!important;box-sizing:border-box!important;margin:14px 0 10px!important}
+html body .sj-cari-atas #q{display:block!important;width:100%!important;box-sizing:border-box!important;
+ min-height:54px!important;margin:0 0 8px!important}
+html body .sj-cari-atas .chips{margin:0!important}
+</style>
+<script id="sj-cari-atas-script">(function(){
+"use strict";
+/* Pindahkan form pencarian + chip kategori ke tepat di atas daftar kartu
+   pertama. CSS order skeleton lama melempar #q ke bawah daftar. */
+var q=document.querySelector('main > #q');
+if(!q)return;
+var grid=document.querySelector('main .sj-grid-kartu');
+if(!grid)return;
+var wrap=document.createElement('div');wrap.className='sj-cari-atas';
+var jangkar=grid.previousElementSibling;
+while(jangkar&&!(jangkar.tagName==='H2'&&jangkar.classList.contains('cat')))
+ jangkar=jangkar.previousElementSibling;
+var tujuan=jangkar||grid;
+tujuan.parentNode.insertBefore(wrap,tujuan);
+wrap.appendChild(q);
+var toggle=document.querySelector('main > .sj-tab-toggle');
+if(toggle)wrap.appendChild(toggle);
+var chips=document.querySelector('main > .chips');
+if(chips)wrap.appendChild(chips);
+})();
+</script>
+<style id="sj-ikon-svg-style">
+/* Ikon modern SVG ringan konsisten (stroke currentColor), ganti emoji jadul
+   di chrome UI: header, nav bawah, drawer. Isi artikel/kartu tidak diubah. */
+.sj-svg-ikon{width:18px;height:18px;flex:none;display:inline-flex;vertical-align:-3px}
+.sj-svg-ikon svg{width:100%;height:100%;display:block}
+.sajagat-bottomnav .bn-ico{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.sajagat-bottomnav .sj-svg-ikon{width:22px;height:22px}
+.sajagat-top .sj-svg-ikon{width:16px;height:16px}
+.menu-panel .sj-svg-ikon{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+</style>
+<script id="sj-ikon-svg-script">(function(){
+"use strict";
+var P={
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+ gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ home:'<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+ video:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7.5 6l2 4M12.5 6l2 4M17.5 6l2 4"/>',
+ book:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 18a1 1 0 0 1 1-1h13"/>',
+ apps:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ blog:'<path d="M5 4h11v16H6a1 1 0 0 1-1-1z"/><path d="M16 8h3v10a2 2 0 0 1-2 2"/><path d="M8.5 8h4M8.5 12h4"/>',
+ chevron:'<path d="M9 5l7 7-7 7"/>'
+};
+function ikon(nama){
+ var s=document.createElement('span');s.className='sj-svg-ikon';s.setAttribute('aria-hidden','true');
+ s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+  +'stroke-linecap="round" stroke-linejoin="round">'+P[nama]+'</svg>';
+ return s;
+}
+function gantiEmoji(el,nama){
+ if(!el||el.querySelector('.sj-svg-ikon'))return;
+ var node=el.firstChild;
+ while(node&&node.nodeType!==3)node=node.nextSibling;
+ if(node)node.textContent=node.textContent.replace(/^[^A-Za-z0-9]+/,'');
+ el.insertBefore(ikon(nama),el.firstChild);
+}
+gantiEmoji(document.querySelector('[data-sajagat-mode="mudah"]'),'smile');
+gantiEmoji(document.querySelector('[data-sajagat-mode="lengkap"]'),'gear');
+var gear=document.querySelector('[data-gear] .sj-ikon');
+if(gear){gear.textContent='';gear.appendChild(ikon('gear'));}
+var ham=document.querySelector('[data-menu-buka] .sj-ikon');
+if(ham){ham.textContent='';ham.appendChild(ikon('menu'));}
+var NAV={Beranda:'home',Video:'video',Panduan:'book',Aplikasi:'apps',Blog:'blog'};
+document.querySelectorAll('.sajagat-bottomnav .bn-ico').forEach(function(el){
+ var label=(el.parentElement.textContent||'').trim();
+ for(var k in NAV)if(label.indexOf(k)>=0){el.textContent='';el.appendChild(ikon(NAV[k]));break;}
+});
+document.querySelectorAll('.menu-panel a,.menu-panel button').forEach(function(el){
+ if(el.querySelector('.sj-svg-ikon'))return;
+ var t=el.textContent.trim();if(!t)return;
+ var node=el.firstChild;
+ while(node&&node.nodeType!==3)node=node.nextSibling;
+ if(node&&/^[^A-Za-z0-9]/.test(node.textContent.trim())){
+  node.textContent=node.textContent.replace(/^[^A-Za-z0-9]+/,'');
+  el.insertBefore(ikon('chevron'),el.firstChild);}
+});
+})();
+</script>
+<style id="sj-tentang-link-style">
+html body .sj-footer-tentang{display:block;text-align:center;padding:18px 14px 96px;
+ font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--accent,#ffd166)}
+</style>
+<script id="sj-tentang-link-script">(function(){
+"use strict";
+var URL_TENTANG='https://sajagatraya.github.io/tentang/';
+var panel=document.querySelector('.menu-panel');
+if(panel&&!panel.querySelector('a[href$="/tentang/"]')){
+ var a=document.createElement('a');a.href=URL_TENTANG;a.textContent='Tentang Sajagat Raya';
+ var tutup=panel.querySelector('[data-menu-tutup]');
+ if(tutup&&tutup.nextSibling)panel.insertBefore(a,tutup.nextSibling);
+ else panel.appendChild(a);
+}
+if(!document.querySelector('footer a[href$="/tentang/"],.sj-footer-tentang')){
+ var f=document.querySelector('footer');
+ var link=document.createElement('a');link.href=URL_TENTANG;
+ link.textContent='Tentang Sajagat Raya';
+ if(f){link.className='sj-footer-tentang';link.style.padding='8px';f.appendChild(link);}
+ else{link.className='sj-footer-tentang';
+  var nav=document.querySelector('.sajagat-bottomnav');
+  if(nav)nav.parentNode.insertBefore(link,nav);else document.body.appendChild(link);}
+}
+})();
+</script>
+<style id="sj-ikon-menu-bawah-style">
+/* IKON HEADER PUTIH (QA Sajagat Raya 25 Des): span ikon dipaksa putih oleh
+   aturan lama, di palet krem/oranye ikon Atur/Menu/Mudah tidak terbaca.
+   Ikon wajib ikut warna teks tombolnya (pasangan palet), semua palet. */
+html body .sajagat-top .sj-ikon,html body .sajagat-top .sj-svg-ikon,
+html body .sajagat-bottomnav .bn-ico,html body .sajagat-bottomnav .sj-svg-ikon,
+html body .menu-panel .sj-svg-ikon{
+ color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body .sajagat-top .sj-svg-ikon svg,html body .sajagat-bottomnav .sj-svg-ikon svg,
+html body .menu-panel .sj-svg-ikon svg{color:inherit!important}
+html body .sajagat-top .sj-svg-ikon svg *,html body .sajagat-bottomnav .sj-svg-ikon svg *,
+html body .menu-panel .sj-svg-ikon svg *{color:inherit!important;stroke:currentColor!important}
+/* MENU BAWAH RAPI: panah ▾ sebaris label (bukan jatuh di bawah menu),
+   ikon+label sejajar, tinggi semua item seragam. */
+html body .sajagat-bottomnav>a,html body .sajagat-bottomnav>button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;min-width:0!important;
+ height:68px!important;min-height:68px!important;padding:6px 2px!important;
+ box-sizing:border-box!important;font-size:13px!important;line-height:1.15!important;
+ white-space:nowrap!important}
+html.sajagat-mudah body .sajagat-bottomnav>a,
+html.sajagat-mudah body .sajagat-bottomnav>button{
+ height:72px!important;min-height:72px!important;font-size:14px!important}
+html body .sajagat-bottomnav .bn-ico{
+ height:24px!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;line-height:1!important}
+html body .sajagat-bottomnav .bn-label{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;white-space:nowrap!important;line-height:1.15!important;
+ color:inherit!important;-webkit-text-fill-color:currentColor!important}
+</style>
+<script id="sj-menu-bawah-tentang-script">(function(){
+"use strict";
+/* Bungkus teks label menu bawah (termasuk panah ▾) jadi satu baris rapi. */
+document.querySelectorAll('.sajagat-bottomnav > a,.sajagat-bottomnav > button').forEach(function(el){
+ if(el.querySelector('.bn-label'))return;
+ var label=document.createElement('span');label.className='bn-label';
+ var nodes=[].slice.call(el.childNodes).filter(function(n){
+  return n.nodeType===3&&n.textContent.trim();});
+ if(!nodes.length)return;
+ nodes.forEach(function(n){label.appendChild(document.createTextNode(n.textContent.replace(/\s+/g,' ')));n.remove();});
+ label.textContent=label.textContent.trim();
+ el.appendChild(label);
+});
+/* Halaman Tentang: kotak "Cukup satu Muse" tidak relevan, jangan tampil.
+   Halaman lain tetap menampilkannya. */
+if(/\/tentang(\/|$|\.html)/.test(location.pathname)||/^Tentang Sajagat Raya/.test(document.title)){
+ document.querySelectorAll('.sj-posisi').forEach(function(el){el.remove();});
+}
+})();
+</script>
+<style id="sj-ikon-aktif-style">
+/* Tombol mode aktif: aturan lama memaksa anak tombol #111827 padahal latar
+   aktif sekarang token accent palet (krem/oranye cokelat, teks putih).
+   Ikon aktif wajib ikut warna teks tombol aktif. */
+html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] .sj-svg-ikon,
+html.sajagat-mudah body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] .sj-svg-ikon,
+html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] .sj-svg-ikon svg,html[data-tema] body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] .sj-svg-ikon svg *,
+html.sajagat-mudah body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] .sj-svg-ikon svg,html.sajagat-mudah body .sajagat-top .sajagat-modepilih button[aria-pressed="true"] .sj-svg-ikon svg *{
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;stroke:currentColor!important}
+</style>
+<style id="sj-filter-kartu-style">
+/* FILTER KARTU (QA Sajagat Raya): kartu 4 sendiri di atas, 1-2-3 di bawah.
+   Nomor kartu per grup, jadi hasil filter melompat. Saat filter/cari aktif:
+   kartu terlihat mengalir satu grid, nomor counter urut 1..N, judul grup
+   sembunyi. Kembali Semua: grup dan nomor asli pulih. */
+html body main.sj-filter-aktif{counter-reset:sj-filter-nomor 0}
+html body main.sj-filter-aktif h2.cat{display:none!important}
+html body main.sj-filter-aktif details[data-cat].sj-kartu{counter-increment:sj-filter-nomor 1}
+html body main.sj-filter-aktif details[data-cat].sj-kartu .sj-nomor{
+ font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body main.sj-filter-aktif details[data-cat].sj-kartu .sj-nomor::before{
+ content:counter(sj-filter-nomor);font-size:15px;font-weight:800;line-height:1;
+ color:var(--di-aksen,#141414);-webkit-text-fill-color:currentColor}
+</style>
+<script id="sj-filter-kartu-script">(function(){
+"use strict";
+var main=document.querySelector('main');
+if(!main||!main.querySelector('details[data-cat]')||!document.querySelector('.chip[data-cat]'))return;
+var asal=new Map(); /* kartu -> {induk, berikut} untuk pulih persis */
+function kartu(){return [].slice.call(main.querySelectorAll('details[data-cat].sj-kartu'));}
+function terlihat(k){return k.style.display!=='none'&&getComputedStyle(k).display!=='none';}
+function aktifFilter(){
+ var chip=document.querySelector('.chip.aktif[data-cat]');
+ var q=document.getElementById('q');
+ return (chip&&chip.getAttribute('data-cat')!=='semua')||(q&&q.value.trim()!=='');
+}
+function pulihkan(){
+ [].slice.call(asal.entries()).reverse().forEach(function(e){var k=e[0],pos=e[1];
+  if(pos.berikut&&pos.berikut.parentNode===pos.induk)pos.induk.insertBefore(k,pos.berikut);
+  else pos.induk.appendChild(k);
+ });
+ asal.clear();
+ main.classList.remove('sj-filter-aktif');
+ /* Judul grup: saring() lama hanya melihat sibling DETAILS, padahal kartu
+    sekarang terbungkus grid, jadi judul tidak pernah kembali. Hitung ulang. */
+ main.querySelectorAll('h2.cat').forEach(function(h){
+  var el=h.nextElementSibling,show=false;
+  while(el&&el.tagName!=='H2'){
+   if(el.querySelector&&el.querySelector('details[data-cat]')){
+    var ada=[].slice.call(el.querySelectorAll('details[data-cat]')).some(terlihat);
+    if(ada)show=true;
+   }
+   el=el.nextElementSibling;
+  }
+  h.style.display=show?'':'none';
+ });
+}
+function rapikan(){
+ if(!aktifFilter()){if(asal.size||main.classList.contains('sj-filter-aktif'))pulihkan();return;}
+ var semua=kartu();
+ var vis=semua.filter(terlihat);
+ if(!vis.length){main.classList.add('sj-filter-aktif');return;}
+ /* ingat posisi asli sebelum dipindah pertama kali */
+ semua.forEach(function(k){
+  if(!asal.has(k))asal.set(k,{induk:k.parentNode,berikut:k.nextSibling});
+ });
+ var target=vis[0].parentNode;
+ if(!target.classList||!target.classList.contains('sj-grid-kartu')){
+  target=document.createElement('div');target.className='sj-grid-kartu sj-grid-bungkus';
+  vis[0].parentNode.insertBefore(target,vis[0]);
+ }
+ vis.forEach(function(k){target.appendChild(k);});
+ main.classList.add('sj-filter-aktif');
+}
+var jadwal=null;
+function antre(){clearTimeout(jadwal);jadwal=setTimeout(rapikan,30);}
+document.querySelectorAll('.chip[data-cat]').forEach(function(ch){
+ ch.addEventListener('click',antre);
+});
+var q=document.getElementById('q');
+if(q)q.addEventListener('input',antre);
+setTimeout(rapikan,120);
+})();
+</script>
+<style id="sj-menu-bawah-aktif-style">
+/* Menu bawah aktif berupa button (Panduan) tidak dapat latar emas seperti
+   link aktif, ikonnya dipaksa gelap di navy. Pasangan sama untuk keduanya. */
+html[data-tema] body .sajagat-bottomnav>button.aktif,
+html.sajagat-mudah body .sajagat-bottomnav>button.aktif{
+ background:#ffd166!important;color:#111827!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sajagat-bottomnav>a.aktif *,html[data-tema] body .sajagat-bottomnav>button.aktif *,
+html.sajagat-mudah body .sajagat-bottomnav>a.aktif *,html.sajagat-mudah body .sajagat-bottomnav>button.aktif *{
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;stroke:currentColor!important}
+</style>
+<style id="sj-preset-style">
+/* PRESET TOMBOL GESER ATAS (bukan dropdown): Custom paling pertama =
+   pengaturan sendiri tersimpan, lalu preset gabungan tema+skeleton+jenis
+   huruf+besar huruf+kolom+mode. Temuin padat clean rapi, lain beda selera. */
+html body .sj-preset-kotak{margin:10px 0 4px!important;padding:14px!important;
+ border-radius:16px!important;border:1px solid var(--line,#4b5aa8)!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important}
+html body .sj-preset-kotak h3{margin:0 0 4px!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important}
+html body .sj-atur-popup h2,html body .sj-atur-popup h3{
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html body .sj-preset-kotak p{margin:0 0 10px!important;font-size:14px!important;line-height:1.5!important;
+ color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important}
+html body .sj-preset-baris{display:flex!important;gap:8px!important;overflow-x:auto!important;
+ overflow-y:hidden!important;padding:2px 2px 10px!important;margin:0 -2px!important;
+ scroll-snap-type:x proximity!important;-webkit-overflow-scrolling:touch!important;
+ scrollbar-width:thin!important}
+html body .sj-preset-baris button{flex:0 0 auto!important;scroll-snap-align:start!important;
+ min-height:52px!important;padding:10px 16px!important;border-radius:999px!important;
+ box-sizing:border-box!important;border:2px solid var(--line,#4b5aa8)!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;white-space:nowrap!important;
+ font:700 15px "Plus Jakarta Sans",system-ui,sans-serif!important;cursor:pointer!important}
+html body .sj-preset-baris button[aria-pressed="true"]{
+ background:var(--accent,#7dd3fc)!important;color:var(--di-aksen,#111827)!important;
+ border-color:var(--accent,#7dd3fc)!important;-webkit-text-fill-color:currentColor!important}
+/* PARAMETER TOTAL HALAMAN dari preset: spacing, radius, padding kartu, header */
+html[data-preset] body .sj-grid-kartu{gap:var(--preset-jarak,14px)!important}
+html[data-preset] body .sj-kartu{border-radius:var(--preset-radius,20px)!important;
+ padding:var(--preset-pad,16px)!important}
+html[data-preset] body .sajagat-top{height:var(--preset-header,56px)!important;
+ min-height:var(--preset-header,56px)!important;max-height:var(--preset-header,56px)!important}
+/* Temuin padat clean: jarak rapat, kartu ringkas rapi */
+html[data-preset="temuin"] body .sj-grid-kartu{gap:8px!important}
+html[data-preset="temuin"] body .sj-kartu{padding:12px 14px!important;border-radius:16px!important;
+ box-shadow:none!important}
+html[data-preset="temuin"] body .sj-rapi-judul{font-size:15.5px!important;line-height:1.3!important}
+html[data-preset="temuin"] body .sj-rapi-ringkas{font-size:12.5px!important;line-height:1.4!important}
+</style>
+<script id="sj-preset-script">(function(){
+"use strict";
+var pop=document.querySelector('.sj-atur-popup');
+var isi=pop&&pop.querySelector('.sj-atur-isi');
+if(!pop||!isi||document.querySelector('.sj-preset-baris'))return;
+var PRESET={
+ temuin:{nama:'Temuin Padat — clean, rapat, rapi',tema:'krem',layout:'temuin',
+  mobile:1,desktop:3,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:8,radius:16,header:52,pad:12},
+ sajagat:{nama:'SAJAGAT Navy — bawaan premium',tema:'navy',layout:'bawaan',
+  mobile:2,desktop:6,font:'sedang',keluarga:'jakarta',mode:'lengkap',jarak:14,radius:20,header:56,pad:16},
+ berita:{nama:'Berita Pagi — terang, judul tegas',tema:'oranye',layout:'berita',
+  mobile:1,desktop:2,font:'sedang',keluarga:'montserrat',mode:'lengkap',jarak:10,radius:10,header:54,pad:14},
+ toko:{nama:'Toko Online — padat seperti etalase',tema:'hijau',layout:'toko',
+  mobile:2,desktop:6,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:10,radius:14,header:56,pad:12},
+ galeri:{nama:'Galeri Visual — banyak kartu kecil',tema:'emas',layout:'galeri',
+  mobile:3,desktop:8,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:8,radius:18,header:52,pad:10},
+ forum:{nama:'Forum Santai — daftar akrab',tema:'navy',layout:'forum',
+  mobile:1,desktop:2,font:'sedang',keluarga:'helvetica',mode:'lengkap',jarak:12,radius:12,header:56,pad:14},
+ ringkas:{nama:'Ringkas Hemat — daftar pendek',tema:'hijau',layout:'ringkas',
+  mobile:1,desktop:2,font:'kecil',keluarga:'helvetica',mode:'lengkap',jarak:6,radius:10,header:50,pad:10},
+ pemula:{nama:'Pemula Besar — huruf besar, Mode Mudah',tema:'krem',layout:'kartu',
+  mobile:1,desktop:3,font:'besar',keluarga:'jakarta',mode:'mudah',jarak:16,radius:24,header:64,pad:18}
+};
+var kotak=document.createElement('div');kotak.className='sj-preset-kotak';
+kotak.innerHTML='<h3>Preset tampilan</h3>'
+ +'<p>Geser tombolnya ke kiri atau kanan, lalu ketuk satu preset. '
+ +'Custom paling depan adalah pengaturanmu sendiri. Satu preset langsung '
+ +'mengatur seluruh halaman: warna tema, bentuk tampilan, kartu, jenis dan besar huruf, mode, jarak, lengkung sudut, dan tinggi header.</p>'
+ +'<div class="sj-preset-baris" role="group" aria-label="Preset tampilan, geser kiri kanan">'
+ +'<button type="button" data-preset-tombol="custom" aria-pressed="false">⭐ Custom — punyaku</button>'
+ +Object.keys(PRESET).map(function(k){
+   return '<button type="button" data-preset-tombol="'+k+'" aria-pressed="false">'
+     +PRESET[k].nama.split(' — ')[0]+'</button>';}).join('')
+ +'</div>';
+isi.insertBefore(kotak,isi.firstChild);
+var tombol=[].slice.call(kotak.querySelectorAll('[data-preset-tombol]'));
+var menerapkan=false;
+var aktif='custom';
+function tandai(kunci){
+ aktif=kunci;
+ tombol.forEach(function(t){
+  t.setAttribute('aria-pressed',String(t.dataset.presetTombol===kunci));});
+}
+function klik(sel2){var e=pop.querySelector(sel2);if(e)e.click();return !!e;}
+function keadaanSekarang(){
+ var kolom={};
+ try{kolom=JSON.parse(localStorage.getItem('sajagat-kolom-v1')||'{}');}catch(e){}
+ return {tema:document.documentElement.dataset.tema||'navy',
+  layout:document.documentElement.dataset.layout||'bawaan',
+  mobile:kolom.mobile||2,desktop:kolom.desktop||6,
+  font:kolom.font||'sedang',keluarga:kolom.keluarga||'jakarta',
+  mode:document.documentElement.classList.contains('sajagat-mudah')?'mudah':'lengkap',
+  jarak:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--preset-jarak'))||14,
+  radius:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--preset-radius'))||20,
+  header:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--preset-header'))||56,
+  pad:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--preset-pad'))||16};
+}
+function simpanCustom(){
+ try{localStorage.setItem('sajagat-preset-custom-v1',
+  JSON.stringify(keadaanSekarang()));}catch(e){}
+}
+function bacaCustom(){
+ try{return JSON.parse(localStorage.getItem('sajagat-preset-custom-v1')||'null');}
+ catch(e){return null;}
+}
+function jalankan(p){
+ menerapkan=true;
+ var akar=document.documentElement.style;
+ if(p.jarak)akar.setProperty('--preset-jarak',p.jarak+'px');
+ if(p.radius)akar.setProperty('--preset-radius',p.radius+'px');
+ if(p.header)akar.setProperty('--preset-header',p.header+'px');
+ if(p.pad)akar.setProperty('--preset-pad',p.pad+'px');
+ klik('[data-atur-tema="'+p.tema+'"]');
+ klik('[data-atur-layout="'+p.layout+'"]');
+ pop.classList.remove('pratinjau');
+ klik('[data-atur-grup="mobile"][data-atur-nilai="'+p.mobile+'"]');
+ klik('[data-atur-grup="desktop"][data-atur-nilai="'+p.desktop+'"]');
+ klik('[data-atur-grup="font"][data-atur-nilai="'+p.font+'"]');
+ klik('[data-atur-grup="keluarga"][data-atur-nilai="'+p.keluarga+'"]');
+ var modeBtn=document.querySelector('[data-sajagat-mode="'+p.mode+'"]');
+ if(modeBtn&&modeBtn.getAttribute('aria-pressed')!=='true')modeBtn.click();
+ menerapkan=false;
+}
+function kabar(teks){
+ var status=pop.querySelector('.sj-atur-status');
+ if(status){status.textContent=teks;status.classList.add('tampil');}
+}
+function terapkan(kunci){
+ if(kunci==='custom'){
+  var c=bacaCustom();
+  if(c)jalankan(c);else simpanCustom();
+  document.documentElement.dataset.preset='custom';
+  try{localStorage.removeItem('sajagat-preset-v1');}catch(e){}
+  tandai('custom');
+  kabar('✓ Tersimpan: preset Custom — pengaturanmu sendiri');
+  return;
+ }
+ var p=PRESET[kunci];if(!p)return;
+ /* sebelum pindah preset, pengaturan sendiri jangan hilang */
+ if(aktif==='custom')simpanCustom();
+ jalankan(p);
+ document.documentElement.dataset.preset=kunci;
+ try{localStorage.setItem('sajagat-preset-v1',kunci);}catch(e){}
+ tandai(kunci);
+ kabar('✓ Tersimpan: preset '+p.nama);
+}
+tombol.forEach(function(t){
+ t.addEventListener('click',function(){terapkan(t.dataset.presetTombol);});
+});
+/* Ubah manual di bawah = Custom, preset tidak lagi mengaku cocok,
+   dan hasil ubahan itu jadi preset Custom tersimpan */
+function jadiCustom(){
+ if(menerapkan)return;
+ tandai('custom');
+ document.documentElement.dataset.preset='custom';
+ try{localStorage.removeItem('sajagat-preset-v1');}catch(err){}
+ setTimeout(function(){if(!menerapkan)simpanCustom();},80);
+}
+pop.addEventListener('click',function(e){
+ if(e.target.closest('[data-atur-tema],[data-atur-layout],[data-atur-grup]'))jadiCustom();
+},true);
+pop.addEventListener('input',function(e){
+ if(e.target.closest('[data-atur-slider]'))jadiCustom();
+},true);
+/* Ganti mode Mudah/Lengkap manual di header/drawer juga = Custom
+   (tombol mode di luar popup; temuan Codex 25 Des) */
+document.addEventListener('click',function(e){
+ if(menerapkan)return;
+ if(e.target.closest('[data-sajagat-mode]'))jadiCustom();
+},true);
+/* Pulihkan preset tersimpan; tanpa preset = Custom */
+try{
+ var simpan=localStorage.getItem('sajagat-preset-v1');
+ if(simpan&&PRESET[simpan]){
+  tandai(simpan);
+  document.documentElement.dataset.preset=simpan;
+  var pp=PRESET[simpan],akar2=document.documentElement.style;
+  akar2.setProperty('--preset-jarak',pp.jarak+'px');
+  akar2.setProperty('--preset-radius',pp.radius+'px');
+  akar2.setProperty('--preset-header',pp.header+'px');
+  akar2.setProperty('--preset-pad',pp.pad+'px');
+ }else{
+  tandai('custom');
+  document.documentElement.dataset.preset='custom';
+  var cc=bacaCustom();
+  if(cc){var akar3=document.documentElement.style;
+   if(cc.jarak)akar3.setProperty('--preset-jarak',cc.jarak+'px');
+   if(cc.radius)akar3.setProperty('--preset-radius',cc.radius+'px');
+   if(cc.header)akar3.setProperty('--preset-header',cc.header+'px');
+   if(cc.pad)akar3.setProperty('--preset-pad',cc.pad+'px');
+  }else simpanCustom();
+ }
+}catch(e){tandai('custom');}
+})();
+</script>
+<script id="sj-link-eksternal-script">(function(){
+"use strict";
+/* Link eksternal buka tab baru + nofollow (perintah Sajagat Raya),
+   internal SAJAGAT tab sama. Observer menangkap link popup hasil klon. */
+function rapikan(akar){
+ (akar.querySelectorAll?akar.querySelectorAll('a[href^="http"]'):[]).forEach(function(a){
+  var h=a.getAttribute('href')||'';
+  try{if(new URL(h).hostname==='sajagatraya.github.io')return;}catch(e){return;}
+  a.target='_blank';
+  var rel=(a.getAttribute('rel')||'').split(/\s+/).filter(Boolean);
+  ['nofollow','noopener','noreferrer'].forEach(function(r){
+   if(rel.indexOf(r)<0)rel.push(r);});
+  a.setAttribute('rel',rel.join(' '));
+ });
+}
+rapikan(document);
+new MutationObserver(function(muts){
+ muts.forEach(function(m){m.addedNodes.forEach(function(n){
+  if(n.nodeType===1)rapikan(n);});});
+}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
