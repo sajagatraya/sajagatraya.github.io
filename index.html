@@ -1373,9 +1373,9 @@ html.sajagat-mudah body .onboarding{position:fixed!important}
    var isi={
     1:'<h2>👋 Selamat datang!</h2><p>Pilih tampilan dulu. <b>Mudah</b> huruf besar pilihan sedikit. <b>Lengkap</b> semua fitur.</p><div class="ob-pilih"><button type="button" data-ob-mode="mudah">😊 Mudah</button><button type="button" data-ob-mode="lengkap">⚙️ Lengkap</button></div>',
     2:'<h2>⚙️ Tekan tombol Atur</h2><p>Tombol Atur di kanan atas buat mengatur tampilan. Tekan tombol Atur-nya sekarang.</p>',
-    3:'<h2>🧩 Pilih bentuk tampilan</h2><p>Di popup ini pilih bentuk tampilan yang kamu suka, lalu tekan Next.</p>',
-    4:'<h2>🎨 Pilih warna</h2><p>Sekarang pilih palet warna kesukaanmu, lalu tekan Next.</p>',
-    5:'<h2>😊 Mode Mudah</h2><p>Terakhir, pastikan mode-nya pas. Mudah buat pemula, Lengkap buat yang sudah biasa.</p><div class="ob-pilih"><button type="button" data-ob-mode="mudah">😊 Mudah</button><button type="button" data-ob-mode="lengkap">⚙️ Lengkap</button></div>'
+    3:'<h2>🎨 Preset tampilan</h2><p>Geser tombol preset ini, lalu ketuk satu. Satu ketuk langsung mengubah seluruh halaman. Custom paling depan adalah pengaturanmu sendiri.</p>',
+    4:'<h2>🧩 Warna dan bentuk</h2><p>Di bawah preset ada pilihan warna tema dan bentuk tampilan. Ketuk yang paling enak dibaca, lalu tekan Next.</p>',
+    5:'<h2>🎉 Siap mulai!</h2><p>Tombol Menu di kanan atas buat pindah halaman. Pengaturan tampilan bisa diubah lagi kapan saja lewat tombol Atur.</p>'
    }[langkah];
    box.innerHTML='<p class="ob-langkah">Langkah '+langkah+' dari '+total+'</p>'+isi+
     '<button type="button" class="ob-next" data-ob-next>'+(langkah===total?'✅ Selesai':'Next ➜')+'</button>'+
@@ -2053,13 +2053,14 @@ function cariTeks(pola){
  for(var i=0;i<els.length;i++){if(pola.test(els[i].textContent)&&terlihat(els[i]))return els[i];}
  return null;}
 function targetLangkah(n){
- if(n===1||n===5){var m=document.querySelector('[data-sajagat-mode="lengkap"]')||document.querySelector('[data-sajagat-mode]');
+ if(n===1){var m=document.querySelector('[data-sajagat-mode="lengkap"]')||document.querySelector('[data-sajagat-mode]');
    return m?(m.closest('.sajagat-modepilih')||m.parentElement||m):null;}
  if(n===2)return document.querySelector('[data-gear]');
- if(n===3)return document.querySelector('[data-layout-pilih]');
+ if(n===3)return document.querySelector('.sj-preset-baris');
+ if(n===5)return document.querySelector('[data-menu-buka]');
  if(n===4)return document.querySelector('[data-tema-pilih]');
  return null;}
-var LABEL={1:'👆 Ini pilihan Mudah / Lengkap',2:'👆 Tekan tombol Atur ini',3:'👆 Pilih bentuk tampilan di sini',4:'👆 Pilih warna di sini',5:'👆 Pastikan modenya di sini'};
+var LABEL={1:'👆 Ini pilihan Mudah / Lengkap',2:'👆 Tekan tombol Atur ini',3:'👆 Geser dan ketuk preset di sini',4:'👆 Pilih warna di sini',5:'👆 Menu ada di sini'};
 function langkahDari(box){var m=/Langkah\s+(\d+)/.exec(box.textContent);return m?+m[1]:0;}
 function posisikan(){
  var box=document.querySelector('.onboarding');
@@ -3121,9 +3122,9 @@ function cek(){
   sudah[n]=1;var gear=document.querySelector('[data-gear]');if(gear)gear.click();}
  /* Gulir isi popup supaya panel yang ditunjukkan terlihat di atas bubble */
  var isi=document.querySelector('.sj-atur-isi');
- var target=document.querySelector(n===3?'[data-atur-layout]':'[data-atur-tema]');
+ var target=document.querySelector(n===3?'.sj-preset-kotak':'[data-atur-tema]');
  if(isi&&target){
-  var y=target.offsetTop-isi.offsetTop-64;
+  var y=target.offsetTop-isi.offsetTop-(n===4?120:8);
   isi.scrollTo({top:Math.max(0,y),behavior:'instant'});}
  if(window.__sjSpotlight&&window.__sjSpotlight.posisikan){
   setTimeout(window.__sjSpotlight.posisikan,160);
@@ -3454,7 +3455,11 @@ html body .sj-preset-baris button[aria-pressed="true"]{
  background:var(--accent,#7dd3fc)!important;color:var(--di-aksen,#111827)!important;
  border-color:var(--accent,#7dd3fc)!important;-webkit-text-fill-color:currentColor!important}
 /* PARAMETER TOTAL HALAMAN dari preset: spacing, radius, padding kartu, header */
-html[data-preset] body .sj-grid-kartu{gap:var(--preset-jarak,14px)!important}
+/* Margin kartu di dalam grid DIMATIKAN: jarak antar kartu hanya gap grid.
+   Sebelumnya margin 14px atas+bawah tiap kartu menumpuk gap preset,
+   jarak nyata 36-42px padahal preset 8-14px (renggang, QA Sajagat Raya). */
+html body .sj-grid-kartu>.sj-kartu{margin:0!important}
+html[data-preset] body .sj-grid-kartu{gap:var(--preset-jarak,10px)!important}
 html[data-preset] body .sj-kartu{border-radius:var(--preset-radius,20px)!important;
  padding:var(--preset-pad,16px)!important}
 html[data-preset] body .sajagat-top{height:var(--preset-header,56px)!important;
@@ -3475,19 +3480,19 @@ var PRESET={
  temuin:{nama:'Temuin Padat — clean, rapat, rapi',tema:'krem',layout:'temuin',
   mobile:1,desktop:3,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:8,radius:16,header:52,pad:12},
  sajagat:{nama:'SAJAGAT Navy — bawaan premium',tema:'navy',layout:'bawaan',
-  mobile:2,desktop:6,font:'sedang',keluarga:'jakarta',mode:'lengkap',jarak:14,radius:20,header:56,pad:16},
+  mobile:2,desktop:6,font:'sedang',keluarga:'jakarta',mode:'lengkap',jarak:10,radius:20,header:56,pad:16},
  berita:{nama:'Berita Pagi — terang, judul tegas',tema:'oranye',layout:'berita',
-  mobile:1,desktop:2,font:'sedang',keluarga:'montserrat',mode:'lengkap',jarak:10,radius:10,header:54,pad:14},
+  mobile:1,desktop:2,font:'sedang',keluarga:'montserrat',mode:'lengkap',jarak:8,radius:10,header:54,pad:14},
  toko:{nama:'Toko Online — padat seperti etalase',tema:'hijau',layout:'toko',
-  mobile:2,desktop:6,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:10,radius:14,header:56,pad:12},
+  mobile:2,desktop:6,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:8,radius:14,header:56,pad:12},
  galeri:{nama:'Galeri Visual — banyak kartu kecil',tema:'emas',layout:'galeri',
   mobile:3,desktop:8,font:'kecil',keluarga:'jakarta',mode:'lengkap',jarak:8,radius:18,header:52,pad:10},
  forum:{nama:'Forum Santai — daftar akrab',tema:'navy',layout:'forum',
-  mobile:1,desktop:2,font:'sedang',keluarga:'helvetica',mode:'lengkap',jarak:12,radius:12,header:56,pad:14},
+  mobile:1,desktop:2,font:'sedang',keluarga:'helvetica',mode:'lengkap',jarak:8,radius:12,header:56,pad:14},
  ringkas:{nama:'Ringkas Hemat — daftar pendek',tema:'hijau',layout:'ringkas',
   mobile:1,desktop:2,font:'kecil',keluarga:'helvetica',mode:'lengkap',jarak:6,radius:10,header:50,pad:10},
  pemula:{nama:'Pemula Besar — huruf besar, Mode Mudah',tema:'krem',layout:'kartu',
-  mobile:1,desktop:3,font:'besar',keluarga:'jakarta',mode:'mudah',jarak:16,radius:24,header:64,pad:18}
+  mobile:1,desktop:3,font:'besar',keluarga:'jakarta',mode:'mudah',jarak:12,radius:24,header:64,pad:18}
 };
 var kotak=document.createElement('div');kotak.className='sj-preset-kotak';
 kotak.innerHTML='<h3>Preset tampilan</h3>'
@@ -3641,6 +3646,561 @@ new MutationObserver(function(muts){
  muts.forEach(function(m){m.addedNodes.forEach(function(n){
   if(n.nodeType===1)rapikan(n);});});
 }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="sj-onboarding-terang-style">
+/* ONBOARDING TERANG (QA Sajagat Raya 25 Des): yang ditunjukkan terang,
+   lainnya gelap. Akar cacat lama: balon punya box-shadow
+   0 0 0 100vmax rgba gelap .72 dan z-index di atas spotlight+label,
+   jadi target, label, dan popup ikut gelap, hanya balon yang terang.
+   Sekarang peredup hanya spotlight (langkah 1/2/5) atau latar popup
+   Atur (langkah 3/4, popup+panel terang di atasnya). */
+html[data-tema] body .onboarding,html.sajagat-mudah body .onboarding{
+ box-shadow:0 18px 44px rgba(0,0,0,.55)!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:3px solid #ffd166!important;border-radius:16px!important;
+ padding:16px!important;max-width:min(560px,calc(100vw - 24px))!important}
+html[data-tema] body .onboarding h2,html.sajagat-mudah body .onboarding h2{
+ font-size:23px!important;line-height:1.25!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .onboarding p,html.sajagat-mudah body .onboarding p{
+ font-size:17px!important;line-height:1.5!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .onboarding .ob-langkah,html.sajagat-mudah body .onboarding .ob-langkah{
+ color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .onboarding button,html.sajagat-mudah body .onboarding button{
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important}
+html[data-tema] body .onboarding .ob-next,html.sajagat-mudah body .onboarding .ob-next{
+ background:#ffd166!important;color:#1c1503!important;
+ -webkit-text-fill-color:currentColor!important;border-color:#ffd166!important}
+html[data-tema] body .onboarding.ob-ringkas,html.sajagat-mudah body .onboarding.ob-ringkas{padding:10px 14px!important}
+html[data-tema] body .onboarding.ob-ringkas h2,html.sajagat-mudah body .onboarding.ob-ringkas h2{font-size:18px!important;margin:0 0 2px!important}
+html[data-tema] body .onboarding.ob-ringkas p,html.sajagat-mudah body .onboarding.ob-ringkas p{font-size:14.5px!important;line-height:1.4!important;margin:0 0 6px!important}
+html[data-tema] body .onboarding.ob-ringkas .ob-next,html[data-tema] body .onboarding.ob-ringkas .ob-lewati{height:48px!important;min-height:48px!important;margin-top:6px!important}
+/* Spotlight = satu-satunya peredup halaman; target di dalam cincin terang */
+html body .sj-spotlight{
+ background:rgba(255,209,102,.10)!important;
+ box-shadow:0 0 0 9999px rgba(2,4,16,.62),0 0 0 3px #ffffff,
+  0 0 28px 8px rgba(255,209,102,.95)!important}
+@media(prefers-reduced-motion:no-preference){
+ html body .sj-spotlight{animation:sjSpotTerang 1.6s ease-in-out infinite!important}
+ @keyframes sjSpotTerang{
+  0%,100%{box-shadow:0 0 0 9999px rgba(2,4,16,.62),0 0 0 3px #fff,0 0 22px 5px rgba(255,209,102,.8)}
+  50%{box-shadow:0 0 0 9999px rgba(2,4,16,.62),0 0 0 3px #fff,0 0 34px 12px rgba(255,209,102,1)}}}
+/* Label terang mencolok, pasangan tetap kuning/teks gelap semua palet */
+html body .sj-spotlight-label{
+ background:#ffd166!important;color:#1c1503!important;
+ -webkit-text-fill-color:currentColor!important;opacity:1!important;filter:none!important}
+/* Langkah popup: popup+panel terang, halaman di belakang gelap oleh
+   latar Atur; spotlight tinggal cincin+label, tanpa peredup raksasa */
+body.sj-ob-popup .sj-spotlight{
+ box-shadow:0 0 0 3px #ffffff,0 0 28px 8px rgba(255,209,102,.95)!important;
+ animation:none!important}
+html[data-tema] body.sj-ob-popup .sj-atur-popup,html.sajagat-mudah body.sj-ob-popup .sj-atur-popup{
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important}
+@media(max-width:860px){
+ /* Popup jadi lembar atas, balon di bawah: tidak bertumpuk */
+ html[data-tema] body.sj-ob-popup .sj-atur-popup,html.sajagat-mudah body.sj-ob-popup .sj-atur-popup{
+  top:56px!important;bottom:auto!important;left:8px!important;right:8px!important;
+  max-height:62dvh!important;border-radius:24px!important;
+  border-bottom:2px solid var(--line,#4b5aa8)!important}
+ html[data-tema] body.sj-ob-popup .onboarding,html.sajagat-mudah body.sj-ob-popup .onboarding{bottom:12px!important;top:auto!important}}
+@media(min-width:861px){
+ html[data-tema] body.sj-ob-popup .sj-atur-popup,html.sajagat-mudah body.sj-ob-popup .sj-atur-popup{
+  top:24px!important;bottom:auto!important;max-height:62dvh!important;
+  transform:translateX(-50%)!important}
+ html[data-tema] body.sj-ob-popup .onboarding,html.sajagat-mudah body.sj-ob-popup .onboarding{bottom:12px!important;top:auto!important}}
+body.sj-ob-popup .sj-atur-kepala p,body.sj-ob-popup .sj-atur-status,body.sj-ob-popup .sj-atur-geser{display:none!important}
+body.sj-ob-popup .sj-atur-kepala{padding:10px 14px 4px!important}
+body.sj-ob-popup .sj-atur-kepala h2{font-size:19px!important;white-space:nowrap!important}
+body.sj-ob-popup .sj-atur-kaki{padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important}
+body.sj-ob-popup .sj-atur-kaki button{min-height:48px!important}
+/* Target/panel yang ditunjukkan dipertegas terang */
+html body .sj-ob-target{
+ outline:3px solid #ffd166!important;outline-offset:3px!important;
+ filter:brightness(1.10)!important;position:relative!important;z-index:1!important}
+html body .sj-ob-panel-sorot{
+ outline:4px solid #ffd166!important;outline-offset:4px!important;
+ border-radius:16px!important}
+</style>
+<script id="sj-onboarding-terang-script">(function(){
+"use strict";
+/* Langkah 3/4: popup terang di atas, balon di bawah.
+   Langkah 1/2/5: popup ditutup supaya tidak bertumpuk dengan balon. */
+var terakhir=0;
+function target(n){
+ if(n===1){var m=document.querySelector('[data-sajagat-mode="lengkap"]');
+  return m?(m.closest('.sajagat-modepilih')||m):null;}
+ if(n===2)return document.querySelector('[data-gear]');
+ if(n===3)return document.querySelector('.sj-preset-baris');
+ if(n===4){var t=document.querySelector('[data-atur-tema]');
+  return t?(t.closest('.sj-atur-pilihan')||t):null;}
+ if(n===5)return document.querySelector('[data-menu-buka]');
+ return null;
+}
+function cek(){
+ var box=document.querySelector('.onboarding');
+ document.querySelectorAll('.sj-ob-target,.sj-ob-panel-sorot').forEach(function(e){
+  e.classList.remove('sj-ob-target');e.classList.remove('sj-ob-panel-sorot');});
+ if(!box){document.body.classList.remove('sj-ob-popup');terakhir=0;
+  document.querySelectorAll('.sj-atur-isi > *').forEach(function(el){el.style.removeProperty('display');});
+  return;}
+ var m=/Langkah\s+(\d+)/.exec(box.textContent);if(!m)return;
+ var n=+m[1];
+ document.body.classList.toggle('sj-ob-popup',n===3||n===4);
+ if(n!==3&&n!==4){
+  var pop=document.querySelector('.sj-atur-popup');
+  var latar=document.querySelector('.sj-atur-latar');
+  if(pop&&pop.classList.contains('buka'))pop.classList.remove('buka','pratinjau');
+  if(latar)latar.classList.remove('buka');
+ }
+ /* Popup hanya menampilkan panel yang ditunjukkan: label tidak
+    menutupi isi lain, pengguna tidak bingung (temuan Codex) */
+ var isi=document.querySelector('.sj-atur-isi');
+ if(isi){
+  var seksi=0;
+  [].slice.call(isi.children).forEach(function(el){
+   if(el.tagName==='H3')seksi++;
+   var tampil=true;
+   if(n===3)tampil=el.classList.contains('sj-preset-kotak');
+   else if(n===4)tampil=!el.classList.contains('sj-preset-kotak')&&seksi<3;
+   if(tampil)el.style.removeProperty('display');else el.style.setProperty('display','none','important');
+  });
+ }
+ var t=target(n);
+ if(t)t.classList.add(n===3||n===4?'sj-ob-panel-sorot':'sj-ob-target');
+ if(n!==terakhir){
+  terakhir=n;
+  /* sesudah popup digeser/ditutup, hitung ulang cincin+label */
+  [120,380,700].forEach(function(ms){
+   setTimeout(function(){
+    if(window.__sjSpotlight&&window.__sjSpotlight.posisikan)
+     window.__sjSpotlight.posisikan();
+    var tt=target(n);
+    if(tt)tt.classList.add(n===3||n===4?'sj-ob-panel-sorot':'sj-ob-target');
+   },ms);});
+ }
+}
+new MutationObserver(function(){setTimeout(cek,40);})
+ .observe(document.body,{childList:true,subtree:true});
+setTimeout(cek,250);
+})();
+</script>
+<style id="sj-kelas-sajagat-style">
+/* PAKET KELAS SAJAGAT: penawaran harga coret menjadi Rp0.
+   Popup beli = checkout Rp0 + salin prompt. Beranda saja. */
+html[data-tema] body .sj-kelas,html.sajagat-mudah body .sj-kelas{
+ margin:16px 0!important;padding:20px!important;border-radius:22px!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:2px solid var(--accent,#ffd166)!important;box-sizing:border-box!important}
+html.sajagat-mudah body .sj-kelas{display:none!important}
+html[data-tema] body .sj-kelas .sj-kelas-badge{
+ display:inline-block!important;padding:6px 12px!important;border-radius:999px!important;
+ background:#ffd166!important;color:#1c1503!important;
+ -webkit-text-fill-color:currentColor!important;
+ font-size:12.5px!important;font-weight:900!important;letter-spacing:.05em!important}
+html[data-tema] body .sj-kelas h2{
+ margin:10px 0 8px!important;font-size:clamp(23px,5.5vw,32px)!important;line-height:1.2!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas p{
+ margin:0 0 14px!important;font-size:16px!important;line-height:1.55!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-harga{
+ display:grid!important;gap:8px!important;margin:0 0 14px!important}
+html[data-tema] body .sj-kelas-baris{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;padding:12px 14px!important;border-radius:14px!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;box-sizing:border-box!important}
+html[data-tema] body .sj-kelas-baris b{font-size:15.5px!important;line-height:1.35!important}
+html[data-tema] body .sj-kelas-baris small{
+ display:block!important;font-weight:500!important;font-size:13px!important;
+ color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-nominal{flex:none!important;text-align:right!important}
+html[data-tema] body .sj-kelas-nominal s{
+ display:block!important;font-size:14px!important;font-weight:700!important;
+ color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important;
+ text-decoration:line-through!important;text-decoration-thickness:2px!important}
+html[data-tema] body .sj-kelas-nominal strong{
+ display:block!important;font-size:22px!important;line-height:1.15!important;
+ color:var(--accent,#ffd166)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-total{
+ border:2px dashed var(--accent,#ffd166)!important;background:transparent!important}
+html[data-tema] body .sj-kelas-beli{
+ display:block!important;width:100%!important;min-height:60px!important;
+ border:0!important;border-radius:16px!important;cursor:pointer!important;
+ background:#ffd166!important;color:#1c1503!important;
+ -webkit-text-fill-color:currentColor!important;
+ font:900 19px "Plus Jakarta Sans",system-ui,sans-serif!important;padding:14px!important}
+html[data-tema] body .sj-kelas-latar{
+ position:fixed!important;inset:0!important;z-index:10040!important;
+ background:rgba(2,4,16,.72)!important;display:none!important}
+html[data-tema] body .sj-kelas-latar.buka{display:block!important}
+html[data-tema] body .sj-kelas-popup{
+ position:fixed!important;z-index:10041!important;left:12px!important;right:12px!important;
+ bottom:12px!important;max-height:88dvh!important;overflow-y:auto!important;
+ display:none!important;padding:20px!important;border-radius:24px!important;
+ background:var(--card,#111636)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:2px solid var(--accent,#ffd166)!important;box-sizing:border-box!important;
+ box-shadow:0 24px 60px rgba(0,0,0,.55)!important}
+html[data-tema] body .sj-kelas-popup.buka{display:block!important}
+@media(min-width:861px){
+ html[data-tema] body .sj-kelas-popup{
+  left:50%!important;right:auto!important;bottom:auto!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(560px,94vw)!important}}
+html[data-tema] body .sj-kelas-popup h2{
+ margin:0 44px 8px 0!important;font-size:24px!important;line-height:1.25!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-popup p{
+ font-size:15.5px!important;line-height:1.55!important;
+ color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-tutup{
+ position:absolute!important;top:14px!important;right:14px!important;
+ width:48px!important;height:48px!important;border-radius:999px!important;cursor:pointer!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:1px solid var(--line,#4b5aa8)!important;font-size:18px!important;font-weight:900!important}
+html[data-tema] body .sj-kelas-salin{
+ display:block!important;width:100%!important;min-height:60px!important;margin:14px 0 10px!important;
+ border:0!important;border-radius:16px!important;cursor:pointer!important;
+ background:#ffd166!important;color:#1c1503!important;
+ -webkit-text-fill-color:currentColor!important;
+ font:900 18px "Plus Jakarta Sans",system-ui,sans-serif!important;padding:14px!important}
+html[data-tema] body .sj-kelas-link{
+ display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:10px 0 0!important}
+html[data-tema] body .sj-kelas-link a{
+ flex:1 1 160px!important;text-align:center!important;padding:13px 10px!important;
+ border-radius:14px!important;text-decoration:none!important;font-weight:800!important;
+ background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border:1px solid var(--line,#4b5aa8)!important;box-sizing:border-box!important}
+html[data-tema] body .sj-kelas-status{
+ min-height:24px!important;margin:8px 0 0!important;font-weight:800!important;text-align:center!important;
+ color:var(--accent,#ffd166)!important;-webkit-text-fill-color:currentColor!important}
+
+html[data-tema] body .sj-kelas-link a[data-kelas-nav]{flex:1 1 88px!important;padding:11px 6px!important;font-size:14px!important}
+html[data-tema] body .sj-kelas h3{margin:18px 0 8px!important;font-size:20px!important;line-height:1.3!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-cek{list-style:none!important;margin:0 0 14px!important;padding:0!important;display:grid!important;gap:6px!important}
+html[data-tema] body .sj-kelas-cek li{font-size:15px!important;line-height:1.45!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-pilih{display:grid!important;gap:8px!important;margin:0 0 6px!important}
+html[data-tema] body .sj-kelas-pilih button{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;width:100%!important;text-align:left!important;padding:13px 14px!important;border-radius:14px!important;cursor:pointer!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--line,#4b5aa8)!important;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif!important;box-sizing:border-box!important}
+html[data-tema] body .sj-kelas-pilih button span{flex:none!important;text-align:right!important}
+html[data-tema] body .sj-kelas-pilih s{display:block!important;font-size:13px!important;color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-pilih strong{display:block!important;font-size:19px!important;color:var(--accent,#ffd166)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-grid{display:grid!important;gap:12px!important;margin:0 0 6px!important}
+@media(min-width:861px){html[data-tema] body .sj-kelas-grid{grid-template-columns:1fr 1fr!important}}
+html[data-tema] body .sj-kelas-kartu{padding:16px!important;border-radius:18px!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--line,#4b5aa8)!important;box-sizing:border-box!important}
+html[data-tema] body .sj-kelas-kartu.utama{border:2px solid var(--accent,#ffd166)!important}
+html[data-tema] body .sj-kelas-kartu.sj-sorot{outline:4px solid var(--accent,#ffd166)!important;outline-offset:3px!important}
+html[data-tema] body .sj-kelas-kartu h4{margin:8px 0 6px!important;font-size:19px!important;line-height:1.3!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-kartu p{font-size:14.5px!important;margin:0 0 10px!important}
+html[data-tema] body .sj-kelas-kartu .sj-kelas-beli{min-height:54px!important;font-size:17px!important}
+html[data-tema] body .sj-kelas-langkah{display:grid!important;gap:8px!important;margin:0 0 6px!important}
+html[data-tema] body .sj-kelas-langkah div{display:flex!important;gap:12px!important;align-items:flex-start!important;padding:12px 14px!important;border-radius:14px!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-kelas-langkah i{flex:none!important;width:34px!important;height:34px!important;border-radius:10px!important;display:grid!important;place-items:center!important;background:#ffd166!important;color:#1c1503!important;-webkit-text-fill-color:currentColor!important;font-style:normal!important;font-weight:900!important}
+html[data-tema] body .sj-kelas-langkah b{display:block!important;font-size:15.5px!important}
+html[data-tema] body .sj-kelas-langkah small{font-size:13.5px!important;color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important;line-height:1.45!important}
+html[data-tema] body .sj-kelas details{padding:12px 14px!important;border-radius:14px!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;margin:0 0 8px!important}
+html[data-tema] body .sj-kelas summary{cursor:pointer!important;font-weight:800!important;font-size:15.5px!important}
+html[data-tema] body .sj-kelas details p{margin:8px 0 0!important;font-size:14.5px!important}
+</style>
+<script id="sj-kelas-sajagat-script">(function(){
+"use strict";
+/* Beranda saja: penanda prompt besar hanya ada di beranda */
+var jangkar=document.getElementById('prompt-limit');
+/* Kelas hanya beranda: di generator ia duplikat CTA dan mengubur tab katalog. */
+if(!jangkar||document.getElementById('kelas-sajagat')||!/(^|\/)(beranda\.html)?$/.test(location.pathname))return;
+var PROMPT='Halo Muse, tolong bantu saya mulai dari nol. '
+ +'Baca panduan resmi SAJAGAT ini: https://sajagatraya.github.io/prompt/prompt-besar-muse.txt '
+ +'lalu tanya dulu tujuan video saya, jangan anggap saya affiliator. '
+ +'Kalau saya kena limit video atau limit wilayah, jelaskan pilihannya dan arahkan saya ke '
+ +'https://sajagatraya.github.io/panduan/ serta SAJAGAT Bebas Login di '
+ +'https://sajagatraya.github.io/generator-video-gratis/#apk-bebaslogin . '
+ +'Cukup satu Muse untuk satu orang. Jangan minta password, OTP, atau kunci API.';
+var baris=function(judul,ket,coret){
+ return '<div class="sj-kelas-baris"><b>'+judul+'<small>'+ket+'</small></b>'
+  +'<span class="sj-kelas-nominal"><s>'+coret+'</s><strong>Rp0</strong></span></div>';};
+var sec=document.createElement('section');
+sec.className='sj-kelas';sec.id='kelas-sajagat';
+sec.setAttribute('aria-label','Paket Kelas Muse AI, harga coret menjadi Rp0');
+var kartu=function(id,badge,judul,janji,cocok,cek,coret,utama){
+ return '<article class="sj-kelas-kartu'+(utama?' utama':'')+'" id="paket-'+id+'">'
+ +'<span class="sj-kelas-badge">'+badge+'</span><h4>'+judul+'</h4><p>'+janji+'</p>'
+ +'<p><b>Cocok untuk:</b> '+cocok+'</p><ul class="sj-kelas-cek">'
+ +cek.map(function(c){return '<li>✓ '+c+'</li>';}).join('')+'</ul>'
+ +'<div class="sj-kelas-harga">'+baris(judul,'Sekali ambil, langsung dipakai',coret)+'</div>'
+ +'<button type="button" class="sj-kelas-beli" data-kelas-beli="'+id+'" aria-haspopup="dialog">🛒 Ambil '+({lengkap:'Paket Lengkap',bebas:'Bebas Login',limit:'Panduan Limit',prompt:'Prompt + ZIP'}[id]||judul)+' — Rp0</button></article>';};
+sec.innerHTML='<span class="sj-kelas-badge">🎓 PAKET KELAS MUSE AI</span>'
+ +'<h2>Kamu punya ide, Muse bantu bikin videonya</h2>'
+ +'<p>Belajar bikin video AI dari nol. Bisa dari HP. Tidak perlu jago editing.</p>'
+ +'<ul class="sj-kelas-cek"><li>✓ 483 generator video AI, 838 total disisir</li>'
+ +'<li>✓ 107 artikel Panduan Muse sehari-hari</li>'
+ +'<li>✓ Aplikasi Bebas Login, paket ZIP, dan prompt siap salin</li></ul>'
+ +'<h3>🧭 Bingung pilih? Mulai dari mana?</h3>'
+ +'<p>Pilih yang paling mirip dengan keadaanmu sekarang.</p>'
+ +'<div class="sj-kelas-pilih">'
+ +'<button type="button" data-ke-paket="lengkap">Baru mulai, mau langsung bisa bikin video AI<span><s>Rp600.000</s><strong>Rp0</strong></span></button>'
+ +'<button type="button" data-ke-paket="limit">Muse kena limit atau tidak bisa bikin video<span><s>Rp100.000</s><strong>Rp0</strong></span></button>'
+ +'<button type="button" data-ke-paket="bebas">Sering pindah negara VPN buat buka Muse<span><s>Rp93.000</s><strong>Rp0</strong></span></button>'
+ +'<button type="button" data-ke-paket="prompt">Sudah punya Muse, mau hasil lebih cepat<span><s>Rp82.000</s><strong>Rp0</strong></span></button>'
+ +'</div>'
+ +'<h3 id="kelas-harga">✨ Kelas &amp; Harga</h3><p>Pilih paketmu. Semua harga dicoret menjadi Rp0.</p>'
+ +'<div class="sj-kelas-grid">'
+ +kartu('lengkap','🔥 BEST SELLER · PALING LENGKAP','Paket Lengkap SAJAGAT','Semua isi paket jadi satu. Tinggal ikuti, langsung mulai.','pemula yang mau langsung praktik bikin video AI dari HP.',['SAJAGAT Bebas Login Android &amp; Windows','Panduan limit video &amp; wilayah','Prompt besar siap salin ke Muse','Paket ZIP Affiliate, Video Creator, Animator, Pixel8, Stickman','Katalog 483 generator + 107 artikel Panduan Muse'],'Rp600.000',true)
+ +kartu('bebas','🔐 APLIKASI','SAJAGAT Bebas Login','Profil Muse terpisah rapi dalam satu aplikasi.','yang sering ganti VPN dan mau label negara dicek sebelum Muse dibuka.',['Profil terpisah, tidak campur','Label negara dicek dari VPN aktif','Peringatan sebelum Muse dibuka','Android &amp; Windows'],'Rp93.000')
+ +kartu('limit','🌏 PANDUAN','Panduan Limit &amp; Wilayah','Kena limit video atau batasan wilayah? Ini pilihan langkahnya.','yang Muse-nya kena limit, wilayah tidak didukung, atau tidak bisa bikin video.',['Cara baca limit video mingguan','Negara resmi dan VPN yang benar','Generator video lain saat Muse limit','Langkahnya urut, bahasa sederhana'],'Rp100.000')
+ +kartu('prompt','📋 PROMPT + ZIP','Prompt Besar + Paket ZIP','Salin, tempel di Muse, Muse mulai bantu.','yang sudah punya Muse dan mau hasil lebih cepat tanpa mikir prompt.',['Prompt besar tanya tujuan dulu','ZIP Affiliate bisa juga buat drama','ZIP Video Creator, Animator, Pixel8, Stickman','Storyboard menunggu persetujuanmu'],'Rp82.000')
+ +'</div>'
+ +'<h3 id="kelas-cara">🛒 Cara ambil, gampang 3 langkah</h3>'
+ +'<div class="sj-kelas-langkah">'
+ +'<div><i>1</i><span><b>Pilih paket</b><small>Klik tombol Beli di paket yang kamu mau.</small></span></div>'
+ +'<div><i>2</i><span><b>Checkout Rp0</b><small>Total bayar Rp0. Akses paket langsung dibuka.</small></span></div>'
+ +'<div><i>3</i><span><b>Salin prompt, langsung mulai</b><small>Tempel ke Muse kamu, download aplikasinya, baca panduannya.</small></span></div>'
+ +'</div>'
+ +'<h3 id="kelas-faq">❓ Yang sering ditanya</h3>'
+ +'<details class="simple-detail"><summary>Perlu jago teknologi?</summary><p>Tidak. Semua dijelaskan dari nol, langkah demi langkah, bahasa sederhana.</p></details>'
+ +'<details class="simple-detail"><summary>Bisa dari HP saja?</summary><p>Bisa. Belajar, salin prompt, dan bikin video bisa dari HP. Laptop hanya pilihan tambahan.</p></details>'
+ +'<details class="simple-detail"><summary>Ini akun siapa?</summary><p>Akun Muse kamu sendiri. Cukup satu Muse untuk satu orang.</p></details>'
+ +'<details class="simple-detail"><summary>Sesudah checkout dapat apa?</summary><p>Sesuai paket yang dipilih: prompt siap salin, link download, atau halaman panduan.</p></details>'
+;
+jangkar.insertAdjacentElement('afterend',sec);
+var latar=document.createElement('div');latar.className='sj-kelas-latar';
+var pop=document.createElement('div');pop.className='sj-kelas-popup';
+pop.setAttribute('data-kelas-popup','');pop.setAttribute('role','dialog');
+pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Checkout Paket Kelas Muse AI Rp0');
+pop.innerHTML='<button type="button" class="sj-kelas-tutup" data-kelas-tutup aria-label="Tutup popup beli">✕</button>'
+ +'<h2>🧾 Checkout Paket Kelas</h2>'
+ +'<p data-kelas-intro>Akses paketmu langsung dibuka. Total bayar <b>Rp0</b>. '
+ +'Salin prompt ini ke Muse kamu untuk mulai.</p>'
+ +'<div class="sj-kelas-harga" data-kelas-rincian>'
+ +baris('🎓 Paket Lengkap SAJAGAT','Bebas Login, panduan limit wilayah, dan prompt besar','Rp600.000')
+ +'</div>'
+ +'<button type="button" class="sj-kelas-salin" data-kelas-salin>📋 Salin prompt</button>'
+ +'<p class="sj-kelas-status" data-kelas-status role="status" aria-live="polite"></p>'
+ +'<div class="sj-kelas-link" data-kelas-akses></div>';
+document.body.appendChild(latar);document.body.appendChild(pop);
+var AKSES={
+ lengkap:'<a href="https://sajagatraya.github.io/generator-video-gratis/#apk-bebaslogin">🔐 Download Bebas Login</a><a href="https://sajagatraya.github.io/generator-video-gratis/#zip">⭐ Ambil paket ZIP</a><a href="https://sajagatraya.github.io/generator-video-gratis/">🎥 Katalog generator</a><a href="https://sajagatraya.github.io/panduan/">📚 Panduan affiliate</a><a href="https://sajagatraya.github.io/panduan-muse/">💡 Panduan Muse 107</a>',
+ bebas:'<a href="https://sajagatraya.github.io/generator-video-gratis/#apk-bebaslogin">🔐 Download Bebas Login</a>',
+ limit:'<a href="https://sajagatraya.github.io/panduan/">📚 Baca halaman panduan</a><a href="https://sajagatraya.github.io/generator-video-gratis/">🎥 Generator video lain</a>',
+ prompt:'<a href="https://sajagatraya.github.io/generator-video-gratis/#zip">⭐ Ambil paket ZIP</a><a href="https://sajagatraya.github.io/panduan-muse/">💡 Panduan Muse</a>'};
+var PAKET={
+ lengkap:['🎓 Paket Lengkap SAJAGAT','Bebas Login, panduan limit wilayah, prompt besar, dan paket ZIP','Rp600.000'],
+ bebas:['🔐 SAJAGAT Bebas Login','Profil terpisah, label negara dicek dari VPN aktif','Rp93.000'],
+ limit:['🌏 Panduan Limit & Wilayah','Limit video, negara resmi, dan generator lain saat Muse limit','Rp100.000'],
+ prompt:['📋 Prompt Besar + Paket ZIP','Salin, tempel di Muse, Muse mulai bantu','Rp82.000']};
+var beli=null;
+function buka(id,tombol){beli=tombol||beli;var d=PAKET[id]||PAKET.lengkap;
+ pop.querySelector('[data-kelas-rincian]').innerHTML=baris(d[0],d[1],d[2]);
+ pop.querySelector('[data-kelas-akses]').innerHTML=AKSES[id]||AKSES.lengkap;
+ pop.querySelector('[data-kelas-salin]').style.display=(id==='lengkap'||id==='prompt')?'':'none';
+ var INTRO={
+  lengkap:'Akses paketmu langsung dibuka. Total bayar <b>Rp0</b>. Salin promptnya, download aplikasinya, baca panduannya.',
+  bebas:'Akses paketmu langsung dibuka. Total bayar <b>Rp0</b>. Download aplikasinya untuk mulai.',
+  limit:'Akses paketmu langsung dibuka. Total bayar <b>Rp0</b>. Baca panduannya, lalu coba generator lainnya.',
+  prompt:'Akses paketmu langsung dibuka. Total bayar <b>Rp0</b>. Salin prompt ini ke Muse kamu untuk mulai.'};
+ pop.querySelector('[data-kelas-intro]').innerHTML=INTRO[id]||INTRO.lengkap;
+ latar.classList.add('buka');pop.classList.add('buka');
+ document.body.style.overflow='hidden';
+ var t=pop.querySelector('[data-kelas-salin]');
+ if(!t||t.style.display==='none')t=pop.querySelector('[data-kelas-akses] a');
+ if(t)t.focus({preventScroll:true});}
+function tutup(){latar.classList.remove('buka');pop.classList.remove('buka');
+ document.body.style.overflow='';if(beli)beli.focus({preventScroll:true});}
+sec.querySelectorAll('[data-kelas-beli]').forEach(function(b){
+ b.addEventListener('click',function(){buka(b.getAttribute('data-kelas-beli'),b);});});
+sec.querySelectorAll('[data-ke-paket]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var k=document.getElementById('paket-'+b.getAttribute('data-ke-paket'));
+  if(!k)return;
+  sec.querySelectorAll('.sj-kelas-kartu').forEach(function(x){x.classList.remove('sj-sorot');});
+  k.classList.add('sj-sorot');
+  k.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){k.classList.remove('sj-sorot');},2600);
+ });});
+latar.addEventListener('click',tutup);
+pop.querySelector('[data-kelas-tutup]').addEventListener('click',tutup);
+document.addEventListener('keydown',function(e){
+ if(!pop.classList.contains('buka'))return;
+ if(e.key==='Escape'){tutup();return;}
+ if(e.key==='Tab'){
+  var f=[].slice.call(pop.querySelectorAll('button,a[href]'))
+   .filter(function(x){return x.offsetParent!==null&&x.style.display!=='none';});
+  if(!f.length)return;
+  var pertama=f[0],terakhir=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===pertama){e.preventDefault();terakhir.focus();}
+  else if(!e.shiftKey&&document.activeElement===terakhir){e.preventDefault();pertama.focus();}
+ }});
+pop.querySelector('[data-kelas-salin]').addEventListener('click',function(){
+ var status=pop.querySelector('[data-kelas-status]');
+ function beres(){status.textContent='✓ Prompt tersalin. Tempel ke Muse kamu ya.';}
+ function gagal(){status.textContent='Salin otomatis gagal. Tekan lama tombolnya, atau buka panduan di bawah.';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(PROMPT).then(beres).catch(function(){cadangan();});
+ }else cadangan();
+ function cadangan(){
+  var ta=document.createElement('textarea');ta.value=PROMPT;
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy')?beres():gagal();}
+  catch(e){gagal();}ta.remove();}
+});
+})();
+</script>
+<style id="sj-refaktor-struktur-style">
+html[data-tema] body .sj-jalur{display:flex!important;gap:6px!important;overflow-x:auto!important;padding:8px 2px!important;margin:0 0 10px!important;scrollbar-width:none!important}
+html[data-tema] body .sj-jalur a{flex:none!important;padding:8px 11px!important;border-radius:999px!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--line,#4b5aa8)!important;font:700 13px "Plus Jakarta Sans",system-ui,sans-serif!important;text-decoration:none!important}
+html[data-tema] body .sj-jalur a[aria-current="page"]{background:var(--accent,#ffd166)!important;color:var(--on-accent,#111827)!important;border-color:var(--accent,#ffd166)!important}
+html.sajagat-mudah body .sj-jalur{display:none!important}
+html[data-tema] body .sj-lanjut{margin:18px 0!important;padding:16px!important;border-radius:18px!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;border:1px solid var(--line,#4b5aa8)!important}
+html[data-tema] body .sj-lanjut h2{margin:0 0 6px!important;font-size:20px!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-lanjut p{margin:0 0 12px!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-lanjut a{display:inline-block!important;padding:12px 16px!important;border-radius:12px!important;background:var(--accent,#ffd166)!important;color:var(--on-accent,#111827)!important;-webkit-text-fill-color:currentColor!important;font-weight:800!important;text-decoration:none!important}
+html.sajagat-mudah body .sj-lanjut{display:none!important}
+html[data-tema] body .sj-nilai{width:100%!important;border-collapse:collapse!important;margin:8px 0 14px!important;font-size:14.5px!important}
+html[data-tema] body .sj-nilai td{padding:8px 6px!important;border-bottom:1px solid var(--line,#4b5aa8)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-nilai td:last-child{text-align:right!important;white-space:nowrap!important;font-weight:800!important}
+</style>
+<script id="sj-refaktor-struktur-script">(function(){
+var path=location.pathname;
+var langkah=[
+ ['1 · Akun sendiri','https://sajagatraya.github.io/panduan/',/panduan(\.html|\/)?$/],
+ ['2 · Prompt','https://sajagatraya.github.io/#kelas-sajagat',/^\/$|beranda/],
+ ['3 · Generator + ZIP + APK','https://sajagatraya.github.io/generator-video-gratis/',/generator/],
+ ['4 · Panduan Muse','https://sajagatraya.github.io/panduan-muse/',/panduan-muse/],
+ ['5 · Kabar','https://sajagatraya.github.io/blog/',/blog|tentang/]];
+var main=document.querySelector('main');
+if(main&&!document.querySelector('[data-sj-jalur]')){
+ var nav=document.createElement('nav');nav.className='sj-jalur';nav.setAttribute('data-sj-jalur','');
+ nav.setAttribute('aria-label','Jalur mulai SAJAGAT');
+ nav.innerHTML='<span aria-hidden="true" style="flex:none;align-self:center;font:700 12px Plus Jakarta Sans">Geser →</span>'+langkah.map(function(l){
+  var aktif=l[2].test(path)||(l[0].indexOf('2 ·')===0&&/Paket|SAJAGAT RAYA/.test(document.title)&&!/Panduan|Generator|Blog|Tentang/.test(document.title));
+  var href=(l[0].indexOf('5 ·')===0&&/tentang/.test(path))?'https://sajagatraya.github.io/tentang/':l[1];return '<a href="'+href+'"'+(aktif?' aria-current="page"':'')+'>'+l[0]+'</a>';}).join('');
+ main.insertBefore(nav,main.firstChild);
+ var diBeranda=/(^|\/)(beranda\.html)?$/.test(path);
+ var lanjut=document.createElement('section');lanjut.className='sj-lanjut';lanjut.setAttribute('data-sj-lanjut','');
+ var isi=/generator/.test(path)?['Sudah pilih generator?','Ambil prompt besarnya, tempel ke Muse, lalu buat video pertamamu.','https://sajagatraya.github.io/#kelas-sajagat','Ambil prompt — Rp0']
+  :/panduan-muse/.test(path)?['Sudah baca panduannya?','Coba satu artikel hari ini, lalu lanjut ke generator kalau mau bikin video.','https://sajagatraya.github.io/generator-video-gratis/','Lihat generator']
+  :/panduan/.test(path)?['Sudah punya akun sendiri?','Lanjut salin prompt besar dan buat video pertamamu.','https://sajagatraya.github.io/#kelas-sajagat','Ambil prompt — Rp0']
+  :/blog|tentang/.test(path)?['Mau mulai praktik?','Ambil Paket Lengkap SAJAGAT dan ikuti langkahnya dari nol.','https://sajagatraya.github.io/#kelas-sajagat','Lihat paket — Rp0']
+  :['Masih bingung mulai dari mana?','Pilih keadaanmu di Paket Kelas di atas, checkout Rp0, langsung praktik.','https://sajagatraya.github.io/#kelas-sajagat','Pilih paket — Rp0'];
+ lanjut.innerHTML='<h2>'+isi[0]+'</h2><p>'+isi[1]+'</p><a href="'+isi[2]+'">'+isi[3]+' →</a>';
+ if(!diBeranda)main.appendChild(lanjut);
+}
+var kelas=document.getElementById('kelas-sajagat');
+var hero=document.querySelector('.sj-hero');
+if(kelas&&hero&&kelas.compareDocumentPosition(hero)&Node.DOCUMENT_POSITION_PRECEDING){
+ hero.insertAdjacentElement('afterend',kelas);
+}
+if(kelas&&!kelas.querySelector('[data-sj-nilai]')){
+ var harga=kelas.querySelector('#kelas-harga');
+ var nilai=document.createElement('div');nilai.setAttribute('data-sj-nilai','');
+ nilai.innerHTML='<h3>🧾 Isi Paket Lengkap, dirinci nilainya</h3>'
+ +'<table class="sj-nilai"><tbody>'
+ +'<tr><td>SAJAGAT Bebas Login Android &amp; Windows</td><td>Rp93.000</td></tr>'
+ +'<tr><td>Panduan limit video &amp; wilayah, akun Muse sendiri</td><td>Rp100.000</td></tr>'
+ +'<tr><td>Prompt besar + ZIP Affiliate, Video Creator, Animator, Pixel8, Stickman</td><td>Rp82.000</td></tr>'
+ +'<tr><td>Katalog 483 generator umum, 838 total disisir, Cocok Affiliate teruji</td><td>Rp175.000</td></tr>'
+ +'<tr><td>Panduan Muse Sehari-hari 107 artikel</td><td>Rp150.000</td></tr>'
+ +'<tr><td><b>Total nilai isi</b></td><td><s>Rp600.000</s> Rp0</td></tr>'
+ +'</tbody></table>'
+ +'<p>Nilai coret mengikuti harga kelas dan paket sejenis di pasaran: kelas video AI Rp149.000, paket skill Rp82.000, aplikasi multi akun Rp93.000, akun Muse Rp39.000. Semua isinya bisa dibuka dan dipakai sekarang: akun Muse sendiri, prompt siap tempel saat kena limit, generator lain, ZIP, APK, dan panduannya.</p>';
+ if(harga)harga.insertAdjacentElement('beforebegin',nilai);else kelas.appendChild(nilai);
+ kelas.querySelectorAll('.sj-kelas-badge').forEach(function(b){
+  b.textContent=b.textContent.replace('🔥 BEST SELLER · ','⭐ ');});
+ var faq=kelas.querySelector('#kelas-faq');
+ if(faq&&!kelas.querySelector('[data-sj-syarat]')){
+  var d=document.createElement('details');d.className='simple-detail';d.setAttribute('data-sj-syarat','');
+  d.innerHTML='<summary>Apa syarat pakainya?</summary><p>Perlu akun Muse sendiri. Wilayah tertentu perlu VPN negara resmi. Generator lain punya batas gratisnya sendiri, jadi ikuti jatah gratisnya.</p>';
+  faq.insertAdjacentElement('afterend',d);
+ }
+}
+})();
+</script>
+
+<style id="sj-nilai-s-style">
+html[data-tema] body .sj-tab-grup{flex:none!important;align-self:center!important;padding:4px 2px 4px 10px!important;font:800 11px "Plus Jakarta Sans",system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-tab-grup:first-child{padding-left:2px!important}
+html[data-tema] body .sj-tab-bungkus{display:contents!important}
+html[data-tema] body .sj-tab-legenda{margin:10px 2px 4px!important;font:700 12.5px "Plus Jakarta Sans",system-ui,sans-serif!important;color:var(--muted,#c9cff5)!important;-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .sj-blog-nav{display:flex!important;gap:6px!important;overflow-x:auto!important;padding:8px 2px!important;margin:0 0 12px!important;scrollbar-width:none!important}
+html[data-tema] body .sj-blog-nav a{flex:none!important;padding:9px 12px!important;border-radius:999px!important;background:var(--soft,#1b2350)!important;color:var(--text,#fff)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--line,#4b5aa8)!important;font:700 13.5px "Plus Jakarta Sans",system-ui,sans-serif!important;text-decoration:none!important}
+html[data-tema] body .sj-blog-nav a[aria-current="page"]{background:var(--accent,#ffd166)!important;color:var(--on-accent,#111827)!important;border-color:var(--accent,#ffd166)!important}
+html.sajagat-mudah body .sj-blog-nav{display:none!important}
+html[data-tema] body [data-sj-blog-baca]{display:inline-block!important;margin-top:8px!important;font-weight:800!important}
+</style>
+<script id="sj-nilai-s-script">(function(){
+/* Tab generator berkelompok: 15 tab datar -> 4 kelompok makna. */
+var grupTab=[['all','Pilih cepat'],['gen','Jenis alat'],['nowm','Saringan'],['dewasa','Khusus']];
+var barTab=document.querySelector('.tabs');
+if(barTab&&!document.querySelector('[data-sj-tab-legenda]')){
+ var legenda=document.createElement('p');legenda.className='sj-tab-legenda';
+ legenda.setAttribute('data-sj-tab-legenda','');
+ legenda.textContent='Tab berkelompok: Pilih cepat · Jenis alat · Saringan · Khusus — geser ke kanan.';
+ barTab.parentElement.insertBefore(legenda,barTab);
+}
+var petaGrup={all:'Pilih cepat',bebas:'Pilih cepat',konek:'Pilih cepat',affiliate:'Pilih cepat',zip:'Pilih cepat',apk:'Pilih cepat',gen:'Jenis alat',avatar:'Jenis alat',editor:'Jenis alat',local:'Jenis alat',gambar:'Jenis alat',nowm:'Saringan',comm:'Saringan',nocard:'Saringan',dewasa:'Khusus'};
+document.querySelectorAll('button.tab[data-tab]').forEach(function(t){
+ var g=petaGrup[t.getAttribute('data-tab')];
+ if(g)t.setAttribute('aria-label',g+': '+t.textContent.trim());
+});
+['Pilih cepat','Jenis alat','Saringan','Khusus'].forEach(function(nama){
+ var anggota=[].slice.call(document.querySelectorAll('button.tab[data-tab]'))
+  .filter(function(t){return petaGrup[t.getAttribute('data-tab')]===nama;});
+ if(!anggota.length||anggota[0].parentElement.getAttribute('role')==='group')return;
+ var bungkus=document.createElement('span');bungkus.className='sj-tab-bungkus';
+ bungkus.setAttribute('role','group');bungkus.setAttribute('aria-label',nama);
+ anggota[0].parentElement.insertBefore(bungkus,anggota[0]);
+ anggota.forEach(function(t){bungkus.appendChild(t);});
+});
+grupTab.forEach(function(g){
+ var t=document.querySelector('button.tab[data-tab="'+g[0]+'"]');
+ if(t&&!t.parentElement.querySelector('[data-sj-tab-grup="'+g[1]+'"]')){
+  var lab=document.createElement('span');lab.className='sj-tab-grup';
+  lab.setAttribute('data-sj-tab-grup',g[1]);lab.setAttribute('aria-hidden','true');
+  lab.textContent=g[1];t.parentElement.insertBefore(lab,t);
+ }
+});
+/* Navigasi blog: semua kabar + tanggal + sebelumnya/berikutnya. */
+var path=location.pathname;
+if(/blog/.test(path)&&!document.querySelector('[data-sj-blog-nav]')){
+ var main=document.querySelector('main');var h1=main&&main.querySelector('h1');
+ if(main&&h1){
+  var ini=/2026-12-25|blog25/.test(path)?'25':/2026-12-24|blog24/.test(path)?'24':'';
+  var nav=document.createElement('nav');nav.className='sj-blog-nav';
+  nav.setAttribute('data-sj-blog-nav','');nav.setAttribute('aria-label','Navigasi kabar SAJAGAT');
+  var item=[['Semua kabar','https://sajagatraya.github.io/blog/',''],
+   ['Terbaru · 25 Des','https://sajagatraya.github.io/blog/2026-12-25.html','25'],
+   ['24 Des','https://sajagatraya.github.io/blog/2026-12-24.html','24']];
+  if(ini==='24')item.push(['Kabar berikutnya →','https://sajagatraya.github.io/blog/2026-12-25.html','']);
+  if(ini==='25')item.push(['← Kabar sebelumnya','https://sajagatraya.github.io/blog/2026-12-24.html','']);
+  nav.innerHTML=item.map(function(i){
+   return '<a href="'+i[1]+'"'+(i[2]&&i[2]===ini?' aria-current="page"':'')+'>'+i[0]+'</a>';}).join('');
+  h1.insertAdjacentElement('afterend',nav);
+  var remah=h1.previousElementSibling;
+  if(remah&&remah.tagName==='P'&&/Beranda/.test(remah.textContent))remah.style.display='none';
+  var kotak=[].slice.call(main.children).find(function(e){
+   return /Cukup satu Muse untuk satu orang/.test(e.textContent);});
+  var lanjutBlog=main.querySelector('[data-sj-lanjut]');
+  if(kotak&&lanjutBlog)main.insertBefore(kotak,lanjutBlog);
+  if(!ini){
+   [['25','https://sajagatraya.github.io/blog/2026-12-25.html'],
+    ['24','https://sajagatraya.github.io/blog/2026-12-24.html']].forEach(function(d){
+    var h=[].slice.call(main.querySelectorAll('h2')).find(function(e){
+     return e.textContent.indexOf('Update '+d[0]+' Desember')>-1;});
+    if(h&&!h.parentElement.querySelector('[data-sj-blog-baca]')){
+     var a=document.createElement('a');a.href=d[1];
+     a.setAttribute('data-sj-blog-baca','');a.textContent='Baca kabar '+d[0]+' Des →';
+     h.insertAdjacentElement('afterend',a);
+    }
+   });
+  }
+ }
+}
 })();
 </script>
 </body>
