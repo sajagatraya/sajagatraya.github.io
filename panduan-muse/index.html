@@ -2358,12 +2358,22 @@ html.sajagat-mudah .sj-kartu>.sj-ringkas{font-size:15px!important}
 @media(min-width:1100px){.sj-sheet::before{display:none}}
 .sj-sheet .sj-tutup{position:sticky!important;top:0!important;float:right!important;z-index:2!important;border:0!important;cursor:pointer!important;
  border-radius:999px!important;padding:10px 16px!important;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif!important;
- background:var(--accent,#f5c451)!important;color:#141414!important}
-.sj-sheet h2,.sj-sheet h3{font-size:24px!important;line-height:1.25!important;font-weight:800!important;color:var(--text,#f4f6ff)!important;margin:0 90px 10px 0!important}
-.sj-sheet p,.sj-sheet li,.sj-sheet dd,.sj-sheet dt{color:var(--text,#f4f6ff)!important}
-.sj-sheet a{color:var(--accent,#f5c451)!important;font-weight:700!important}
+ background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important}
+.sj-sheet,.sj-sheet *{-webkit-text-fill-color:currentColor!important}
+.sj-sheet h2,.sj-sheet h3,.sj-sheet summary,.sj-sheet .card-top{font-size:24px!important;line-height:1.25!important;font-weight:800!important;color:var(--text,#f4f6ff)!important;margin:0 90px 10px 0!important;background:none!important}
+.sj-sheet .card-top h2,.sj-sheet .card-top h3{margin-right:0!important}
+.sj-sheet summary{display:block!important;list-style:none!important;cursor:default!important}
+.sj-sheet summary::-webkit-details-marker{display:none!important}
+.sj-sheet p:not(.bebas),.sj-sheet li,.sj-sheet dd,.sj-sheet dt{color:var(--text,#f4f6ff)!important}
+.sj-sheet .bebas{background:#14532d!important;color:#dcfce7!important}
+.sj-sheet .bebas.risiko,.sj-sheet .bebas.konek-berbayar{background:#7f1d1d!important;color:#fee2e2!important}
+.sj-sheet .bebas.konek-sekali{background:#713f12!important;color:#fef3c7!important}
+.sj-sheet a{color:var(--accent,#f5c451);font-weight:700!important}
 .sj-sheet details{display:block!important}
-.sj-sheet summary{display:none!important}
+.sj-sheet .sj-aksi{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:18px 0 4px!important}
+.sj-sheet .sj-aksi-link{display:inline-flex!important;align-items:center!important;min-height:52px!important;padding:12px 20px!important;
+ border-radius:14px!important;background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important;
+ font:800 16px "Plus Jakarta Sans",system-ui,sans-serif!important;text-decoration:none!important}
 .sj-sheet img,.sj-sheet video{max-width:100%!important;height:auto!important;border-radius:14px!important}
 .sj-sheet button{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
 body.sj-sheet-terbuka{overflow:hidden!important}
@@ -2376,6 +2386,46 @@ html[data-tema] body h1,html[data-tema] body h2,html[data-tema] body h3,html[dat
    supaya scroll memuat sisa platform. Panel ZIP/APK/Dewasa tetap menyembunyikan grid. */
 html.sajagat-mudah body:not(.panel-mode) #grid.sj-grid-kartu{display:grid!important}
 html.sajagat-mudah body:not(.panel-mode) #grid>.sj-kartu{display:flex!important}
+
+/* TOKEN PASANGAN MODAL/DRAWER/SHEET (skill sajagat-palet-kontras):
+   permukaan di luar konteks asal wajib pasangan background+tulisan sendiri,
+   text-fill mengikuti warna, backdrop opaque, z di atas header/nav/sheet. */
+html[data-tema] body .video-muse-modal{background:rgba(3,5,18,.97)!important;z-index:10010!important}
+html[data-tema] body .video-muse-kotak{background:linear-gradient(160deg,#141c4e,#070b24)!important;color:#ffffff!important}
+.video-muse-kotak *{-webkit-text-fill-color:currentColor!important}
+html[data-tema] body .video-muse-judul{color:#ffd166!important}
+.menu-panel,.sajagat-sheet,.onboarding,.tema-panel,.layout-panel{
+ background:var(--card,#111636)!important;color:var(--text,#f4f6ff)!important}
+.menu-panel *,.sajagat-sheet *,.onboarding *,.tema-panel *,.layout-panel *{
+ -webkit-text-fill-color:currentColor!important}
+.menu-panel{z-index:10005!important}
+.menu-panel h2,.menu-panel h3,.menu-panel h4,.sajagat-sheet h2,.sajagat-sheet h3,
+.onboarding h2,.onboarding h3,.tema-panel h3,.layout-panel h3{color:var(--text,#f4f6ff)!important;background:none!important}
+.sajagat-sheet p,.onboarding p{color:var(--text,#f4f6ff)!important}
+.sajagat-sheet a{background:var(--soft,#1b2350)!important;color:var(--text,#f4f6ff)!important}
+.sajagat-sheet .tutup,.onboarding .ob-lewati{background:var(--soft,#1b2350)!important;color:var(--text,#f4f6ff)!important}
+.onboarding .ob-next{background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important}
+.sj-sheet .body,.sj-sheet details,.sj-sheet .facts,.sj-sheet .free,
+.sj-sheet .note,.sj-sheet .src,.sj-sheet .copy-guide{
+ background:var(--soft,#1b2350)!important;background-image:none!important;color:var(--text,#f4f6ff)!important}
+.sj-spotlight-label{background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important}
+.sj-sheet a[style*="linear-gradient"]{color:#231600!important}
+html[data-tema="oranye"] .sj-sheet .dd-good,html[data-tema="krem"] .sj-sheet .dd-good,
+html[data-tema="oranye"] .sj-sheet .good,html[data-tema="krem"] .sj-sheet .good{color:#166534!important}
+html[data-tema="oranye"] .sj-sheet .dd-mid,html[data-tema="krem"] .sj-sheet .dd-mid,
+html[data-tema="oranye"] .sj-sheet .mid,html[data-tema="krem"] .sj-sheet .mid{color:#92400e!important}
+html[data-tema="oranye"] .sj-sheet .dd-bad,html[data-tema="krem"] .sj-sheet .dd-bad,
+html[data-tema="oranye"] .sj-sheet .bad,html[data-tema="krem"] .sj-sheet .bad{color:#991b1b!important}
+html[data-tema] body .sj-sheet .open a{color:#231600!important}
+.sj-sheet .facts>div,.sj-sheet .fact{background:var(--soft,#1b2350)!important;background-image:none!important;color:var(--text,#f4f6ff)!important}
+.sj-sheet .facts dt{color:var(--muted,#c9cff5)!important}
+.sj-sheet .sj-zip-copy{display:block!important;width:100%!important;min-height:60px!important;
+ padding:14px 18px!important;border:0!important;border-radius:16px!important;cursor:pointer!important;
+ background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important;
+ font:800 18px "Plus Jakarta Sans",system-ui,sans-serif!important;margin:14px 0 10px!important}
+.sj-sheet .sj-zip-dl{display:inline-flex!important;align-items:center!important;min-height:48px!important;
+ padding:10px 16px!important;border-radius:12px!important;background:var(--soft,#1b2350)!important;
+ color:var(--text,#f4f6ff)!important;font-weight:800!important;text-decoration:none!important}
 </style>
 <script id="sj-kartu-script">(function(){
 "use strict";
@@ -2445,6 +2495,38 @@ function tutup(){sheet.classList.remove('buka');backdrop.classList.remove('buka'
   if(terakhir&&terakhir.focus)terakhir.focus();}
 function buka(kartu){
   terakhir=kartu;
+  /* Popup ZIP SAJAGAT sederhana: copy prompt utama + download ringkas.
+     Langkah panjang/README tidak ditampilkan; prompt lengkap tetap utuh
+     di tombol copy untuk Muse pengguna. */
+  var btnCopy=kartu.querySelector('.zip-btns [data-copy]');
+  var btnDl=kartu.querySelector('.zip-btns a.dl,.zip-btns a[href$=".zip"]');
+  if(kartu.classList.contains('zip-card')&&btnCopy&&btnDl){
+    var judulZ=teks(kartu.querySelector('.sj-judul'));
+    var fungsi=teks(kartu.querySelector('.fungsi-ringkas'));if(fungsi.length>140)fungsi=fungsi.slice(0,137).replace(/\s+\S*$/,'')+'…';
+    sheet.innerHTML='<button type="button" class="sj-tutup">Tutup ✕</button>';
+    var isiZ=document.createElement('div');isiZ.className='sj-sheet-isi';
+    var h=document.createElement('h3');h.textContent=judulZ;isiZ.appendChild(h);
+    if(fungsi){var pf=document.createElement('p');pf.textContent=fungsi;isiZ.appendChild(pf);}
+    var bc=document.createElement('button');bc.type='button';bc.className='sj-zip-copy';
+    bc.setAttribute('data-copy',btnCopy.getAttribute('data-copy'));
+    bc.textContent='📋 Salin prompt buat Muse';isiZ.appendChild(bc);
+    var ket=document.createElement('p');
+    ket.textContent='Tempel prompt itu ke Muse kamu. Muse yang unduh dan pasang sendiri, kamu tinggal bilang mau video apa.';
+    isiZ.appendChild(ket);
+    var dl=document.createElement('a');dl.className='sj-zip-dl';dl.href=btnDl.getAttribute('href');
+    dl.textContent='⬇️ Download ZIP manual';isiZ.appendChild(dl);
+    kartu.querySelectorAll('a[href]').forEach(function(a){
+      var h=a.getAttribute('href');
+      if(h===btnDl.getAttribute('href'))return;
+      if([].some.call(isiZ.querySelectorAll('a'),function(x){return x.getAttribute('href')===h;}))return;
+      var s=document.createElement('a');s.className='sj-zip-dl';s.href=h;
+      s.style.marginLeft='8px';s.textContent=teks(a)||'Link lain';isiZ.appendChild(s);});
+    sheet.appendChild(isiZ);
+    sheet.classList.add('buka');backdrop.classList.add('buka');
+    document.body.classList.add('sj-sheet-terbuka');sheet.scrollTop=0;
+    var tz=sheet.querySelector('.sj-tutup');if(tz)tz.focus();
+    return;}
+
   var klon=kartu.cloneNode(true);
   klon.classList.remove('sj-kartu');klon.removeAttribute('tabindex');klon.removeAttribute('role');
   klon.querySelectorAll('.sj-ringkas').forEach(function(x){x.remove();});
@@ -2454,6 +2536,22 @@ function buka(kartu){
   var isi=document.createElement('div');isi.className='sj-sheet-isi';
   /* Pindahkan isi klon (bukan bungkus kartunya) supaya gaya kartu ringkas tidak ikut */
   while(klon.firstChild)isi.appendChild(klon.firstChild);
+  isi.querySelectorAll('h2,h3,summary').forEach(function(el){
+    el.style.removeProperty('color');el.style.removeProperty('-webkit-text-fill-color');});
+  /* Kartu yang sendirinya link: href-nya wajib jadi tombol aksi di popup.
+     Memindahkan anak klon saja menghilangkan href itu (popup tanpa link). */
+  if(kartu.tagName==='A'&&kartu.getAttribute('href')){
+    var href=kartu.getAttribute('href');
+    var sudah=[].some.call(isi.querySelectorAll('a[href]'),function(a){return a.getAttribute('href')===href;});
+    if(!sudah){
+      var judul=teks(kartu.querySelector('.sj-judul'))||'halaman ini';
+      var unduh=/\.(apk|exe|zip)(\?|#|$)/i.test(href)||kartu.hasAttribute('download');
+      var aksi=document.createElement('div');aksi.className='sj-aksi';
+      var taut=document.createElement('a');taut.className='sj-aksi-link';taut.href=href;
+      if(kartu.hasAttribute('download'))taut.setAttribute('download','');
+      if(kartu.target)taut.target=kartu.target;
+      taut.textContent=(unduh?'⬇️ Download ':'🔗 Buka ')+judul;
+      aksi.appendChild(taut);isi.appendChild(aksi);}}
   sheet.appendChild(isi);
   sheet.classList.add('buka');backdrop.classList.add('buka');
   document.body.classList.add('sj-sheet-terbuka');sheet.scrollTop=0;
@@ -2646,7 +2744,7 @@ html[data-sj-keluarga="serif"] .sj-kartu,html[data-sj-keluarga="serif"] .sj-kart
  color:var(--text,#f4f6ff)!important;font-weight:700!important;font-size:16px!important;font-family:inherit!important;position:relative!important;
  touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
 .sj-atur-kartu button:active{transform:scale(.97)!important}
-.sj-atur-kartu button[aria-pressed="true"]{background:var(--accent,#f5c451)!important;color:#141414!important;
+.sj-atur-kartu button[aria-pressed="true"]{background:var(--accent,#f5c451)!important;color:var(--di-aksen,#141414)!important;
  box-shadow:0 0 12px 2px var(--accent,#f5c451)!important}
 .sj-atur-kartu .sj-keluarga{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
 .sj-atur-kartu .sj-keluarga button{font-size:17px!important}
