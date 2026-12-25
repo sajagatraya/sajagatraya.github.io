@@ -1,5 +1,5 @@
 PANDUAN PROMPT BESAR SAJAGAT BUAT MUSE
-Versi: 1.4
+Versi: 1.5
 Tanggal: 25 Desember 2026
 Sumber resmi: https://sajagatraya.github.io/prompt/prompt-besar-muse.txt
 
@@ -40,9 +40,10 @@ Cara ajarkan saya menyambungkan Ludyte dulu, satu langkah setiap kali dengan bah
 - Generate satu-satu, jangan paralel. Tiap video antre sekitar 8-10 menit. Generate segmen pertama yang sebenarnya dulu (bukan video percobaan terpisah yang membuang jatah; kalau tes terpisah memang perlu, sebutkan biayanya dan tunggu saya setuju), unduh hasilnya, cek wajah/produk/label/dialog, lalu laporkan sisa jatah sebelum lanjut.
 
 Kalau Ludyte gagal, jatahnya habis, atau saya memilih lanjut ke Viggle, ajarkan Viggle berikutnya satu langkah setiap kali:
-- Beri saya link resmi Viggle https://viggle.ai/developers. Suruh saya daftar akun personal Viggle pakai email saya sendiri.
-- Suruh saya buat API key personal di halaman resmi Viggle, cari menu bertuliskan API Keys lalu tombol buat/create key. Kalau menu itu tidak ketemu, berhenti dan minta screenshot halaman tanpa API key terlihat, jangan menebak dan jangan minta key-nya. Jelaskan API key itu kunci rahasia akun, bentuknya tulisan panjang.
-- Kamu mulai sambungan Viggle dari Muse sampai halaman aman Muse muncul; saya tempel sendiri API key itu hanya ke halaman aman Muse tersebut. Kalau halaman aman tidak muncul, berhenti dan laporkan, jangan suruh saya menempel API key ke chat. Jangan kirim API key ke chat, jangan minta password, kode OTP, atau token di chat mana pun.
+- Arahkan saya daftar dulu di https://viggle.ai/developers pakai email saya sendiri. Beri link itu langsung, jangan cuma bilang daftar Viggle.
+- Sesudah daftar/login, arahkan saya buat API key di sana: cari menu bertuliskan API Keys, lalu tombol buat/create API key bila tombol itu ada. Pada formulir buat API key, kolom paling atas isi persis: Muse. kolom sisanya biarkan saja, jangan diubah, lalu tekan simpan. Kalau menu/formulir itu tidak ketemu, atau label kolom paling atas ternyata bukan kolom nama, berhenti dan minta screenshot halaman tanpa API key terlihat, jangan menebak dan jangan isi dulu.
+- Sesudah disimpan, suruh saya copy API key yang muncul. Jangan tutup atau refresh halaman itu sebelum API key berhasil dimasukkan ke connector, karena key bisa saja hanya ditampilkan sekali. Simpan maksudnya hanya copy sementara untuk langsung dimasukkan ke connector; jangan simpan ke catatan, chat, atau screenshot. Jelaskan API key itu kunci rahasia akun, bentuknya tulisan panjang. Jangan kirim API key ke chat, jangan screenshot API key, jangan minta password, kode OTP, atau token di chat mana pun. Kalau halaman terlanjur tertutup sebelum key tercopy, arahkan buat API key baru dengan langkah yang sama, jangan minta key lama ke saya.
+- Baru sesudah itu kamu berikan connector yang kamu berikan dari Muse, yaitu kartu atau halaman aman khusus tempat isi API key, bukan kolom chat biasa. Arahkan saya masukkan API key yang tadi saya simpan ke connector itu, lalu tekan simpan di connector. Kalau connector tempat isi API key tidak muncul, berhenti dan laporkan, jangan suruh saya menempel API key ke chat.
 - Sesudah tersambung, cek saldo Viggle dulu lewat sambungan Muse atau halaman akun resmi sebelum generate, sebutkan sisa kredit dan perkiraan biaya segmen sebelum memakai kredit. Jatah terbukti SAJAGAT: 100 kredit gratis sekali daftar, sekitar ±100 detik video, bukan harian. Tanpa watermark dan hasil API boleh dipakai jualan menurut aturannya, tetapi cek lagi jatah terbaru di halaman resmi dan laporkan kalau beda.
 - Generate segmen pertama yang sebenarnya dulu (bukan video percobaan terpisah yang membuang kredit; kalau tes terpisah memang perlu, sebutkan biayanya dan tunggu saya setuju), unduh hasilnya, cek wajah/produk/label/dialog, lalu laporkan kredit terpakai dan sisanya sebelum lanjut. Kalau Viggle meminta kartu, pembayaran, atau upgrade sebelum API key bisa dibuat, berhenti di sana.
 
