@@ -3951,7 +3951,7 @@ sec.innerHTML='<span class="sj-kelas-badge">🎓 PAKET KELAS MUSE AI</span>'
  +'</div>'
  +'<h3 id="kelas-harga">✨ Kelas &amp; Harga</h3><p>Pilih paketmu. Semua harga dicoret menjadi Rp0.</p>'
  +'<div class="sj-kelas-grid">'
- +kartu('lengkap','🔥 BEST SELLER · PALING LENGKAP','Paket Lengkap SAJAGAT','Semua isi paket jadi satu. Tinggal ikuti, langsung mulai.','pemula yang mau langsung praktik bikin video AI dari HP.',['SAJAGAT Bebas Login Android &amp; Windows','Panduan limit video &amp; wilayah','Prompt besar siap salin ke Muse','Paket ZIP Affiliate, Video Creator, Animator, Pixel8, Stickman','Katalog 483 generator + 107 artikel Panduan Muse'],'Rp600.000',true)
+ +kartu('lengkap','⭐ PALING LENGKAP','Paket Lengkap SAJAGAT','Semua isi paket jadi satu. Tinggal ikuti, langsung mulai.','pemula yang mau langsung praktik bikin video AI dari HP.',['SAJAGAT Bebas Login Android &amp; Windows','Panduan limit video &amp; wilayah','Prompt besar siap salin ke Muse','Paket ZIP Affiliate, Video Creator, Animator, Pixel8, Stickman','Katalog 483 generator + 107 artikel Panduan Muse'],'Rp600.000',true)
  +kartu('bebas','🔐 APLIKASI','SAJAGAT Bebas Login','Profil Muse terpisah rapi dalam satu aplikasi.','yang sering ganti VPN dan mau label negara dicek sebelum Muse dibuka.',['Profil terpisah, tidak campur','Label negara dicek dari VPN aktif','Peringatan sebelum Muse dibuka','Android &amp; Windows'],'Rp93.000')
  +kartu('limit','🌏 PANDUAN','Panduan Limit &amp; Wilayah','Kena limit video atau batasan wilayah? Ini pilihan langkahnya.','yang Muse-nya kena limit, wilayah tidak didukung, atau tidak bisa bikin video.',['Cara baca limit video mingguan','Negara resmi dan VPN yang benar','Generator video lain saat Muse limit','Langkahnya urut, bahasa sederhana'],'Rp100.000')
  +kartu('prompt','📋 PROMPT + ZIP','Prompt Besar + Paket ZIP','Salin, tempel di Muse, Muse mulai bantu.','yang sudah punya Muse dan mau hasil lebih cepat tanpa mikir prompt.',['Prompt besar tanya tujuan dulu','ZIP Affiliate bisa juga buat drama','ZIP Video Creator, Animator, Pixel8, Stickman','Storyboard menunggu persetujuanmu'],'Rp82.000')
@@ -4110,8 +4110,6 @@ if(kelas&&!kelas.querySelector('[data-sj-nilai]')){
  +'</tbody></table>'
  +'<p>Nilai coret mengikuti harga kelas dan paket sejenis di pasaran: kelas video AI Rp149.000, paket skill Rp82.000, aplikasi multi akun Rp93.000, akun Muse Rp39.000. Semua isinya bisa dibuka dan dipakai sekarang: akun Muse sendiri, prompt siap tempel saat kena limit, generator lain, ZIP, APK, dan panduannya.</p>';
  if(harga)harga.insertAdjacentElement('beforebegin',nilai);else kelas.appendChild(nilai);
- kelas.querySelectorAll('.sj-kelas-badge').forEach(function(b){
-  b.textContent=b.textContent.replace('🔥 BEST SELLER · ','⭐ ');});
  var faq=kelas.querySelector('#kelas-faq');
  if(faq&&!kelas.querySelector('[data-sj-syarat]')){
   var d=document.createElement('details');d.className='simple-detail';d.setAttribute('data-sj-syarat','');
