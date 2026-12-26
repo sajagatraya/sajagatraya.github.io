@@ -3957,4 +3957,61 @@ if(/blog/.test(path)&&!document.querySelector('[data-sj-blog-nav]')){
 }
 })();
 </script>
+
+<style id="sj-ux-search-style">
+html.sj-searching main>.dateline,html.sj-searching main>h1,html.sj-searching main>.prompt-limit-sajagat,
+html.sj-searching main>.mudah-tiga,html.sj-searching main>.lede,html.sj-searching main>figure,
+html.sj-searching main>.sj-posisi,html.sj-searching main>#hero,html.sj-searching main>.banner-halaman,
+html.sj-searching main>.dua-pintu,html.sj-searching main>.peta-mudah{display:none!important}
+html.sj-searching .filters .frow{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+html.sj-searching .filters #q{grid-column:1/-1!important}
+html.sj-searching .filters select{min-height:44px!important;font-size:14px!important}
+.sj-result-bar{display:none;position:sticky;top:60px;z-index:90;align-items:center;gap:10px;
+ margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--card,#111636);color:var(--text,#fff);
+ border:2px solid var(--accent,#f5c451);font-weight:800}
+html.sj-searching .sj-result-bar{display:flex}
+.sj-result-bar span{flex:1}.sj-result-bar button{min-height:44px;border-radius:12px;padding:8px 14px;font-weight:900;cursor:pointer}
+#grid .card{scroll-margin-top:150px}
+html.sj-searching #grid .open{display:block!important}
+</style>
+<script id="sj-ux-search-script">(function(){"use strict";
+var q=document.getElementById('q');if(!q)return;
+var bar=document.createElement('div');bar.className='sj-result-bar';bar.setAttribute('aria-live','polite');
+bar.innerHTML='<span></span><button type="button">Hapus pencarian</button>';
+var anchor=document.getElementById('filters')||q.closest('div')||q;
+anchor.insertAdjacentElement('afterend',bar);
+var hero=document.getElementById('hero'),grid=document.getElementById('grid');
+if(hero&&grid)grid.insertAdjacentElement('afterend',hero);
+var label=bar.querySelector('span'),timer=null,lastQ='';
+function firstResult(){var els=document.querySelectorAll('#grid .card,#zipPanel .zip-card,#apkPanel .zip-card,#dewasaPanel .zip-card,details[data-cat]');
+ for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);if(cs.display!=='none'&&e.getBoundingClientRect().height>0)return e;}return null;}
+function countText(){var c=document.getElementById('count');if(c&&c.textContent)return c.textContent;
+ var vis=[...document.querySelectorAll('details[data-cat]')].filter(e=>getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().height>0);
+ return vis.length+' hasil untuk “'+q.value.trim()+'”';}
+function update(scroll){var active=!!q.value.trim();document.documentElement.classList.toggle('sj-searching',active);
+ if(!active){lastQ='';return;}label.textContent='🔎 '+countText();
+ if(scroll&&q.value.trim()!==lastQ){lastQ=q.value.trim();setTimeout(function(){label.textContent='🔎 '+countText();
+  var y=anchor.getBoundingClientRect().top+window.scrollY-62;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});},80);}}
+q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){update(true);},350);update(false);});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();q.blur();update(true);}});
+bar.querySelector('button').addEventListener('click',function(){q.value='';var semua=document.querySelector('.chip[data-cat="semua"],.chip[data-cat="all"]');if(semua)semua.click();q.dispatchEvent(new Event('input',{bubbles:true}));
+ document.documentElement.classList.remove('sj-searching');setTimeout(function(){q.scrollIntoView({block:'center'});},80);});
+/* Ganti tab = mulai bersih, jangan warisi kata cari lama sampai hasil 0 */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tab[data-tab]')&&q.value){q.value='';
+ document.documentElement.classList.remove('sj-searching');}},true);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tab[data-tab]')){
+ setTimeout(function(){var y=anchor.getBoundingClientRect().top+window.scrollY-62;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});},320);}});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.chip[data-cat]')){
+ setTimeout(function(){if(q.value.trim())update(true);},120);}});
+setTimeout(function(){update(false);},300);
+q.setAttribute('enterkeyhint','search');if(!q.getAttribute('aria-label'))q.setAttribute('aria-label','Cari');
+/* Back Android menutup sheet dulu, bukan keluar halaman */
+var sheetOpen=false;
+new MutationObserver(function(){var open=!!document.querySelector('.sj-sheet.buka');
+ if(open&&!sheetOpen){sheetOpen=true;try{history.pushState({sjSheet:1},'');}catch(e){}}
+ if(!open)sheetOpen=false;}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+addEventListener('popstate',function(){var sh=document.querySelector('.sj-sheet.buka');
+ if(sh){var t=sh.querySelector('.sj-tutup,button');if(t)t.click();sheetOpen=false;}});
+})();
+</script>
 </body></html>
