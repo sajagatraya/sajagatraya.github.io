@@ -390,16 +390,9 @@ const smallPlant=plant(2.62,-2.32,0.55); smallPlant.position.y=0.73;
 const rug=new THREE.Mesh(new THREE.CircleGeometry(1.35,48),new THREE.MeshStandardMaterial({map:rugTex,roughness:.95}));
 rug.rotation.x=-Math.PI/2; rug.position.set(-0.15,0.012,0.55); rug.receiveShadow=true; room.add(rug);
 
-// kucing tidur di karpet
-const cat=new THREE.Group(); cat.position.set(-1.35,0.05,1.45); cat.rotation.y=0.7; room.add(cat);
-const catMat=M('#9aa0a8',.95);
-cat.add(sph(0.21,catMat,0,0.1,0,1.25,0.62,1));
-cat.add(sph(0.13,catMat,0.24,0.13,0.05));
-[-0.07,0.07].forEach(dz=>{
-  const ear=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.1,4),catMat);
-  ear.position.set(0.24,0.27,0.05+dz); ear.castShadow=true; cat.add(ear);
-});
-const tail=cyl(0.03,0.02,0.42,catMat,-0.3,0.07,0.12); tail.rotation.z=1.25; cat.add(tail);
+// bantal + buku di karpet
+const cushion=box(0.62,0.16,0.62,M('#7d9b8a',.95),-1.35,0.09,1.45,0.07); cushion.rotation.y=0.5; room.add(cushion);
+const rugBook=box(0.34,0.05,0.46,M('#b5503c',.85),-0.85,0.04,1.7,0.01); rugBook.rotation.y=-0.4; room.add(rugBook);
 
 // ---------- Babu: boneka Muse bawaan ----------
 const charState={ name:'Babu', color:'#f5dcc3', cheek:'#ee9f8c', shirt:'#1d4ed8' };
@@ -410,44 +403,51 @@ const shirtMat=new THREE.MeshStandardMaterial({color:charState.shirt,roughness:.
 
 const babu=new THREE.Group(); room.add(babu);
 const bodyG=new THREE.Group(); babu.add(bodyG);
-// badan lathe mengikuti proporsi boneka bawaan (tinggi ~1.25)
-const outline=[[0,0.135],[0.15,0.14],[0.27,0.18],[0.345,0.29],[0.362,0.42],[0.345,0.56],[0.322,0.69],[0.32,0.78],[0.328,0.88],[0.322,0.98],[0.29,1.09],[0.22,1.18],[0.12,1.235],[0,1.25]];
-const bodyGeo=new THREE.LatheGeometry(outline.map(([x,y])=>new THREE.Vector2(Math.max(x,0.001),y)),40);
+// Karakter Muse anatomi normal: satu siluet kepala-badan menyatu, bulu krem
+// lembut, badan gemuk membulat seimbang (bukan pir ekstrem, kepala tidak
+// kecil tenggelam), kepala membulat polos.
+const outline=[[0,0.30],[0.30,0.30],[0.47,0.38],[0.56,0.56],[0.59,0.82],[0.57,1.06],
+  [0.55,1.26],[0.53,1.46],[0.47,1.66],[0.35,1.81],[0.17,1.91],[0,1.94]];
+const bodyGeo=new THREE.LatheGeometry(outline.map(([x,y])=>new THREE.Vector2(Math.max(x,0.001),y)),48);
 const body=new THREE.Mesh(bodyGeo,furMat);
-body.scale.set(1.55,1.55,1.38); body.castShadow=true; body.receiveShadow=true; bodyG.add(body);
-// baju
-const shirtOutline=[[0.325,0.60],[0.352,0.64],[0.34,0.76],[0.325,0.84],[0.26,0.88]];
-const shirt=new THREE.Mesh(new THREE.LatheGeometry(shirtOutline.map(([x,y])=>new THREE.Vector2(x,y)),40),shirtMat);
-shirt.scale.set(1.57,1.55,1.40); shirt.castShadow=true; bodyG.add(shirt);
-// wajah: kulit, mata, pipi, mulut, telinga
-const faceZ=0.44;
-bodyG.add(sph(0.30,M('#fbe2c6',.9),0,1.50,faceZ-0.16,1.05,0.78,0.62));
-[-0.19,0.19].forEach(x=>{
-  bodyG.add(sph(0.045,M('#2b2118',.35),x,1.52,faceZ+0.045,1,1.25,0.55));
-  bodyG.add(sph(0.014,new THREE.MeshBasicMaterial({color:'#ffffff'}),x+0.014,1.545,faceZ+0.075));
-  bodyG.add(sph(0.07,cheekMat,x*1.55,1.40,faceZ-0.02,1,0.8,0.4));
+body.scale.set(1,1,0.88); body.castShadow=true; body.receiveShadow=true; bodyG.add(body);
+// baju di badan bawah, mengikuti siluet yang sama
+const shirtOutline=[[0.565,0.58],[0.60,0.72],[0.595,0.92],[0.575,1.08],[0.52,1.14]];
+const shirt=new THREE.Mesh(new THREE.LatheGeometry(shirtOutline.map(([x,y])=>new THREE.Vector2(x,y)),48),shirtMat);
+shirt.scale.set(1,1,0.89); shirt.castShadow=true; bodyG.add(shirt);
+// wajah oval besar krem di bagian atas siluet
+const faceOval=sph(0.39,M('#fff1dc',.9),0,1.44,0.30,1.02,1.14,0.58);
+bodyG.add(faceOval);
+[-0.17,0.17].forEach(x=>{
+  bodyG.add(sph(0.05,M('#241a12',.3),x,1.52,0.505,1,1.2,0.5)); // mata hitam bulat
+  bodyG.add(sph(0.016,new THREE.MeshBasicMaterial({color:'#ffffff'}),x+0.016,1.55,0.535));
+  bodyG.add(sph(0.085,cheekMat,x*1.78,1.35,0.44,1,0.78,0.38)); // pipi merah muda
 });
-const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.055,0.011,8,24,Math.PI),M('#7a4a3a',.6));
-mouth.position.set(0,1.43,faceZ+0.05); mouth.rotation.z=Math.PI; bodyG.add(mouth);
-[-0.34,0.34].forEach(x=>{
-  const ear=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.34,20),furMat);
-  ear.position.set(x,1.98,0); ear.rotation.z=x<0?0.22:-0.22; ear.castShadow=true; bodyG.add(ear);
-  const inner=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.2,16),cheekMat);
-  inner.position.set(x*0.98,1.96,0.06); inner.rotation.z=x<0?0.22:-0.22; bodyG.add(inner);
-});
-// lengan + kaki (pivot di bahu/pinggul)
+const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.012,8,24,Math.PI),M('#7a4a3a',.6));
+mouth.position.set(0,1.375,0.52); mouth.rotation.z=Math.PI; bodyG.add(mouth); // senyum kecil
+// lengan tebal menyatu di bahu, turun alami; kaki pendek terpisah jelas
+function capsule(r,len,mat,x,y,z){
+  const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,20),mat);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; return m;
+}
 function limb(side,isArm){
   const pivot=new THREE.Group();
-  pivot.position.set(side*(isArm?0.50:0.27), isArm?1.22:0.47, 0);
-  const seg=sph(isArm?0.135:0.17,furMat,side*0.03,isArm?-0.30:-0.22,0,0.85,2.0,0.9);
-  pivot.add(seg);
-  if(isArm) pivot.add(sph(0.11,furMat,side*0.05,-0.58,0.02));
-  else pivot.add(sph(0.16,furMat,side*0.03,-0.44,0.10,1,0.55,1.45));
+  if(isArm){
+    const shoulder=sph(0.21,furMat,side*0.50,1.20,0); bodyG.add(shoulder); // bahu menyatu
+    pivot.position.set(side*0.52,1.20,0);
+    pivot.add(capsule(0.155,0.42,furMat,side*0.05,-0.30,0.01));
+    pivot.add(sph(0.145,furMat,side*0.08,-0.62,0.03)); // tangan bulat
+  } else {
+    const legGap=0.27; // pusat kaki kiri/kanan, celah jelas di tengah
+    pivot.position.set(side*legGap,0.40,0);
+    pivot.add(capsule(0.165,0.14,furMat,0,-0.16,0));
+    pivot.add(sph(0.17,furMat,0,-0.33,0.09,1,0.52,1.5)); // kaki pendek
+  }
   bodyG.add(pivot);
   return pivot;
 }
 const armL=limb(-1,true), armR=limb(1,true), legL=limb(-1,false), legR=limb(1,false);
-armL.rotation.z=0.28; armR.rotation.z=-0.28;
+armL.rotation.z=0.20; armR.rotation.z=-0.20;
 // laptop kecil buat kerja di kursi / meja
 const laptop=new THREE.Group();
 laptop.add(box(0.52,0.035,0.36,M('#3a3f47',.4),0,0,0,0.012));
@@ -473,11 +473,18 @@ let mode='main', autoTimer=null, walkTarget=null, walkPhase=0, modeTime=0;
 const clock=new THREE.Clock();
 
 function setMode(next,fromAuto=false){
+  if(next==='karakter'){ // cuma buka panel; kegiatan/pose yang jalan tetap
+    document.getElementById('panel').hidden=false;
+    document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+    document.querySelectorAll('#controls button[data-act]').forEach(b=>{
+      b.setAttribute('aria-pressed', String(b.dataset.act===mode));
+    });
+    return;
+  }
   mode=next; modeTime=0;
   document.querySelectorAll('#controls button[data-act]').forEach(b=>{
     b.setAttribute('aria-pressed', String(b.dataset.act===next || (fromAuto && b.dataset.act==='otomatis')));
   });
-  if(next==='karakter'){ document.getElementById('panel').hidden=false; document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
   const spot=SPOTS[next]||SPOTS.main;
   walkTarget={pos:spot.pos.clone(),rot:spot.rot};
   statusEl.textContent=spot.label;
@@ -635,7 +642,7 @@ function animate(){
   // pose per kegiatan
   const breathe=reduced?0:Math.sin(t*2.1)*0.012;
   bodyG.position.y=breathe; bodyG.rotation.set(0,0,0);
-  let aL=0.28,aR=-0.28,axL=0,axR=0,lL=0,lR=0;
+  let aL=0.20,aR=-0.20,axL=0,axR=0,lL=0,lR=0;
   if(walking){
     const s=Math.sin(walkPhase);
     bodyG.position.y+=Math.abs(Math.cos(walkPhase))*0.06;
@@ -649,7 +656,7 @@ function animate(){
   } else if(mode==='kerja'){
     axL=axR=-1.05+Math.sin(t*11)*0.07; aL=0.12; aR=-0.12;
     bodyG.rotation.x=0.1; bodyG.position.y-=0.06;
-    laptop.position.set(0,0.78,0.52); laptop.rotation.y=0;
+    laptop.position.set(0,0.72,0.62); laptop.rotation.y=0;
   } else if(mode==='joget' && !reduced){
     const b=Math.abs(Math.sin(t*5.2));
     bodyG.position.y+=b*0.16; bodyG.rotation.z=Math.sin(t*5.2)*0.14;
@@ -670,12 +677,11 @@ function animate(){
   armL.rotation.z+=(aL-armL.rotation.z)*k; armR.rotation.z+=(aR-armR.rotation.z)*k;
   legL.rotation.x+=(lL-legL.rotation.x)*k; legR.rotation.x+=(lR-legR.rotation.x)*k;
 
-  // jam dinding + piringan berputar + kucing napas
+  // jam dinding + piringan berputar
   const now=new Date();
   hourHand.rotation.z=-((now.getHours()%12)+now.getMinutes()/60)/12*Math.PI*2;
   minHand.rotation.z=-(now.getMinutes()/60)*Math.PI*2;
   if(musicOn) disc.rotation.y+=dt*4;
-  cat.scale.y=1+Math.sin(t*1.8)*0.03;
 
   if(camTween){
     camTween.k=Math.min(1,camTween.k+dt*1.8);
