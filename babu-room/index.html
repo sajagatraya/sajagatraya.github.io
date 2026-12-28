@@ -1,143 +1,694 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BabuRoom — Kamar 3D Babu | SAJAGAT</title><meta name="description" content="BabuRoom SAJAGAT: kamar 3D kecil tempat Babu jalan, melambai, joget, kerja di laptop, dan tidur. Muse kamu bisa mendesain karakternya sendiri lewat file JSON. Gratis, tanpa daftar.">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>BabuRoom — Rumah 3D Babu | SAJAGAT RAYA</title>
+<meta name="description" content="BabuRoom: rumah 3D satu Muse. Babu bisa main, kerja, tidur, dan joget. Putar, zoom, dan geser kamarnya dari HP.">
 <link rel="canonical" href="https://sajagatraya.github.io/babu-room/">
+<meta property="og:title" content="BabuRoom — Rumah 3D Babu">
+<meta property="og:description" content="Rumah 3D satu Muse. Main, kerja, tidur, joget. Putar dan zoom dari HP.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sajagatraya.github.io/babu-room/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1026;color:#f4f6ff}
-header{padding:14px 16px 6px;text-align:center}h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#c7cdf5;font-size:14px}
-#wrap{max-width:760px;margin:0 auto;padding:8px 12px 110px}
-canvas{width:100%;height:auto;display:block;border-radius:18px;background:#141b3d;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#bubble{min-height:24px;text-align:center;font-weight:700;margin:8px 0;color:#ffe9a8}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
-button,select{font:inherit;font-weight:700;border-radius:999px;border:2px solid #3b478a;background:#1b2450;color:#fff;padding:11px 16px;min-height:48px;cursor:pointer}
-button[aria-pressed="true"]{background:#0f7a5c;border-color:#25d366}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-.panel{background:#141b3d;border:1px solid #3b478a;border-radius:16px;padding:14px;margin:12px 0}
-.panel h2{margin:0 0 8px;font-size:18px}.panel p,.panel li{color:#dbe1ff;font-size:15px;line-height:1.5}
-textarea{width:100%;border-radius:12px;border:1px solid #3b478a;background:#0b1026;color:#fff;padding:10px;font:14px monospace}
-#msg{font-weight:700;color:#9ff0c9;min-height:22px}
-a{color:#8fd3ff}.small{font-size:13px;color:#aab3e8}
-nav.dunia{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-nav.dunia a{background:#1b2450;border:2px solid #3b478a;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 16px;min-height:48px;display:flex;align-items:center}
-nav.dunia a[aria-current]{background:#0f7a5c;border-color:#25d366}
-</style></head><body>
-<header><h1>🛏️ BabuRoom</h1><p>Kamar 3D kecil Babu. Ketuk tombolnya, Babu nurut.</p></header>
-<div id="wrap">
-<nav class="dunia" aria-label="Dunia SAJAGAT">
-<a href="../virtual-office/">🏢 Virtual Office</a>
-<a href="./" aria-current="page">🛏️ BabuRoom</a>
-<a href="../robot-pet/">🤖 Robot Pet</a>
-</nav>
-<canvas id="cv" tabindex="0" width="720" height="540" role="img" aria-label="Kamar 3D Babu dengan kasur, meja laptop, jendela, dan tanaman"></canvas>
-<p id="bubble" role="status">Halo, aku Babu!</p>
-<div class="bar" role="group" aria-label="Babu ngapain">
-<button data-act="auto" aria-pressed="true">Otomatis</button>
-<button data-act="jalan" aria-pressed="false">🚶 Jalan</button>
-<button data-act="lambai" aria-pressed="false">👋 Lambai</button>
-<button data-act="joget" aria-pressed="false">💃 Joget</button>
-<button data-act="laptop" aria-pressed="false">💻 Laptop</button>
-<button data-act="tidur" aria-pressed="false">😴 Tidur</button>
-</div>
-<div class="bar">
-<select id="lampu" aria-label="Lampu kamar"><option value="auto">Lampu: ikut jam</option><option value="siang">Lampu: siang</option><option value="sore">Lampu: sore</option><option value="malam">Lampu: malam</option></select>
-<button id="sheet" type="button">Simpan lembar gambar</button>
-</div>
-<section class="panel"><h2>🎨 Muse kamu bisa mendesain karakternya</h2>
-<ol>
-<li>Salin prompt ini, kirim ke Muse kamu.</li>
-<li>Muse membuat file JSON karakter. Buka file itu di sini, atau tempel isinya.</li>
-<li>Simpan lembar gambar, kirim ke Muse biar dia perbaiki beda paling besar.</li>
-</ol>
-<div class="bar"><button id="copy" type="button">Salin prompt buat Muse</button>
-<button id="open" type="button">Buka file JSON</button>
-<button id="reset" type="button">Balik ke Babu</button></div>
-<input id="file" type="file" accept=".json,application/json" hidden>
-<textarea id="paste" rows="3" aria-label="Tempel JSON karakter" placeholder='{"nama":"Babu","badan":"#f2c894","baju":"#0f7a5c","rambut":"#5b3a1e","telinga":"kucing"}'></textarea>
-<p id="msg" role="status"></p>
-<p class="small">Karakter dan pilihanmu disimpan di browser ini saja, tidak dikirim ke mana pun. Tanpa daftar, tanpa kartu.</p>
-</section>
-<p class="small" style="text-align:center">Bagian dari <a href="../dunia-sajagat/">Dunia SAJAGAT</a> · <a href="../">Beranda SAJAGAT</a></p>
-</div>
-<script>
-const cv=document.getElementById('cv'),x=cv.getContext('2d');
-let kar={nama:'Babu',badan:'#f2c894',baju:'#0f7a5c',rambut:'#5b3a1e',telinga:'kucing'};
-try{const s=JSON.parse(localStorage.getItem('baburoom-karakter')||'null');if(s&&s.nama&&['badan','baju','rambut'].every(k=>!s[k]||/^#[0-9a-f]{6}$/i.test(s[k])))kar={nama:String(s.nama).slice(0,24),badan:s.badan||kar.badan,baju:s.baju||kar.baju,rambut:s.rambut||kar.rambut,telinga:s.telinga==='kucing'?'kucing':'biasa'}}catch(e){}
-let act='auto',t0=performance.now(),px=360,dir=1;
-const kata={auto:'Halo, aku '+kar.nama+'!',jalan:'Jalan-jalan dulu ya.',lambai:'Hai hai! 👋',joget:'Joget dulu! 🎵',laptop:'Kerja dulu, jangan ganggu.',tidur:'Zzz…'};
-const bubble=document.getElementById('bubble');
-function setAct(a){act=a;document.querySelectorAll('[data-act]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.act===a));bubble.textContent=kata[a].replace('Babu',kar.nama)}
-document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>setAct(b.dataset.act));
-const sapa=()=>{setAct('lambai');setTimeout(()=>setAct('auto'),2500)};cv.addEventListener('click',sapa);cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sapa()}});if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>setAct('laptop'),0);
-function lampu(){const v=document.getElementById('lampu').value;if(v!=='auto')return v;const h=new Date().getHours();return h>=6&&h<16?'siang':h<19?'sore':'malam'}
-function rr(a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
-function draw(now){const t=(now-t0)/1000,L=lampu();
- const sky={siang:'#8fd3ff',sore:'#ffb27a',malam:'#1b2450'}[L],wall={siang:'#2a3568',sore:'#3a2f5e',malam:'#161d42'}[L];
- x.fillStyle=wall;x.fillRect(0,0,720,540);
- // lantai isometrik sederhana
- x.fillStyle='#232c5c';x.beginPath();x.moveTo(60,540);x.lineTo(180,340);x.lineTo(660,340);x.lineTo(720,540);x.closePath();x.fill();
- x.strokeStyle='rgba(255,255,255,.08)';for(let i=0;i<6;i++){x.beginPath();x.moveTo(120+i*100,540);x.lineTo(230+i*75,340);x.stroke()}
- // jendela
- x.fillStyle=sky;rr(500,60,150,170,10);x.fillStyle=L==='malam'?'#ffe9a8':'#fff3b0';x.beginPath();x.arc(605,105,L==='malam'?20:26,0,7);x.fill();
- x.strokeStyle='#0b1026';x.lineWidth=6;x.strokeRect(500,60,150,170);x.beginPath();x.moveTo(575,60);x.lineTo(575,230);x.stroke();
- // kasur
- x.fillStyle='#7c4dff';rr(70,380,210,55,14);x.fillStyle='#fff';rr(80,365,70,35,12);x.fillStyle='#5e35c9';rr(150,378,130,58,14);
- // meja + laptop
- x.fillStyle='#8a5a33';rr(470,385,180,18,6);x.fillRect(485,403,14,60);x.fillRect(620,403,14,60);
- x.fillStyle='#222';rr(525,330,80,55,6);x.fillStyle=act==='laptop'||act==='auto'?'#9ff0c9':'#333';rr(532,337,66,41,4);
- // tanaman + karpet
- x.fillStyle='#c94f6d';x.beginPath();x.ellipse(360,485,150,34,0,0,7);x.fill();
- x.fillStyle='#b5651d';rr(310,300,44,40,6);x.strokeStyle='#2eaa6e';x.lineWidth=7;for(let i=-1;i<2;i++){x.beginPath();x.moveTo(332,300);x.quadraticCurveTo(332+i*35,255,332+i*48,235);x.stroke()}
- // posisi per aksi
- let mode=act;if(mode==='auto'){const cyc=Math.floor(t/6)%4;mode=['jalan','laptop','lambai','joget'][cyc]}
- let cx=360,cy=430,bob=Math.sin(t*6)*3,arm=Math.sin(t*6)*.5,leg=Math.sin(t*8)*14,eye=1;
- if(mode==='jalan'){px+=dir*1.6;if(px>560)dir=-1;if(px<170)dir=1;cx=px}
- if(mode==='laptop'){cx=565;cy=425;bob=Math.sin(t*10)*1.5;leg=0;arm=.9+Math.sin(t*14)*.15}
- if(mode==='tidur'){cx=175;cy=385;bob=Math.sin(t*1.6)*2;leg=0;arm=.2;eye=0}
- if(mode==='joget'){cx=360;cy=430-Math.abs(Math.sin(t*7))*26;arm=Math.sin(t*7)*1.2;leg=Math.sin(t*7)*20}
- if(mode==='lambai'){cx=360;leg=0;arm=2.4+Math.sin(t*9)*.45}
- const flip=mode==='jalan'?dir:1;
- x.save();x.translate(cx,cy+bob);x.scale(flip,1);
- // kaki
- x.strokeStyle='#26306b';x.lineWidth=15;x.lineCap='round';
- x.beginPath();x.moveTo(-12,58);x.lineTo(-12+leg,102);x.stroke();
- x.beginPath();x.moveTo(14,58);x.lineTo(14-leg,102);x.stroke();
- // badan/baju
- x.fillStyle=kar.baju;rr(-34,-8,68,72,24);
- // tangan
- x.strokeStyle=kar.badan;x.lineWidth=13;
- x.beginPath();x.moveTo(-30,8);x.lineTo(-52,8+Math.sin(arm)*26);x.stroke();
- x.beginPath();x.moveTo(30,8);x.lineTo(30+Math.sin(arm)*38,8-Math.cos(arm)*38);x.stroke();
- // kepala
- x.fillStyle=kar.badan;x.beginPath();x.arc(0,-48,38,0,7);x.fill();
- if(kar.telinga==='kucing'){x.fillStyle=kar.rambut;for(const s of[-1,1]){x.beginPath();x.moveTo(s*30,-72);x.lineTo(s*40,-108);x.lineTo(s*8,-84);x.closePath();x.fill()}}
- x.fillStyle=kar.rambut;x.beginPath();x.arc(0,-62,38,Math.PI,0);x.fill();
- // mata + mulut
- x.fillStyle='#222';if(eye){x.beginPath();x.arc(-13,-48,4.5,0,7);x.arc(13,-48,4.5,0,7);x.fill()}else{x.strokeStyle='#222';x.lineWidth=3;for(const s of[-13,13]){x.beginPath();x.moveTo(s-6,-48);x.lineTo(s+6,-48);x.stroke()}}
- x.strokeStyle='#222';x.lineWidth=3.5;x.beginPath();x.arc(0,-36,11,.15*Math.PI,.85*Math.PI);x.stroke();
- x.fillStyle='rgba(255,120,150,.55)';x.beginPath();x.arc(-24,-36,7,0,7);x.arc(24,-36,7,0,7);x.fill();
- x.restore();
- if(mode==='tidur'){x.fillStyle='#c7cdf5';x.font='bold 30px system-ui';x.fillText('Z z z',cx+55,cy-70+Math.sin(t*2)*6)}
- x.fillStyle='rgba(255,255,255,.85)';x.font='bold 17px system-ui';x.fillText(kar.nama,18,32);
- requestAnimationFrame(draw)}
-requestAnimationFrame(draw);
-const PROMPT='Buatkan file JSON karakter buat BabuRoom SAJAGAT di https://sajagatraya.github.io/babu-room/ . Formatnya persis: {"nama":"NamaKarakter","badan":"#rrggbb","baju":"#rrggbb","rambut":"#rrggbb","telinga":"kucing"} . Telinga boleh "kucing" atau "biasa". Desain karakternya seperti dirimu sendiri, atau seperti gambar yang kukirim. Balas hanya isi JSON-nya dalam satu blok kode, biar bisa kusimpan jadi file .json dan kubuka di BabuRoom. Jangan minta password, OTP, atau token apa pun.';
-const msg=document.getElementById('msg');
-document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);msg.textContent='Prompt tersalin. Tempel ke Muse kamu ya.'}catch(e){msg.textContent=PROMPT}};
-function pakai(txt){try{const o=JSON.parse(txt);if(!o.nama)throw 0;
- for(const k of['badan','baju','rambut'])if(o[k]&&!/^#[0-9a-f]{6}$/i.test(o[k]))throw 0;
- kar={nama:String(o.nama).slice(0,24),badan:o.badan||kar.badan,baju:o.baju||kar.baju,rambut:o.rambut||kar.rambut,telinga:o.telinga==='kucing'?'kucing':'biasa'};
- try{localStorage.setItem('baburoom-karakter',JSON.stringify(kar))}catch(e){}msg.textContent=kar.nama+' sekarang tinggal di sini!';setAct('lambai');
-}catch(e){msg.textContent='JSON-nya belum pas. Cek lagi formatnya ya, contohnya ada di kotak tempel.'}}
-document.getElementById('open').onclick=()=>document.getElementById('file').click();
-document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>65536){msg.textContent='File-nya kegedean, maksimal 64 KB ya.';return}f.text().then(pakai).catch(()=>msg.textContent='File-nya tidak bisa dibaca.')};
-document.getElementById('paste').addEventListener('input',e=>{const v=e.target.value.trim();if(v.endsWith('}'))pakai(v)});
-document.getElementById('reset').onclick=()=>{kar={nama:'Babu',badan:'#f2c894',baju:'#0f7a5c',rambut:'#5b3a1e',telinga:'kucing'};localStorage.removeItem('baburoom-karakter');msg.textContent='Babu balik lagi.';setAct('lambai')};
-document.getElementById('sheet').onclick=()=>{const a=document.createElement('a');a.download='baburoom-lembar-gambar.png';a.href=cv.toDataURL('image/png');a.click();msg.textContent='Lembar gambar tersimpan. Kirim ke Muse kamu biar dia perbaiki.'};
-setAct('auto');
-</script><!-- sj-wa-float v1 27Des2026 -->
-<style id="sj-wa-float-css">
-html body a.sj-wa-float.sj-wa-float.sj-wa-float{position:fixed!important;right:14px!important;left:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:65!important;display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:calc(100vw - 28px)!important;min-height:56px!important;min-width:56px!important;margin:0!important;padding:8px 16px 8px 12px!important;border-radius:999px!important;background:#075e54!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font:800 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;text-decoration:none!important;border:2px solid #25d366!important;box-shadow:0 6px 20px rgba(0,0,0,.45)!important}
-html body a.sj-wa-float.sj-wa-float svg{width:28px!important;height:28px!important;flex:0 0 auto!important;fill:#ffffff!important}html body a.sj-wa-float.sj-wa-float span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
-html body a.sj-wa-float:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-html body a.sj-wa-float:active{transform:scale(.97)}
+:root{--bg:#f3ead9;--on-bg:#2b2118;--surface:#fffaf0;--on-surface:#2b2118;--accent:#1d4ed8;--on-accent:#ffffff;--muted:#5c4a36;--line:#d8c6a5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--on-bg)}
+header{padding:14px 16px 8px;max-width:1100px;margin:0 auto}
+header .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header h1{margin:2px 0 4px;font-size:28px;line-height:1.15}
+header p{margin:0;font-size:15px;line-height:1.5;color:var(--muted);max-width:640px}
+nav.dunia{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+nav.dunia a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--on-surface);border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px}
+nav.dunia a[aria-current]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#stage{position:relative;max-width:1100px;margin:8px auto 0;height:min(72vh,640px);min-height:380px;border-radius:20px;overflow:hidden;background:#e9dfc9;box-shadow:0 18px 44px rgba(80,55,20,.22)}
+@media(max-width:640px){#stage{margin:8px 8px 0;height:62vh;min-height:340px;border-radius:16px}}
+#stage canvas{display:block;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#hint{position:absolute;left:10px;top:10px;max-width:56%;background:rgba(43,33,24,.78);color:#fff7e8;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;pointer-events:none}
+#status{position:absolute;right:10px;top:10px;background:rgba(255,250,240,.92);color:var(--on-surface);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;pointer-events:none}
+#resetCam{position:absolute;right:10px;bottom:10px;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--on-surface);font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(80,55,20,.25)}
+#controls{max-width:1100px;margin:12px auto 0;padding:0 12px 84px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#controls button{min-height:52px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--on-surface);font-size:15px;font-weight:700;cursor:pointer}
+#controls button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#panel{max-width:760px;margin:16px auto;padding:18px;background:var(--surface);color:var(--on-surface);border:1px solid var(--line);border-radius:20px}
+@media(max-width:640px){#panel{margin:16px 8px}}
+#panel h2{margin:0 0 8px;font-size:20px}
+#panel p,#panel li{font-size:15px;line-height:1.6}
+#panel code{display:block;white-space:pre-wrap;word-break:break-word;background:#2b2118;color:#ffe9b8;padding:14px;border-radius:14px;font-size:13.5px;line-height:1.55;margin:10px 0}
+#panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#panel button,#panel label.file{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--on-bg);font-weight:700;font-size:14px;cursor:pointer}
+#panel button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#msg{font-weight:700;min-height:24px}
+footer{max-width:760px;margin:0 auto;padding:8px 18px 110px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+footer a{color:var(--accent);font-weight:700}
+a.wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;min-height:56px;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#075e54;color:#ffffff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 </style>
-<a class="sj-wa-float" href="https://sajagatraya.github.io/gabung-grup/" aria-label="Gabung grup WhatsApp SAKAREPE DEWE, baca aturan dulu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span>Grup WA</span></a></body></html>
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="kicker">Dunia SAJAGAT</div>
+  <h1>🛏️ BabuRoom</h1>
+  <p>Ini rumahnya Babu. Satu Muse tinggal di sini: bisa main, kerja, tidur, dan joget. Seret buat memutar, cubit buat zoom, geser dua jari buat menggeser.</p>
+  <nav class="dunia" aria-label="Dunia SAJAGAT">
+    <a href="../virtual-office/">🏢 Virtual Office</a>
+    <a href="./" aria-current="page">🛏️ BabuRoom</a>
+    <a href="../robot-pet/">🤖 Robot Pet</a>
+    <a href="../dunia-sajagat/">🌍 Semua Dunia</a>
+  </nav>
+</header>
+
+<div id="stage" aria-label="Kamar 3D Babu">
+  <div id="hint">Seret = putar · Cubit = zoom · Dua jari = geser</div>
+  <div id="status">Babu lagi main</div>
+  <button id="resetCam" type="button">⌂ Kamera awal</button>
+</div>
+
+<div id="controls" role="group" aria-label="Kegiatan Babu">
+  <button type="button" data-act="main" aria-pressed="true">▶️ Main</button>
+  <button type="button" data-act="karakter" aria-pressed="false">🧸 Karakter</button>
+  <button type="button" data-act="otomatis" aria-pressed="false">🔄 Otomatis</button>
+  <button type="button" data-act="kerja" aria-pressed="false">💻 Kerja</button>
+  <button type="button" data-act="tidur" aria-pressed="false">😴 Tidur</button>
+  <button type="button" data-act="joget" aria-pressed="false">💃 Joget</button>
+  <button type="button" id="btnCahaya" aria-pressed="false">💡 Cahaya: sekarang</button>
+  <button type="button" id="btnMusik" aria-pressed="false">🎵 Musik</button>
+  <button type="button" id="btnDekat" aria-pressed="false">🔍 Dekat</button>
+</div>
+
+<section id="panel" hidden>
+  <h2>🧸 Karakter Babu</h2>
+  <p>Babu memakai boneka Muse bawaan. Muse kamu juga bisa mendesain karakternya sendiri: salin perintah ini, kirim ke Muse kamu, lalu buka file JSON yang dia buat.</p>
+  <code id="promptText">Buatkan file JSON karakter buat BabuRoom di https://sajagatraya.github.io/babu-room/ . Isinya hanya data, tanpa kode: {"name":"Nama Muse kamu","color":"#f5dcc3","cheek":"#ee9f8c","shirt":"#1d4ed8"}. color = warna bulu/badan, cheek = warna pipi, shirt = warna baju. Kirim file .json-nya ke saya. Jangan minta password, OTP, atau token apa pun.</code>
+  <div class="row">
+    <button type="button" class="primary" id="btnCopy">📋 Salin perintah</button>
+    <label class="file">📂 Buka file karakter<input type="file" id="fileChar" accept=".json,application/json" hidden></label>
+    <button type="button" id="btnSheet">🖼️ Simpan gambar kamar</button>
+    <button type="button" id="btnResetChar">↩️ Kembali ke Babu</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <p>Karakter dan pilihanmu tersimpan di browser ini saja. Tidak dikirim ke mana-mana.</p>
+</section>
+
+<footer>
+  <p>BabuRoom adalah rumah satu Muse, beda dengan <a href="../virtual-office/">Virtual Office</a> yang isinya banyak Muse kerja bareng. Lihat juga <a href="../dunia-sajagat/">Dunia SAJAGAT</a> dan <a href="../">beranda SAJAGAT RAYA</a>.</p>
+  <p id="lisensi">Lisensi teknis ada di file <a href="LICENSE.txt">LICENSE.txt</a>.</p>
+</footer>
+
+<a class="wa" href="../gabung-grup/">Grup WA</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './lib/OrbitControls.js';
+import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const statusEl = document.getElementById('status');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#efe4cf');
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+const CAM_HOME = new THREE.Vector3(7.4, 6.4, 8.6);
+function camHome(){ const a=stage.clientWidth/Math.max(stage.clientHeight,1); const k=a<0.8?1.45:(a<1.1?1.22:1); return CAM_HOME.clone().multiplyScalar(k); }
+const TARGET_HOME = new THREE.Vector3(0, 0.75, 0);
+camera.position.copy(camHome());
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(TARGET_HOME);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3.2;
+controls.maxDistance = 17;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minPolarAngle = Math.PI * 0.12;
+controls.enablePan = true;
+controls.screenSpacePanning = false;
+// Sentuh HP: 1 jari putar, 2 jari cubit zoom + geser. Roda mouse = zoom.
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+// ---------- cahaya ----------
+const ambient = new THREE.HemisphereLight(0xfff6e0, 0x8a6f4d, 0.95);
+scene.add(ambient);
+const sun = new THREE.DirectionalLight(0xffe3b3, 2.4);
+sun.position.set(5, 8, 3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -7; sun.shadow.camera.right = 7;
+sun.shadow.camera.top = 7; sun.shadow.camera.bottom = -7;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+const lampLight = new THREE.PointLight(0xffc98a, 0, 7, 1.6);
+lampLight.position.set(3.15, 1.75, -1.5);
+scene.add(lampLight);
+
+// ---------- bahan ----------
+const M = (c, r=0.85) => new THREE.MeshStandardMaterial({ color:c, roughness:r, metalness:0 });
+function canvasTex(w,h,draw){
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
+}
+const floorTex = canvasTex(1024,1024,(g,w,h)=>{
+  const tones=['#c99a63','#d2a56c','#bf905a','#cda26a','#c4935c'];
+  const rows=8, rh=h/rows;
+  for(let i=0;i<rows;i++){
+    let x=-((i*173)%300);
+    while(x<w){
+      const pw=300+((i*97+x)%180);
+      g.fillStyle=tones[(i+Math.floor(x/300)+5)%tones.length];
+      g.fillRect(x,i*rh,pw,rh);
+      g.strokeStyle='rgba(110,72,38,.55)'; g.lineWidth=3;
+      g.strokeRect(x,i*rh,pw,rh);
+      g.strokeStyle='rgba(140,95,50,.28)'; g.lineWidth=2;
+      for(let k=0;k<4;k++){ const y=i*rh+rh*(0.2+k*0.2); g.beginPath(); g.moveTo(x+8,y); g.bezierCurveTo(x+pw*0.3,y+4,x+pw*0.6,y-4,x+pw-8,y+2); g.stroke(); }
+      x+=pw;
+    }
+  }
+});
+floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;
+const rugTex = canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#f6ecd8'; g.beginPath(); g.arc(256,256,256,0,7); g.fill();
+  const ring=(r,c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.arc(256,256,r,0,7);g.stroke();};
+  ring(238,'#c96f4a',10); ring(205,'#d9a441',6); ring(120,'#7d9b8a',8); ring(52,'#c96f4a',7);
+  g.fillStyle='#c96f4a';
+  for(let i=0;i<28;i++){ const a=i/28*Math.PI*2; g.beginPath(); g.arc(256+Math.cos(a)*222,256+Math.sin(a)*222,7,0,7); g.fill(); }
+});
+const screenTex = canvasTex(512,320,(g,w,h)=>{
+  g.fillStyle='#fdfdf8'; g.fillRect(0,0,w,h);
+  g.fillStyle='#1d4ed8'; g.fillRect(0,0,w,44);
+  g.fillStyle='#fff'; g.font='bold 24px sans-serif'; g.fillText('Kerja Babu',18,31);
+  const cols=['#2ea8ff','#8b5cff','#f5a623','#22c55e','#ef4444'];
+  for(let i=0;i<5;i++){ const bh=60+((i*53)%110); g.fillStyle=cols[i]; g.fillRect(40+i*62,h-40-bh,42,bh); }
+  g.fillStyle='#dbe4f5';
+  for(let r=0;r<6;r++) for(let c=0;c<7;c++) g.fillRect(370+c*18,70+r*26,13,18);
+  g.fillStyle='#94a3b8'; for(let i=0;i<4;i++) g.fillRect(370,240+i*18,110-(i*17),9);
+});
+const skyTex = canvasTex(512,512,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#bfe3f7'); gr.addColorStop(1,'#eef7ee');
+  g.fillStyle=gr; g.fillRect(0,0,w,h);
+  g.fillStyle='#ffffff'; g.globalAlpha=.85;
+  [[110,110,58],[180,95,42],[380,150,50],[440,130,36]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill();});
+  g.globalAlpha=1; g.fillStyle='#a8c8b8';
+  g.beginPath(); g.moveTo(0,430); g.quadraticCurveTo(140,340,300,420); g.quadraticCurveTo(420,470,512,410); g.lineTo(512,512); g.lineTo(0,512); g.fill();
+});
+const artTex = canvasTex(256,320,(g,w,h)=>{
+  g.fillStyle='#f7f0dd'; g.fillRect(0,0,w,h);
+  g.fillStyle='#e07840'; g.beginPath(); g.arc(128,120,44,0,7); g.fill();
+  g.fillStyle='#5b7d6e'; g.beginPath(); g.moveTo(0,320); g.quadraticCurveTo(80,190,160,260); g.quadraticCurveTo(220,300,256,250); g.lineTo(256,320); g.fill();
+  g.fillStyle='#87a894'; g.beginPath(); g.moveTo(0,320); g.quadraticCurveTo(60,240,150,300); g.lineTo(150,320); g.fill();
+});
+
+function box(w,h,d,mat,x=0,y=0,z=0,rounded=0){
+  const geo = rounded>0 ? new RoundedBoxGeometry(w,h,d,3,rounded) : new THREE.BoxGeometry(w,h,d);
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true;
+  return m;
+}
+function cyl(rt,rb,h,mat,x=0,y=0,z=0,seg=24){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; return m;
+}
+function sph(r,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1){
+  const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat);
+  m.position.set(x,y,z); m.scale.set(sx,sy,sz); m.castShadow=true; m.receiveShadow=true; return m;
+}
+
+const room = new THREE.Group(); scene.add(room);
+const W=7.2, D=5.6, H=3.4; // lebar, dalam, tinggi dinding
+
+// lantai + alas kayu
+const floor = new THREE.Mesh(new THREE.BoxGeometry(W,0.18,D), new THREE.MeshStandardMaterial({map:floorTex,roughness:.7}));
+floor.position.y=-0.09; floor.receiveShadow=true; room.add(floor);
+room.add(box(W+0.5,0.22,D+0.5,M('#7c4f2a',.6),0,-0.28,0,0.04));
+
+// dinding belakang + kiri (sage)
+const wallMat=M('#a9bfae',.95);
+const back=box(W,H,0.16,wallMat,0,H/2,-D/2); back.castShadow=false; room.add(back);
+const left=box(0.16,H,D,wallMat,-W/2,H/2,0); left.castShadow=false; room.add(left);
+room.add(box(W,0.14,0.05,M('#f4efe2'),0,0.07,-D/2+0.1));
+room.add(box(0.05,0.14,D,M('#f4efe2'),-W/2+0.1,0.07,0));
+
+// jendela di dinding belakang kanan
+const winG=new THREE.Group(); winG.position.set(1.85,1.95,-D/2+0.1); room.add(winG);
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.7),new THREE.MeshBasicMaterial({map:skyTex}));
+sky.position.z=0.01; winG.add(sky);
+const frameMat=M('#f7f2e4',.6);
+winG.add(box(2.04,0.09,0.08,frameMat,0,0.9,0.04),box(2.04,0.09,0.08,frameMat,0,-0.9,0.04),
+         box(0.09,1.88,0.08,frameMat,-1.0,0,0.04),box(0.09,1.88,0.08,frameMat,1.0,0,0.04),
+         box(0.06,1.7,0.05,frameMat,0,0,0.04),box(1.9,0.06,0.05,frameMat,0,0,0.04),
+         box(2.2,0.07,0.22,frameMat,0,-0.98,0.1));
+const curtainMat=M('#e8dcc4',.95);
+[-1.18,1.18].forEach(x=>{
+  const cur=box(0.34,2.05,0.1,curtainMat,x,-0.02,0.14,0.05); winG.add(cur);
+});
+const rod=cyl(0.025,0.025,2.9,M('#b08a3e',.35),0,1.08,0.16); rod.rotation.z=Math.PI/2; winG.add(rod);
+
+// lampu gantung string lights
+const bulbMat=new THREE.MeshBasicMaterial({color:'#ffd98a'});
+const wireMat=M('#4a4238');
+function stringLights(x0,z0,x1,z1,sag){
+  const pts=[];
+  for(let i=0;i<=40;i++){ const t=i/40; pts.push(new THREE.Vector3(x0+(x1-x0)*t, H-0.28-Math.sin(t*Math.PI)*sag, z0+(z1-z0)*t)); }
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x4a4238}));
+  room.add(line);
+  for(let i=1;i<12;i++){ const p=pts[Math.floor(i/12*40)]; const b=sph(0.035,bulbMat,p.x,p.y-0.05,p.z); b.castShadow=false; room.add(b); }
+}
+stringLights(-W/2+0.15,-D/2+0.2,W/2-0.15,-D/2+0.2,0.34);
+stringLights(-W/2+0.2,-D/2+0.15,-W/2+0.2,D/2-0.4,0.3);
+
+// papan catatan di dinding kiri
+const board=new THREE.Group(); board.position.set(-W/2+0.12,2.15,-1.15); board.rotation.y=Math.PI/2; room.add(board);
+board.add(box(1.7,1.05,0.05,M('#c8a06a',.9)));
+const noteCols=['#f7e6a2','#f6c9c9','#c9e4f6','#d9f0d2','#fde8c9','#e6d9f5'];
+for(let i=0;i<8;i++){
+  const nx=-0.6+(i%4)*0.4, ny=0.26-Math.floor(i/4)*0.52;
+  const n=box(0.32,0.42,0.02,M(noteCols[i%6],.95),nx,ny,0.045); n.rotation.z=(i%3-1)*0.05; board.add(n);
+}
+
+// lukisan + jam dinding belakang
+const art=new THREE.Group(); art.position.set(0.35,2.25,-D/2+0.11); room.add(art);
+art.add(box(0.56,0.72,0.04,M('#8a6238',.6)));
+const artPlane=new THREE.Mesh(new THREE.PlaneGeometry(0.48,0.64),new THREE.MeshStandardMaterial({map:artTex,roughness:.9}));
+artPlane.position.z=0.03; art.add(artPlane);
+const clockG=new THREE.Group(); clockG.position.set(3.25,2.5,-D/2+0.12); room.add(clockG);
+const clockFace=cyl(0.27,0.27,0.05,M('#fdfaf2',.5)); clockFace.rotation.x=Math.PI/2; clockG.add(clockFace);
+const clockRim=new THREE.Mesh(new THREE.TorusGeometry(0.27,0.03,12,40),M('#8a6238',.5)); clockG.add(clockRim);
+const hourHand=box(0.03,0.15,0.02,M('#333333'),0,0.05,0.04); hourHand.geometry.translate(0,0.02,0); clockG.add(hourHand);
+const minHand=box(0.022,0.21,0.02,M('#333333'),0,0.07,0.045); minHand.geometry.translate(0,0.03,0); clockG.add(minHand);
+
+// meja kerja + komputer (dinding kiri)
+const desk=new THREE.Group(); desk.position.set(-W/2+0.75,0,-0.15); room.add(desk);
+const woodMat=M('#b9834f',.65), woodDark=M('#96683a',.65);
+desk.add(box(0.85,0.06,2.1,woodMat,0,0.78,0,0.02));
+[[-0.36,-0.98],[0.36,-0.98],[-0.36,0.98],[0.36,0.98]].forEach(([x,z])=>desk.add(box(0.06,0.78,0.06,woodDark,x,0.39,z)));
+desk.add(box(0.7,0.16,0.55,woodDark,0,0.66,0.72,0.02));
+const monitor=new THREE.Group(); monitor.position.set(-0.18,0.81,-0.25); monitor.rotation.y=Math.PI/2; desk.add(monitor);
+monitor.add(box(1.0,0.62,0.045,M('#2b2f36',.4),0,0.42,0,0.02));
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.92,0.54),new THREE.MeshBasicMaterial({map:screenTex}));
+scr.position.set(0,0.42,0.028); monitor.add(scr);
+monitor.add(box(0.08,0.14,0.08,M('#2b2f36',.4),0,0.07,-0.02),box(0.42,0.03,0.24,M('#2b2f36',.4),0,0.015,0));
+const kb=box(0.24,0.025,0.72,M('#f2ede0',.6),0.18,0.825,-0.25,0.01); desk.add(kb);
+desk.add(cyl(0.055,0.045,0.11,M('#3f7d6b',.5),0.15,0.87,0.35));
+const paper=box(0.34,0.012,0.46,M('#ffffff',.95),0.12,0.82,0.72); paper.rotation.y=0.25; desk.add(paper);
+
+// rak buku sudut belakang kiri
+const shelf=new THREE.Group(); shelf.position.set(-1.95,0,-D/2+0.38); room.add(shelf);
+shelf.add(box(0.06,2.3,0.55,woodMat,-0.62,1.15,0),box(0.06,2.3,0.55,woodMat,0.62,1.15,0),
+          box(1.3,0.06,0.55,woodMat,0,2.3,0),box(1.3,0.06,0.55,woodMat,0,0.05,0));
+const bookCols=['#b5503c','#3c6eb5','#3f8a5f','#d9a441','#7a5aa8','#c96f4a','#4a7d8a','#a83c5e','#5a7d3c','#d97b41'];
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let s=0;s<4;s++){
+  const y=0.12+s*0.55;
+  if(s>0) shelf.add(box(1.24,0.05,0.52,woodMat,0,y-0.04,0));
+  let x=-0.56;
+  while(x<0.5){
+    const bw=0.05+rnd()*0.045, bh=0.34+rnd()*0.12;
+    if(rnd()<0.12){ x+=0.14; continue; }
+    const b=box(bw,bh,0.36,M(bookCols[Math.floor(rnd()*bookCols.length)],.8),x+bw/2,y+bh/2,0.02,0.008);
+    if(rnd()<0.1) b.rotation.z=0.1;
+    shelf.add(b); x+=bw+0.008;
+  }
+}
+const globe=sph(0.16,M('#7fb3c8',.5),-0.35,2.5,0); shelf.add(globe);
+shelf.add(cyl(0.03,0.09,0.1,woodDark,-0.35,2.36,0));
+
+// lemari kecil + pemutar piringan di bawah jendela
+const cab=new THREE.Group(); cab.position.set(1.85,0,-D/2+0.42); room.add(cab);
+cab.add(box(1.9,0.62,0.55,woodMat,0,0.42,0,0.03));
+cab.add(box(0.02,0.5,0.03,woodDark,0,0.42,0.29));
+[-0.45,0.45].forEach(x=>cab.add(sph(0.03,M('#b08a3e',.35),x,0.42,0.3)));
+[[-0.85,-0.2],[0.85,-0.2],[-0.85,0.2],[0.85,0.2]].forEach(([x,z])=>cab.add(box(0.05,0.14,0.05,woodDark,x,0.07,z)));
+const player=box(0.62,0.09,0.5,M('#c96f4a',.55),-0.45,0.78,0,0.02); cab.add(player);
+const disc=cyl(0.19,0.19,0.015,M('#222222',.35),-0.45,0.835,0,40); cab.add(disc);
+cab.add(cyl(0.06,0.06,0.02,M('#d9a441',.5),-0.45,0.845,0,24));
+cab.add(sph(0.09,M('#4a7d8a',.4),0.35,0.82,0.05,1,1.25,1));
+
+// kursi santai kuning + lampu lantai
+const chair=new THREE.Group(); chair.position.set(2.55,0,0.55); chair.rotation.y=-0.65; room.add(chair);
+const chairMat=M('#e0a83e',.9);
+chair.add(box(0.95,0.34,0.9,chairMat,0,0.42,0,0.1));
+chair.add(box(0.95,0.85,0.26,chairMat,0,0.85,-0.38,0.1));
+chair.add(box(0.24,0.55,0.85,chairMat,-0.52,0.66,0,0.09));
+chair.add(box(0.24,0.55,0.85,chairMat,0.52,0.66,0,0.09));
+[[-0.4,-0.35],[0.4,-0.35],[-0.4,0.35],[0.4,0.35]].forEach(([x,z])=>chair.add(cyl(0.03,0.025,0.26,woodDark,x,0.13,z)));
+const lamp=new THREE.Group(); lamp.position.set(3.25,0,-0.85); room.add(lamp);
+lamp.add(cyl(0.2,0.23,0.04,M('#b08a3e',.4),0,0.02,0));
+lamp.add(cyl(0.022,0.022,1.55,M('#b08a3e',.4),0,0.8,0));
+const shade=cyl(0.24,0.32,0.42,new THREE.MeshStandardMaterial({color:'#f7ead2',roughness:.9,emissive:'#ffca7a',emissiveIntensity:0}),0,1.72,0,32);
+lamp.add(shade);
+
+// kasur depan kanan
+const bed=new THREE.Group(); bed.position.set(1.55,0,1.95); bed.rotation.y=Math.PI; room.add(bed);
+bed.add(box(1.25,0.3,2.15,woodMat,0,0.22,0,0.04));
+bed.add(box(1.25,0.75,0.1,woodMat,0,0.55,-1.05,0.04));
+bed.add(box(1.14,0.22,2.0,M('#fdfaf2',.95),0,0.46,0,0.07));
+bed.add(box(1.16,0.13,1.15,M('#c96f4a',.95),0,0.55,0.42,0.06));
+bed.add(box(0.72,0.16,0.44,M('#ffffff',.95),0,0.6,-0.72,0.07));
+
+// tanaman besar kiri depan + kecil di lemari
+function plant(x,z,s=1){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); room.add(g);
+  g.add(cyl(0.26,0.2,0.42,M('#f2ede0',.8),0,0.21,0,28));
+  g.add(cyl(0.24,0.24,0.05,M('#5a4230',.95),0,0.42,0,28));
+  const leafMat=M('#3f7d4e',.8), leafMat2=M('#55a065',.8);
+  for(let i=0;i<11;i++){
+    const a=i/11*Math.PI*2, tilt=0.45+((i*37)%10)/22;
+    const leaf=sph(0.3,i%2?leafMat:leafMat2,Math.cos(a)*0.24,0.78+((i*53)%10)/28,Math.sin(a)*0.24,0.32,1.25,0.12);
+    leaf.rotation.set(Math.sin(a)*tilt,0,-Math.cos(a)*tilt);
+    g.add(leaf);
+  }
+  return g;
+}
+plant(-3.0,1.85,1.25);
+const smallPlant=plant(2.62,-2.32,0.55); smallPlant.position.y=0.73;
+
+// karpet bulat tengah
+const rug=new THREE.Mesh(new THREE.CircleGeometry(1.35,48),new THREE.MeshStandardMaterial({map:rugTex,roughness:.95}));
+rug.rotation.x=-Math.PI/2; rug.position.set(-0.15,0.012,0.55); rug.receiveShadow=true; room.add(rug);
+
+// kucing tidur di karpet
+const cat=new THREE.Group(); cat.position.set(-1.35,0.05,1.45); cat.rotation.y=0.7; room.add(cat);
+const catMat=M('#9aa0a8',.95);
+cat.add(sph(0.21,catMat,0,0.1,0,1.25,0.62,1));
+cat.add(sph(0.13,catMat,0.24,0.13,0.05));
+[-0.07,0.07].forEach(dz=>{
+  const ear=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.1,4),catMat);
+  ear.position.set(0.24,0.27,0.05+dz); ear.castShadow=true; cat.add(ear);
+});
+const tail=cyl(0.03,0.02,0.42,catMat,-0.3,0.07,0.12); tail.rotation.z=1.25; cat.add(tail);
+
+// ---------- Babu: boneka Muse bawaan ----------
+const charState={ name:'Babu', color:'#f5dcc3', cheek:'#ee9f8c', shirt:'#1d4ed8' };
+try{ Object.assign(charState, JSON.parse(localStorage.getItem('baburoom-char')||'{}')); }catch(e){}
+const furMat=new THREE.MeshStandardMaterial({color:charState.color,roughness:.92});
+const cheekMat=new THREE.MeshStandardMaterial({color:charState.cheek,roughness:.9,transparent:true,opacity:.85});
+const shirtMat=new THREE.MeshStandardMaterial({color:charState.shirt,roughness:.85});
+
+const babu=new THREE.Group(); room.add(babu);
+const bodyG=new THREE.Group(); babu.add(bodyG);
+// badan lathe mengikuti proporsi boneka bawaan (tinggi ~1.25)
+const outline=[[0,0.135],[0.15,0.14],[0.27,0.18],[0.345,0.29],[0.362,0.42],[0.345,0.56],[0.322,0.69],[0.32,0.78],[0.328,0.88],[0.322,0.98],[0.29,1.09],[0.22,1.18],[0.12,1.235],[0,1.25]];
+const bodyGeo=new THREE.LatheGeometry(outline.map(([x,y])=>new THREE.Vector2(Math.max(x,0.001),y)),40);
+const body=new THREE.Mesh(bodyGeo,furMat);
+body.scale.set(1.55,1.55,1.38); body.castShadow=true; body.receiveShadow=true; bodyG.add(body);
+// baju
+const shirtOutline=[[0.325,0.60],[0.352,0.64],[0.34,0.76],[0.325,0.84],[0.26,0.88]];
+const shirt=new THREE.Mesh(new THREE.LatheGeometry(shirtOutline.map(([x,y])=>new THREE.Vector2(x,y)),40),shirtMat);
+shirt.scale.set(1.57,1.55,1.40); shirt.castShadow=true; bodyG.add(shirt);
+// wajah: kulit, mata, pipi, mulut, telinga
+const faceZ=0.44;
+bodyG.add(sph(0.30,M('#fbe2c6',.9),0,1.50,faceZ-0.16,1.05,0.78,0.62));
+[-0.19,0.19].forEach(x=>{
+  bodyG.add(sph(0.045,M('#2b2118',.35),x,1.52,faceZ+0.045,1,1.25,0.55));
+  bodyG.add(sph(0.014,new THREE.MeshBasicMaterial({color:'#ffffff'}),x+0.014,1.545,faceZ+0.075));
+  bodyG.add(sph(0.07,cheekMat,x*1.55,1.40,faceZ-0.02,1,0.8,0.4));
+});
+const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.055,0.011,8,24,Math.PI),M('#7a4a3a',.6));
+mouth.position.set(0,1.43,faceZ+0.05); mouth.rotation.z=Math.PI; bodyG.add(mouth);
+[-0.34,0.34].forEach(x=>{
+  const ear=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.34,20),furMat);
+  ear.position.set(x,1.98,0); ear.rotation.z=x<0?0.22:-0.22; ear.castShadow=true; bodyG.add(ear);
+  const inner=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.2,16),cheekMat);
+  inner.position.set(x*0.98,1.96,0.06); inner.rotation.z=x<0?0.22:-0.22; bodyG.add(inner);
+});
+// lengan + kaki (pivot di bahu/pinggul)
+function limb(side,isArm){
+  const pivot=new THREE.Group();
+  pivot.position.set(side*(isArm?0.50:0.27), isArm?1.22:0.47, 0);
+  const seg=sph(isArm?0.135:0.17,furMat,side*0.03,isArm?-0.30:-0.22,0,0.85,2.0,0.9);
+  pivot.add(seg);
+  if(isArm) pivot.add(sph(0.11,furMat,side*0.05,-0.58,0.02));
+  else pivot.add(sph(0.16,furMat,side*0.03,-0.44,0.10,1,0.55,1.45));
+  bodyG.add(pivot);
+  return pivot;
+}
+const armL=limb(-1,true), armR=limb(1,true), legL=limb(-1,false), legR=limb(1,false);
+armL.rotation.z=0.28; armR.rotation.z=-0.28;
+// laptop kecil buat kerja di kursi / meja
+const laptop=new THREE.Group();
+laptop.add(box(0.52,0.035,0.36,M('#3a3f47',.4),0,0,0,0.012));
+const lapScr=box(0.52,0.36,0.03,M('#3a3f47',.4),0,0.17,-0.18,0.012); lapScr.rotation.x=-0.28; laptop.add(lapScr);
+const lapFace=new THREE.Mesh(new THREE.PlaneGeometry(0.46,0.30),new THREE.MeshBasicMaterial({map:screenTex}));
+lapFace.position.set(0,0.175,-0.158); lapFace.rotation.x=-0.28; laptop.add(lapFace);
+laptop.visible=false; babu.add(laptop);
+
+// gelembung tidur Zzz
+const zzz=document.createElement('div');
+zzz.textContent='💤';
+zzz.style.cssText='position:absolute;font-size:30px;pointer-events:none;display:none;transform:translate(-50%,-100%)';
+stage.appendChild(zzz);
+
+// ---------- kegiatan ----------
+const SPOTS={
+  main:{pos:new THREE.Vector3(-0.15,0,0.55),rot:0.35,label:'Babu lagi main'},
+  kerja:{pos:new THREE.Vector3(-2.35,0,-0.15),rot:-Math.PI/2,label:'Babu lagi kerja'},
+  tidur:{pos:new THREE.Vector3(1.55,0.62,1.75),rot:Math.PI,label:'Babu lagi tidur'},
+  joget:{pos:new THREE.Vector3(-0.15,0,0.55),rot:0.35,label:'Babu lagi joget'},
+};
+let mode='main', autoTimer=null, walkTarget=null, walkPhase=0, modeTime=0;
+const clock=new THREE.Clock();
+
+function setMode(next,fromAuto=false){
+  mode=next; modeTime=0;
+  document.querySelectorAll('#controls button[data-act]').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.act===next || (fromAuto && b.dataset.act==='otomatis')));
+  });
+  if(next==='karakter'){ document.getElementById('panel').hidden=false; document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+  const spot=SPOTS[next]||SPOTS.main;
+  walkTarget={pos:spot.pos.clone(),rot:spot.rot};
+  statusEl.textContent=spot.label;
+  laptop.visible = next==='kerja';
+  zzz.style.display = next==='tidur' ? 'block' : 'none';
+  if(next==='joget') startMusic(true);
+}
+document.querySelectorAll('#controls button[data-act]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const act=b.dataset.act;
+    clearInterval(autoTimer); autoTimer=null;
+    if(act==='otomatis'){
+      const cycle=()=>{ const h=new Date().getHours();
+        setMode(h>=22||h<6?'tidur':(h>=9&&h<17?'kerja':'main'),true); };
+      cycle(); autoTimer=setInterval(cycle,20000);
+      document.querySelectorAll('#controls button[data-act]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.act==='otomatis')));
+    } else setMode(act);
+  });
+});
+
+// kamera: reset + dekat
+let camTween=null;
+function flyTo(pos,target){
+  camTween={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:target,k:0};
+}
+document.getElementById('resetCam').addEventListener('click',()=>{document.getElementById('btnDekat').setAttribute('aria-pressed','false');flyTo(camHome(),TARGET_HOME.clone());});
+const btnDekat=document.getElementById('btnDekat');
+btnDekat.addEventListener('click',()=>{
+  const on=btnDekat.getAttribute('aria-pressed')!=='true';
+  btnDekat.setAttribute('aria-pressed',String(on));
+  if(on){ const p=babu.position; flyTo(new THREE.Vector3(p.x+1.7,1.7,p.z+2.4),new THREE.Vector3(p.x,1.0,p.z)); }
+  else flyTo(camHome(),TARGET_HOME.clone());
+});
+
+// cahaya: sekarang -> siang -> sore -> malam
+const lightModes=['sekarang','siang','sore','malam']; let lightIdx=0;
+const btnCahaya=document.getElementById('btnCahaya');
+function applyLight(name){
+  let eff=name;
+  if(name==='sekarang'){ const h=new Date().getHours(); eff=h>=6&&h<16?'siang':(h>=16&&h<19?'sore':'malam'); }
+  if(eff==='siang'){ sun.intensity=2.4; sun.color.set('#ffe3b3'); ambient.intensity=0.95; lampLight.intensity=0; shade.material.emissiveIntensity=0; scene.background.set('#efe4cf'); sky.material.color.set('#ffffff'); }
+  if(eff==='sore'){ sun.intensity=1.5; sun.color.set('#ffb26b'); ambient.intensity=0.65; lampLight.intensity=14; shade.material.emissiveIntensity=0.55; scene.background.set('#f2d7bd'); sky.material.color.set('#ffd9ae'); }
+  if(eff==='malam'){ sun.intensity=0.35; sun.color.set('#9db8e8'); ambient.intensity=0.32; lampLight.intensity=22; shade.material.emissiveIntensity=0.9; scene.background.set('#2c3350'); sky.material.color.set('#5a6f9e'); }
+  btnCahaya.textContent='💡 Cahaya: '+name;
+}
+btnCahaya.addEventListener('click',()=>{ lightIdx=(lightIdx+1)%lightModes.length; applyLight(lightModes[lightIdx]); });
+applyLight('sekarang');
+
+// musik joget (WebAudio, dibuat di browser)
+let audio=null,musicOn=false,musicTimer=null;
+const btnMusik=document.getElementById('btnMusik');
+function note(freq,t,dur=0.22,type='triangle',gain=0.12){
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function startMusic(force){
+  if(musicOn && !force) return;
+  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended') audio.resume();
+  if(musicOn) return;
+  musicOn=true; btnMusik.setAttribute('aria-pressed','true');
+  const mel=[523,587,659,784,659,587,523,440,523,587,659,587,523,0,440,0];
+  let step=0;
+  const tick=()=>{
+    if(!musicOn) return;
+    const t=audio.currentTime+0.05;
+    const f=mel[step%mel.length];
+    if(f) note(f,t);
+    if(step%2===0) note(step%8<4?131:98,t,0.3,'sine',0.16);
+    step++; musicTimer=setTimeout(tick,240);
+  };
+  tick();
+}
+function stopMusic(){ musicOn=false; clearTimeout(musicTimer); btnMusik.setAttribute('aria-pressed','false'); }
+btnMusik.addEventListener('click',()=>musicOn?stopMusic():startMusic(true));
+
+// karakter: salin, buka file, gambar, reset
+const msg=document.getElementById('msg');
+document.getElementById('btnCopy').addEventListener('click',async()=>{
+  const txt=document.getElementById('promptText').textContent;
+  try{ await navigator.clipboard.writeText(txt); msg.textContent='Perintah tersalin. Tempel ke Muse kamu.'; }
+  catch(e){ msg.textContent='Gagal menyalin otomatis. Tekan lama teks perintahnya, lalu salin.'; }
+});
+function applyChar(c){
+  Object.assign(charState,c);
+  furMat.color.set(charState.color); cheekMat.color.set(charState.cheek); shirtMat.color.set(charState.shirt);
+  statusEl.textContent=charState.name+' di rumahnya';
+  localStorage.setItem('baburoom-char',JSON.stringify(charState));
+}
+document.getElementById('fileChar').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(f.size>65536){ msg.textContent='File terlalu besar. Maksimal 64 KB.'; return; }
+  try{
+    const data=JSON.parse(await f.text());
+    const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+    const c={ name:String(data.name||'Babu').slice(0,24),
+      color:hex(data.color)?data.color:(hex(data.materials?.fur?.colour)?data.materials.fur.colour:'#f5dcc3'),
+      cheek:hex(data.cheek)?data.cheek:'#ee9f8c',
+      shirt:hex(data.shirt)?data.shirt:'#1d4ed8' };
+    applyChar(c); msg.textContent='Karakter '+c.name+' sudah masuk rumah.';
+  }catch(err){ msg.textContent='File tidak bisa dibaca. Pastikan file JSON karakter dari Muse kamu.'; }
+  e.target.value='';
+});
+document.getElementById('btnResetChar').addEventListener('click',()=>{
+  applyChar({name:'Babu',color:'#f5dcc3',cheek:'#ee9f8c',shirt:'#1d4ed8'});
+  msg.textContent='Kembali ke Babu, boneka Muse bawaan.';
+});
+document.getElementById('btnSheet').addEventListener('click',()=>{
+  renderer.render(scene,camera);
+  const a=document.createElement('a');
+  a.download='baburoom.png'; a.href=renderer.domElement.toDataURL('image/png'); a.click();
+  msg.textContent='Gambar kamar tersimpan. Kirim ke Muse kamu buat dibandingkan.';
+});
+if(charState.name!=='Babu') applyChar({});
+
+// klik Babu = melambai
+let waveUntil=0;
+const ray=new THREE.Raycaster();
+renderer.domElement.addEventListener('pointerdown',e=>{
+  const r=renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1),camera);
+  if(ray.intersectObject(babu,true).length){ waveUntil=performance.now()+1800; statusEl.textContent='Halo! 👋'; }
+});
+
+// ---------- animasi ----------
+babu.position.copy(SPOTS.main.pos); babu.rotation.y=SPOTS.main.rot;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),0.1), t=clock.elapsedTime;
+  modeTime+=dt;
+
+  // jalan ke titik kegiatan
+  let walking=false;
+  if(walkTarget){
+    const d=walkTarget.pos.clone().sub(babu.position); d.y=0;
+    const dist=d.length();
+    if(dist>0.04){
+      walking=true; walkPhase+=dt*9;
+      const step=Math.min(dist,dt*2.2);
+      babu.position.add(d.normalize().multiplyScalar(step));
+      babu.rotation.y=Math.atan2(d.x,d.z);
+    } else {
+      babu.position.x=walkTarget.pos.x; babu.position.z=walkTarget.pos.z;
+      babu.position.y+=(walkTarget.pos.y-babu.position.y)*Math.min(1,dt*5);
+      let dr=walkTarget.rot-babu.rotation.y;
+      while(dr>Math.PI)dr-=Math.PI*2; while(dr<-Math.PI)dr+=Math.PI*2;
+      babu.rotation.y+=dr*Math.min(1,dt*5);
+      if(Math.abs(dr)<0.03 && Math.abs(walkTarget.pos.y-babu.position.y)<0.02) walkTarget=null;
+    }
+  }
+
+  // pose per kegiatan
+  const breathe=reduced?0:Math.sin(t*2.1)*0.012;
+  bodyG.position.y=breathe; bodyG.rotation.set(0,0,0);
+  let aL=0.28,aR=-0.28,axL=0,axR=0,lL=0,lR=0;
+  if(walking){
+    const s=Math.sin(walkPhase);
+    bodyG.position.y+=Math.abs(Math.cos(walkPhase))*0.06;
+    axL=s*0.7; axR=-s*0.7; lL=-s*0.65; lR=s*0.65;
+  } else if(mode==='tidur'){
+    bodyG.rotation.x=-Math.PI/2+0.12; bodyG.position.y=0.28+breathe;
+    axL=axR=-0.25; aL=0.15; aR=-0.15;
+    const p=new THREE.Vector3(babu.position.x,2.0,babu.position.z).project(camera);
+    zzz.style.left=((p.x*0.5+0.5)*stage.clientWidth)+'px';
+    zzz.style.top=((-p.y*0.5+0.5)*stage.clientHeight+Math.sin(t*1.6)*6)+'px';
+  } else if(mode==='kerja'){
+    axL=axR=-1.05+Math.sin(t*11)*0.07; aL=0.12; aR=-0.12;
+    bodyG.rotation.x=0.1; bodyG.position.y-=0.06;
+    laptop.position.set(0,0.78,0.52); laptop.rotation.y=0;
+  } else if(mode==='joget' && !reduced){
+    const b=Math.abs(Math.sin(t*5.2));
+    bodyG.position.y+=b*0.16; bodyG.rotation.z=Math.sin(t*5.2)*0.14;
+    babu.rotation.y+=dt*1.4;
+    axL=-2.6+Math.sin(t*10.4)*0.5; axR=-2.6-Math.sin(t*10.4)*0.5;
+    lL=Math.sin(t*5.2)*0.4; lR=-Math.sin(t*5.2)*0.4;
+  } else { // main: jalan santai keliling karpet + lambai sesekali
+    if(!reduced && modeTime>4 && !walkTarget){
+      const a=Math.random()*Math.PI*2, r=0.5+Math.random()*0.75;
+      walkTarget={pos:new THREE.Vector3(-0.15+Math.cos(a)*r,0,0.55+Math.sin(a)*r*0.8),rot:Math.random()*Math.PI*2};
+      modeTime=0;
+    }
+    axL=Math.sin(t*1.7)*0.12; axR=-Math.sin(t*1.7)*0.12;
+  }
+  if(performance.now()<waveUntil){ axR=-2.9; aR=-0.5+Math.sin(t*14)*0.45; }
+  const k=Math.min(1,dt*10);
+  armL.rotation.x+=(axL-armL.rotation.x)*k; armR.rotation.x+=(axR-armR.rotation.x)*k;
+  armL.rotation.z+=(aL-armL.rotation.z)*k; armR.rotation.z+=(aR-armR.rotation.z)*k;
+  legL.rotation.x+=(lL-legL.rotation.x)*k; legR.rotation.x+=(lR-legR.rotation.x)*k;
+
+  // jam dinding + piringan berputar + kucing napas
+  const now=new Date();
+  hourHand.rotation.z=-((now.getHours()%12)+now.getMinutes()/60)/12*Math.PI*2;
+  minHand.rotation.z=-(now.getMinutes()/60)*Math.PI*2;
+  if(musicOn) disc.rotation.y+=dt*4;
+  cat.scale.y=1+Math.sin(t*1.8)*0.03;
+
+  if(camTween){
+    camTween.k=Math.min(1,camTween.k+dt*1.8);
+    const e=1-Math.pow(1-camTween.k,3);
+    camera.position.lerpVectors(camTween.p0,camTween.p1,e);
+    controls.target.lerpVectors(camTween.t0,camTween.t1,e);
+    if(camTween.k>=1) camTween=null;
+  }
+  controls.update();
+  renderer.render(scene,camera);
+}
+animate();
+window.__baburoom={scene,camera,controls,babu,setMode,renderer};
+</script>
+</body>
+</html>
