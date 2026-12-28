@@ -1,0 +1,143 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BabuRoom — Kamar 3D Babu | SAJAGAT</title><meta name="description" content="BabuRoom SAJAGAT: kamar 3D kecil tempat Babu jalan, melambai, joget, kerja di laptop, dan tidur. Muse kamu bisa mendesain karakternya sendiri lewat file JSON. Gratis, tanpa daftar.">
+<link rel="canonical" href="https://sajagatraya.github.io/babu-room/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1026;color:#f4f6ff}
+header{padding:14px 16px 6px;text-align:center}h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#c7cdf5;font-size:14px}
+#wrap{max-width:760px;margin:0 auto;padding:8px 12px 110px}
+canvas{width:100%;height:auto;display:block;border-radius:18px;background:#141b3d;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#bubble{min-height:24px;text-align:center;font-weight:700;margin:8px 0;color:#ffe9a8}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+button,select{font:inherit;font-weight:700;border-radius:999px;border:2px solid #3b478a;background:#1b2450;color:#fff;padding:11px 16px;min-height:48px;cursor:pointer}
+button[aria-pressed="true"]{background:#0f7a5c;border-color:#25d366}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.panel{background:#141b3d;border:1px solid #3b478a;border-radius:16px;padding:14px;margin:12px 0}
+.panel h2{margin:0 0 8px;font-size:18px}.panel p,.panel li{color:#dbe1ff;font-size:15px;line-height:1.5}
+textarea{width:100%;border-radius:12px;border:1px solid #3b478a;background:#0b1026;color:#fff;padding:10px;font:14px monospace}
+#msg{font-weight:700;color:#9ff0c9;min-height:22px}
+a{color:#8fd3ff}.small{font-size:13px;color:#aab3e8}
+nav.dunia{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+nav.dunia a{background:#1b2450;border:2px solid #3b478a;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 16px;min-height:48px;display:flex;align-items:center}
+nav.dunia a[aria-current]{background:#0f7a5c;border-color:#25d366}
+</style></head><body>
+<header><h1>🛏️ BabuRoom</h1><p>Kamar 3D kecil Babu. Ketuk tombolnya, Babu nurut.</p></header>
+<div id="wrap">
+<nav class="dunia" aria-label="Dunia SAJAGAT">
+<a href="../virtual-office/">🏢 Virtual Office</a>
+<a href="./" aria-current="page">🛏️ BabuRoom</a>
+<a href="../robot-pet/">🤖 Robot Pet</a>
+</nav>
+<canvas id="cv" tabindex="0" width="720" height="540" role="img" aria-label="Kamar 3D Babu dengan kasur, meja laptop, jendela, dan tanaman"></canvas>
+<p id="bubble" role="status">Halo, aku Babu!</p>
+<div class="bar" role="group" aria-label="Babu ngapain">
+<button data-act="auto" aria-pressed="true">Otomatis</button>
+<button data-act="jalan" aria-pressed="false">🚶 Jalan</button>
+<button data-act="lambai" aria-pressed="false">👋 Lambai</button>
+<button data-act="joget" aria-pressed="false">💃 Joget</button>
+<button data-act="laptop" aria-pressed="false">💻 Laptop</button>
+<button data-act="tidur" aria-pressed="false">😴 Tidur</button>
+</div>
+<div class="bar">
+<select id="lampu" aria-label="Lampu kamar"><option value="auto">Lampu: ikut jam</option><option value="siang">Lampu: siang</option><option value="sore">Lampu: sore</option><option value="malam">Lampu: malam</option></select>
+<button id="sheet" type="button">Simpan lembar gambar</button>
+</div>
+<section class="panel"><h2>🎨 Muse kamu bisa mendesain karakternya</h2>
+<ol>
+<li>Salin prompt ini, kirim ke Muse kamu.</li>
+<li>Muse membuat file JSON karakter. Buka file itu di sini, atau tempel isinya.</li>
+<li>Simpan lembar gambar, kirim ke Muse biar dia perbaiki beda paling besar.</li>
+</ol>
+<div class="bar"><button id="copy" type="button">Salin prompt buat Muse</button>
+<button id="open" type="button">Buka file JSON</button>
+<button id="reset" type="button">Balik ke Babu</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<textarea id="paste" rows="3" aria-label="Tempel JSON karakter" placeholder='{"nama":"Babu","badan":"#f2c894","baju":"#0f7a5c","rambut":"#5b3a1e","telinga":"kucing"}'></textarea>
+<p id="msg" role="status"></p>
+<p class="small">Karakter dan pilihanmu disimpan di browser ini saja, tidak dikirim ke mana pun. Tanpa daftar, tanpa kartu.</p>
+</section>
+<p class="small" style="text-align:center">Bagian dari <a href="../dunia-sajagat/">Dunia SAJAGAT</a> · <a href="../">Beranda SAJAGAT</a></p>
+</div>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+let kar={nama:'Babu',badan:'#f2c894',baju:'#0f7a5c',rambut:'#5b3a1e',telinga:'kucing'};
+try{const s=JSON.parse(localStorage.getItem('baburoom-karakter')||'null');if(s&&s.nama&&['badan','baju','rambut'].every(k=>!s[k]||/^#[0-9a-f]{6}$/i.test(s[k])))kar={nama:String(s.nama).slice(0,24),badan:s.badan||kar.badan,baju:s.baju||kar.baju,rambut:s.rambut||kar.rambut,telinga:s.telinga==='kucing'?'kucing':'biasa'}}catch(e){}
+let act='auto',t0=performance.now(),px=360,dir=1;
+const kata={auto:'Halo, aku '+kar.nama+'!',jalan:'Jalan-jalan dulu ya.',lambai:'Hai hai! 👋',joget:'Joget dulu! 🎵',laptop:'Kerja dulu, jangan ganggu.',tidur:'Zzz…'};
+const bubble=document.getElementById('bubble');
+function setAct(a){act=a;document.querySelectorAll('[data-act]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.act===a));bubble.textContent=kata[a].replace('Babu',kar.nama)}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>setAct(b.dataset.act));
+const sapa=()=>{setAct('lambai');setTimeout(()=>setAct('auto'),2500)};cv.addEventListener('click',sapa);cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sapa()}});if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>setAct('laptop'),0);
+function lampu(){const v=document.getElementById('lampu').value;if(v!=='auto')return v;const h=new Date().getHours();return h>=6&&h<16?'siang':h<19?'sore':'malam'}
+function rr(a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
+function draw(now){const t=(now-t0)/1000,L=lampu();
+ const sky={siang:'#8fd3ff',sore:'#ffb27a',malam:'#1b2450'}[L],wall={siang:'#2a3568',sore:'#3a2f5e',malam:'#161d42'}[L];
+ x.fillStyle=wall;x.fillRect(0,0,720,540);
+ // lantai isometrik sederhana
+ x.fillStyle='#232c5c';x.beginPath();x.moveTo(60,540);x.lineTo(180,340);x.lineTo(660,340);x.lineTo(720,540);x.closePath();x.fill();
+ x.strokeStyle='rgba(255,255,255,.08)';for(let i=0;i<6;i++){x.beginPath();x.moveTo(120+i*100,540);x.lineTo(230+i*75,340);x.stroke()}
+ // jendela
+ x.fillStyle=sky;rr(500,60,150,170,10);x.fillStyle=L==='malam'?'#ffe9a8':'#fff3b0';x.beginPath();x.arc(605,105,L==='malam'?20:26,0,7);x.fill();
+ x.strokeStyle='#0b1026';x.lineWidth=6;x.strokeRect(500,60,150,170);x.beginPath();x.moveTo(575,60);x.lineTo(575,230);x.stroke();
+ // kasur
+ x.fillStyle='#7c4dff';rr(70,380,210,55,14);x.fillStyle='#fff';rr(80,365,70,35,12);x.fillStyle='#5e35c9';rr(150,378,130,58,14);
+ // meja + laptop
+ x.fillStyle='#8a5a33';rr(470,385,180,18,6);x.fillRect(485,403,14,60);x.fillRect(620,403,14,60);
+ x.fillStyle='#222';rr(525,330,80,55,6);x.fillStyle=act==='laptop'||act==='auto'?'#9ff0c9':'#333';rr(532,337,66,41,4);
+ // tanaman + karpet
+ x.fillStyle='#c94f6d';x.beginPath();x.ellipse(360,485,150,34,0,0,7);x.fill();
+ x.fillStyle='#b5651d';rr(310,300,44,40,6);x.strokeStyle='#2eaa6e';x.lineWidth=7;for(let i=-1;i<2;i++){x.beginPath();x.moveTo(332,300);x.quadraticCurveTo(332+i*35,255,332+i*48,235);x.stroke()}
+ // posisi per aksi
+ let mode=act;if(mode==='auto'){const cyc=Math.floor(t/6)%4;mode=['jalan','laptop','lambai','joget'][cyc]}
+ let cx=360,cy=430,bob=Math.sin(t*6)*3,arm=Math.sin(t*6)*.5,leg=Math.sin(t*8)*14,eye=1;
+ if(mode==='jalan'){px+=dir*1.6;if(px>560)dir=-1;if(px<170)dir=1;cx=px}
+ if(mode==='laptop'){cx=565;cy=425;bob=Math.sin(t*10)*1.5;leg=0;arm=.9+Math.sin(t*14)*.15}
+ if(mode==='tidur'){cx=175;cy=385;bob=Math.sin(t*1.6)*2;leg=0;arm=.2;eye=0}
+ if(mode==='joget'){cx=360;cy=430-Math.abs(Math.sin(t*7))*26;arm=Math.sin(t*7)*1.2;leg=Math.sin(t*7)*20}
+ if(mode==='lambai'){cx=360;leg=0;arm=2.4+Math.sin(t*9)*.45}
+ const flip=mode==='jalan'?dir:1;
+ x.save();x.translate(cx,cy+bob);x.scale(flip,1);
+ // kaki
+ x.strokeStyle='#26306b';x.lineWidth=15;x.lineCap='round';
+ x.beginPath();x.moveTo(-12,58);x.lineTo(-12+leg,102);x.stroke();
+ x.beginPath();x.moveTo(14,58);x.lineTo(14-leg,102);x.stroke();
+ // badan/baju
+ x.fillStyle=kar.baju;rr(-34,-8,68,72,24);
+ // tangan
+ x.strokeStyle=kar.badan;x.lineWidth=13;
+ x.beginPath();x.moveTo(-30,8);x.lineTo(-52,8+Math.sin(arm)*26);x.stroke();
+ x.beginPath();x.moveTo(30,8);x.lineTo(30+Math.sin(arm)*38,8-Math.cos(arm)*38);x.stroke();
+ // kepala
+ x.fillStyle=kar.badan;x.beginPath();x.arc(0,-48,38,0,7);x.fill();
+ if(kar.telinga==='kucing'){x.fillStyle=kar.rambut;for(const s of[-1,1]){x.beginPath();x.moveTo(s*30,-72);x.lineTo(s*40,-108);x.lineTo(s*8,-84);x.closePath();x.fill()}}
+ x.fillStyle=kar.rambut;x.beginPath();x.arc(0,-62,38,Math.PI,0);x.fill();
+ // mata + mulut
+ x.fillStyle='#222';if(eye){x.beginPath();x.arc(-13,-48,4.5,0,7);x.arc(13,-48,4.5,0,7);x.fill()}else{x.strokeStyle='#222';x.lineWidth=3;for(const s of[-13,13]){x.beginPath();x.moveTo(s-6,-48);x.lineTo(s+6,-48);x.stroke()}}
+ x.strokeStyle='#222';x.lineWidth=3.5;x.beginPath();x.arc(0,-36,11,.15*Math.PI,.85*Math.PI);x.stroke();
+ x.fillStyle='rgba(255,120,150,.55)';x.beginPath();x.arc(-24,-36,7,0,7);x.arc(24,-36,7,0,7);x.fill();
+ x.restore();
+ if(mode==='tidur'){x.fillStyle='#c7cdf5';x.font='bold 30px system-ui';x.fillText('Z z z',cx+55,cy-70+Math.sin(t*2)*6)}
+ x.fillStyle='rgba(255,255,255,.85)';x.font='bold 17px system-ui';x.fillText(kar.nama,18,32);
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+const PROMPT='Buatkan file JSON karakter buat BabuRoom SAJAGAT di https://sajagatraya.github.io/babu-room/ . Formatnya persis: {"nama":"NamaKarakter","badan":"#rrggbb","baju":"#rrggbb","rambut":"#rrggbb","telinga":"kucing"} . Telinga boleh "kucing" atau "biasa". Desain karakternya seperti dirimu sendiri, atau seperti gambar yang kukirim. Balas hanya isi JSON-nya dalam satu blok kode, biar bisa kusimpan jadi file .json dan kubuka di BabuRoom. Jangan minta password, OTP, atau token apa pun.';
+const msg=document.getElementById('msg');
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);msg.textContent='Prompt tersalin. Tempel ke Muse kamu ya.'}catch(e){msg.textContent=PROMPT}};
+function pakai(txt){try{const o=JSON.parse(txt);if(!o.nama)throw 0;
+ for(const k of['badan','baju','rambut'])if(o[k]&&!/^#[0-9a-f]{6}$/i.test(o[k]))throw 0;
+ kar={nama:String(o.nama).slice(0,24),badan:o.badan||kar.badan,baju:o.baju||kar.baju,rambut:o.rambut||kar.rambut,telinga:o.telinga==='kucing'?'kucing':'biasa'};
+ try{localStorage.setItem('baburoom-karakter',JSON.stringify(kar))}catch(e){}msg.textContent=kar.nama+' sekarang tinggal di sini!';setAct('lambai');
+}catch(e){msg.textContent='JSON-nya belum pas. Cek lagi formatnya ya, contohnya ada di kotak tempel.'}}
+document.getElementById('open').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>65536){msg.textContent='File-nya kegedean, maksimal 64 KB ya.';return}f.text().then(pakai).catch(()=>msg.textContent='File-nya tidak bisa dibaca.')};
+document.getElementById('paste').addEventListener('input',e=>{const v=e.target.value.trim();if(v.endsWith('}'))pakai(v)});
+document.getElementById('reset').onclick=()=>{kar={nama:'Babu',badan:'#f2c894',baju:'#0f7a5c',rambut:'#5b3a1e',telinga:'kucing'};localStorage.removeItem('baburoom-karakter');msg.textContent='Babu balik lagi.';setAct('lambai')};
+document.getElementById('sheet').onclick=()=>{const a=document.createElement('a');a.download='baburoom-lembar-gambar.png';a.href=cv.toDataURL('image/png');a.click();msg.textContent='Lembar gambar tersimpan. Kirim ke Muse kamu biar dia perbaiki.'};
+setAct('auto');
+</script><!-- sj-wa-float v1 27Des2026 -->
+<style id="sj-wa-float-css">
+html body a.sj-wa-float.sj-wa-float.sj-wa-float{position:fixed!important;right:14px!important;left:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:65!important;display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:calc(100vw - 28px)!important;min-height:56px!important;min-width:56px!important;margin:0!important;padding:8px 16px 8px 12px!important;border-radius:999px!important;background:#075e54!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font:800 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;text-decoration:none!important;border:2px solid #25d366!important;box-shadow:0 6px 20px rgba(0,0,0,.45)!important}
+html body a.sj-wa-float.sj-wa-float svg{width:28px!important;height:28px!important;flex:0 0 auto!important;fill:#ffffff!important}html body a.sj-wa-float.sj-wa-float span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body a.sj-wa-float:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+html body a.sj-wa-float:active{transform:scale(.97)}
+</style>
+<a class="sj-wa-float" href="https://sajagatraya.github.io/gabung-grup/" aria-label="Gabung grup WhatsApp SAKAREPE DEWE, baca aturan dulu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span>Grup WA</span></a></body></html>
