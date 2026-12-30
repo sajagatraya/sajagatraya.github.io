@@ -1,0 +1,60 @@
+Copyright (c) 2026, Cristian Izzo
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+ADDITIONAL CLAUSE — INTEGRITY CHECKS:
+
+This clause applies only to the code of Cristian Izzo in this repository. It
+does not apply to portions derived from Mocktail, which stay under the
+Apache License, Version 2.0 (see NOTICE and LICENSES/Apache-2.0.txt). It also
+does not restrict the Roblox client or any other third-party software.
+
+This software contains three integrity checks:
+
+- `verify_library` in `spiked/src/main.rs`, which compares the SHA-256 of the
+  loaded `libroblox.so` against the `lib_sha256` value in the signed lock file
+  using `integrity::sha256` in `spiked/src/integrity.rs`.
+- `parse` in `spiked/src/update.rs`, which checks the lock file signature
+  against `PUBLIC_KEY` from `lock/public.key` before the lock file is used.
+- `valid` in `spiked/src/settings.rs`, which checks that the downloaded or cached
+  client settings are complete JSON with a non-empty `applicationSettings`
+  object.
+
+Derivative works must not remove, patch, disable, skip, or weaken these three
+checks. Derivative works must not change them so that a modified or
+wrong-version `libroblox.so` is accepted, so that an unsigned or modified lock
+file is accepted, or so that invalid client settings are accepted. Providing
+tools, patches, instructions, or documentation for that purpose is also not
+permitted.
+
+All other behavior is allowed. In particular, this clause does not restrict
+changing how the software presents the Switch as an Android device to Roblox,
+or changing any other part of the port.
+
+Violation of this clause terminates the license granted by this file for the
+code of Cristian Izzo.

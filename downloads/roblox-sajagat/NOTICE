@@ -1,0 +1,17 @@
+spiked
+Copyright (c) 2026, Cristian Izzo
+
+This repository contains portions derived from Mocktail
+(https://github.com/komaruworld/mocktail):
+
+  Copyright 2026 komaruworld
+
+Those portions are licensed under the Apache License, Version 2.0. A copy of
+the license is in LICENSES/Apache-2.0.txt. The following files include code or
+text derived from Mocktail:
+
+  app/src/etc1_sky.rs   (port of Mocktail's ETC1 sky texture transcoder)
+  app/src/launch.rs     (JoinRequestTypeFor logic)
+  app/src/settings.rs   (client-settings fetch and cache approach)
+
+The rest of the project is under the terms in LICENSE.
